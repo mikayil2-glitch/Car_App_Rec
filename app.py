@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 import warnings
 
-from controls import price_options
+from controls import HELP, LABELS, WEIGHT_HELP, WEIGHT_LABELS, display_value, price_options
 from photos import find_photo
 from recommender import CATEGORICAL, FEATURES, encode, fit_encoding, recommend
 from vibes import ANY, VIBES, VIBES_BY_KEY, preset_values, tag_listings
@@ -69,35 +69,34 @@ def get_user_input():
     user_data = {}
     for col in CATEGORICAL:
         user_data[col] = st.sidebar.selectbox(
-            f"Select {col}",
+            LABELS[col],
             options=encoding.categories[col],
+            format_func=lambda value, col=col: display_value(col, value),
             key=f'pick_{col}',
-            help=f"Choose the desired {col.lower()} of the car."
+            help=HELP[col],
         )
 
     # Interactive sliders for numerical features
-    user_data['Mileage'] = st.sidebar.slider("Enter Mileage (in miles)", min_value=0, max_value=500000, step=1000, key='pick_Mileage', help="Adjust mileage to get a car close to your requirement.")
-    user_data['Year'] = st.sidebar.slider("Enter Year", min_value=1920, max_value=2025, step=1, key='pick_Year', help="Adjust the year of the car.")
+    user_data['Mileage'] = st.sidebar.slider(LABELS['Mileage'], min_value=0, max_value=500000, step=1000,
+                                             key='pick_Mileage', help=HELP['Mileage'])
+    user_data['Year'] = st.sidebar.slider(LABELS['Year'], min_value=1920, max_value=2025, step=1,
+                                          key='pick_Year', help=HELP['Year'])
     user_data['Price(USD)'] = st.sidebar.select_slider(
-        "Enter Price (in USD)",
+        LABELS['Price(USD)'],
         options=price_options(data['Price(USD)'].max()),
         format_func=lambda p: f"${p:,}",
         key='pick_Price(USD)',
-        help="Target price: recommendations are cars near this price, not a hard maximum.",
+        help=HELP['Price(USD)'],
     )
 
     # Allow user to rate the importance of each feature
     weights = {}
     with st.sidebar.expander("Advanced: tune it yourself"):
-        st.caption("How much each feature matters. 0 = doesn't matter at all.")
-        weights['Fuel type'] = st.slider("Fuel Type Weight", 0.0, 1.0, key='w_Fuel type', help="Rate how important the fuel type is.")
-        weights['Engine'] = st.slider("Engine Weight", 0.0, 1.0, key='w_Engine', help="Rate how important the engine type is.")
-        weights['Transmission'] = st.slider("Transmission Weight", 0.0, 1.0, key='w_Transmission', help="Rate how important the transmission is.")
-        weights['Drivetrain'] = st.slider("Drivetrain Weight", 0.0, 1.0, key='w_Drivetrain', help="Rate how important the drivetrain is.")
-        weights['Mileage'] = st.slider("Mileage Weight", 0.0, 1.0, key='w_Mileage', help="Rate how important the mileage is.")
-        weights['Year'] = st.slider("Year Weight", 0.0, 1.0, key='w_Year', help="Rate how important the car's year is.")
-        weights['Price(USD)'] = st.slider("Price Weight", 0.0, 1.0, key='w_Price(USD)', help="Rate how important the car price is.")
-        weights['State'] = st.slider("State Weight", 0.0, 1.0, key='w_State', help="Rate how important the car's location is.")
+        st.caption("How much each feature matters when ranking. 0 = doesn't matter at all.")
+        for feature in ['Price(USD)', 'Mileage', 'Year', 'Drivetrain', 'Transmission', 'Fuel type',
+                        'Engine', 'State']:
+            weights[feature] = st.slider(WEIGHT_LABELS[feature], 0.0, 1.0,
+                                         key=f'w_{feature}', help=WEIGHT_HELP[feature])
 
     return pd.DataFrame([user_data])[FEATURES], weights
 
@@ -152,12 +151,13 @@ else:
             with photo_col:
                 show_photo(row['Make'], row['Model'])
             with info_col:
-                st.write(f"Year: {row['Year']}")
-                st.write(f"Mileage: {int(row['Mileage']):,} miles")
+                st.write(f"Model year: {row['Year']}")
+                st.write(f"Odometer: {int(row['Mileage']):,} miles")
+                st.write(f"Condition: {display_value('State', row['State'])}")
                 st.write(f"Engine: {row['Engine']}")
                 st.write(f"Drivetrain: {row['Drivetrain']}")
-                st.write(f"Transmission: {row['Transmission']}")
-                st.write(f"Fuel Type: {row['Fuel type']}")
+                st.write(f"Gearbox: {row['Transmission']}")
+                st.write(f"Fuel: {row['Fuel type']}")
                 st.write(f"Similarity Score: {row['Similarity']:.2f}")
 
     # Button to expand all details about recommended cars

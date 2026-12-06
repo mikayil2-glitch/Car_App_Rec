@@ -26,3 +26,25 @@ def test_stops_strictly_increase_and_stop_at_first_covering_value():
     assert all(a < b for a, b in zip(stops, stops[1:]))
     assert stops[-1] == 4_000_000
     assert price_options(450_000)[-1] == 500_000
+
+
+from controls import HELP, LABELS, WEIGHT_HELP, WEIGHT_LABELS, display_value
+from recommender import FEATURES
+
+
+def test_every_feature_has_label_and_tooltips():
+    for f in FEATURES:
+        assert LABELS[f] and HELP[f] and WEIGHT_HELP[f] and WEIGHT_LABELS[f]
+
+
+def test_condition_is_not_described_as_location():
+    # The original app labelled this column "the car's location"; it is new/used/certified.
+    assert LABELS['State'] == 'Condition'
+    for text in (HELP['State'], WEIGHT_HELP['State']):
+        assert 'location' not in text.lower()
+    assert sorted(DATA['State'].unique()) == ['certified', 'new', 'used']
+    assert display_value('State', 'certified') == 'Certified pre-owned'
+
+
+def test_price_help_says_target_not_maximum():
+    assert 'target' in HELP['Price(USD)'] and 'not a hard maximum' in HELP['Price(USD)']
