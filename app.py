@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import warnings
 
+from controls import price_options
 from photos import find_photo
 from recommender import CATEGORICAL, DEFAULT_WEIGHTS, FEATURES, encode, fit_encoding, recommend
 
@@ -36,7 +37,13 @@ def get_user_input():
     # Interactive sliders for numerical features
     user_data['Mileage'] = st.sidebar.slider("Enter Mileage (in miles)", min_value=0, max_value=500000, value=10000, step=1000, help="Adjust mileage to get a car close to your requirement.")
     user_data['Year'] = st.sidebar.slider("Enter Year", min_value=1920, max_value=2025, value=2020, step=1, help="Adjust the year of the car.")
-    user_data['Price(USD)'] = st.sidebar.slider("Enter Price (in USD)", min_value=0, max_value=200000, value=20000, step=1000, help="Set the maximum price range.")
+    user_data['Price(USD)'] = st.sidebar.select_slider(
+        "Enter Price (in USD)",
+        options=price_options(data['Price(USD)'].max()),
+        value=20000,
+        format_func=lambda p: f"${p:,}",
+        help="Target price: recommendations are cars near this price, not a hard maximum.",
+    )
 
     # Allow user to rate the importance of each feature
     weights = dict(DEFAULT_WEIGHTS)
