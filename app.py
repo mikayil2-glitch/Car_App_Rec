@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import warnings
 
+from photos import find_photo
 from recommender import CATEGORICAL, DEFAULT_WEIGHTS, FEATURES, encode, fit_encoding, recommend
 
 # Ignore warnings
@@ -59,6 +60,25 @@ indices, distances = recommend(X, encode(df_user_input, encoding)[0], encoding, 
 recommended_cars = data.iloc[indices].copy()
 recommended_cars['Similarity'] = 1 - distances  # Similarity score (1 - distance)
 
+# Representative model photos from Wikipedia, looked up once per make/model per day.
+# A failed lookup raises, so st.cache_data does not cache it and the next run retries.
+@st.cache_data(ttl=24 * 60 * 60, show_spinner=False)
+def cached_photo(make, model):
+    return find_photo(make, model)
+
+def show_photo(make, model):
+    try:
+        photo = cached_photo(make, model)
+    except Exception:
+        st.caption("Photo couldn't be loaded right now.")
+        return
+    if photo is None:
+        st.caption("No photo found for this model.")
+        return
+    st.image(photo.image_url, width="stretch")
+    st.caption(f"Representative photo of the [{photo.page_title}]({photo.page_url}) "
+               "from Wikipedia; not the listed car.")
+
 # Check if there are any recommended cars
 if recommended_cars.empty:
     st.error('No recommendations found within the specified threshold. Please adjust your preferences and try again.')
@@ -67,13 +87,17 @@ else:
     st.subheader('Top 5 Recommended Cars:')
     for idx, row in recommended_cars.iterrows():
         with st.expander(f"{row['Make']} {row['Model']} - ${row['Price(USD)']:,.2f}"):
-            st.write(f"Year: {row['Year']}")
-            st.write(f"Mileage: {int(row['Mileage']):,} miles")
-            st.write(f"Engine: {row['Engine']}")
-            st.write(f"Drivetrain: {row['Drivetrain']}")
-            st.write(f"Transmission: {row['Transmission']}")
-            st.write(f"Fuel Type: {row['Fuel type']}")
-            st.write(f"Similarity Score: {row['Similarity']:.2f}")
+            photo_col, info_col = st.columns([1, 2])
+            with photo_col:
+                show_photo(row['Make'], row['Model'])
+            with info_col:
+                st.write(f"Year: {row['Year']}")
+                st.write(f"Mileage: {int(row['Mileage']):,} miles")
+                st.write(f"Engine: {row['Engine']}")
+                st.write(f"Drivetrain: {row['Drivetrain']}")
+                st.write(f"Transmission: {row['Transmission']}")
+                st.write(f"Fuel Type: {row['Fuel type']}")
+                st.write(f"Similarity Score: {row['Similarity']:.2f}")
 
     # Button to expand all details about recommended cars
     if st.button('Show Full Details'):
