@@ -149,9 +149,15 @@ def is_trail_rig(df):
 
 
 def is_fuel_sipper(df):
+    """EVs always; hybrids and small engines only when they aren't performance cars.
+
+    Performance hybrids (Ferrari 296 GTB, Panamera Turbo S E-Hybrid) use the battery
+    for power, not mileage, so they don't belong next to a Prius.
+    """
+    electric = df['Fuel type'] == 'Electric'
     small = displacement_litres(df['Engine']) <= 1.6
-    return (df['Fuel type'].isin(['Hybrid', 'Electric']) | (df['Engine'] == 'Electric/Hybrid')
-            | (df['Engine'] == '3-Cylinder') | small)
+    frugal = (df['Fuel type'] == 'Hybrid') | (df['Engine'] == 'Electric/Hybrid') | (df['Engine'] == '3-Cylinder') | small
+    return electric | (frugal & ~is_sport(df))
 
 
 def is_sleeper(df):
@@ -266,3 +272,25 @@ def tag_listings(df: pd.DataFrame) -> pd.DataFrame:
 def tag_coverage(tags: pd.DataFrame) -> pd.Series:
     """Share of listings carrying each tag."""
     return tags.mean().rename(lambda k: VIBES_BY_KEY[k].name)
+
+
+ANY = 'any'
+# Sidebar starting values when no vibe is chosen (the app's original defaults).
+BASE_NUMERIC_PICKS = {'Mileage': 10_000, 'Year': 2020, 'Price(USD)': 20_000}
+
+
+def preset_values(key: str, categories: dict):
+    """Full sidebar state for a vibe: (picks for every feature, weights for every feature).
+
+    Anything the vibe doesn't specify falls back to the defaults, so switching vibes never
+    leaves a previous vibe's settings behind.
+    """
+    from recommender import CATEGORICAL, DEFAULT_WEIGHTS  # local import keeps vibes.py usable alone
+
+    picks = {col: categories[col][0] for col in CATEGORICAL}
+    picks.update(BASE_NUMERIC_PICKS)
+    if key == ANY:
+        return picks, dict(DEFAULT_WEIGHTS)
+    vibe = VIBES_BY_KEY[key]
+    picks.update(vibe.picks)
+    return picks, dict(vibe.weights)

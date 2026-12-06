@@ -88,6 +88,9 @@ CASES = [
     (dict(make='Toyota', model='Prius LE', fuel='Hybrid'), 'sipper', True),
     (dict(make='Mitsubishi', model='Mirage ES', engine='1.2L'), 'sipper', True),
     (dict(make='Ford', model='F-150 XLT', engine='5L'), 'sipper', False),
+    (dict(make='Ferrari', model='296 GTB Base', fuel='Hybrid', price=400_000), 'sipper', False),
+    (dict(make='Porsche', model='Panamera E-Hybrid Turbo S', fuel='Hybrid'), 'sipper', False),
+    (dict(make='Hyundai', model='IONIQ 5 SE', fuel='Electric'), 'sipper', True),
     # Sleeper
     (dict(make='Ford', model='Taurus SHO'), 'sleeper', True),
     (dict(make='Audi', model='S6 2.9T Premium Plus'), 'sleeper', True),
@@ -151,3 +154,21 @@ def test_candidates_length_mismatch_rejected():
     X = encode(DATA, ENC)
     with pytest.raises(ValueError):
         recommend(X, X[0], ENC, VIBES_BY_KEY['sport'].weights, candidates=np.ones(3, dtype=bool))
+
+
+from recommender import DEFAULT_WEIGHTS
+from vibes import ANY, preset_values
+
+
+@pytest.mark.parametrize('key', [ANY] + [v.key for v in VIBES])
+def test_preset_values_cover_every_feature(key):
+    picks, weights = preset_values(key, ENC.categories)
+    assert set(picks) == set(FEATURES) and set(weights) == set(FEATURES)
+
+
+def test_preset_values_apply_the_vibe_and_reset_the_rest():
+    picks, weights = preset_values('hyper', ENC.categories)
+    assert picks['Price(USD)'] == 400_000 and weights == VIBES_BY_KEY['hyper'].weights
+    assert picks['Drivetrain'] == ENC.categories['Drivetrain'][0]  # not specified -> default
+    any_picks, any_weights = preset_values(ANY, ENC.categories)
+    assert any_weights == DEFAULT_WEIGHTS and any_picks['Price(USD)'] == 20_000
