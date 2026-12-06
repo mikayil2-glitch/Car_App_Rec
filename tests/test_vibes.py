@@ -160,15 +160,19 @@ from recommender import DEFAULT_WEIGHTS
 from vibes import ANY, preset_values
 
 
+COMMON = {col: DATA[col].astype(str).mode()[0] for col in ['State', 'Drivetrain', 'Fuel type', 'Transmission', 'Engine']}
+
+
 @pytest.mark.parametrize('key', [ANY] + [v.key for v in VIBES])
 def test_preset_values_cover_every_feature(key):
-    picks, weights = preset_values(key, ENC.categories)
+    picks, weights = preset_values(key, COMMON)
     assert set(picks) == set(FEATURES) and set(weights) == set(FEATURES)
 
 
 def test_preset_values_apply_the_vibe_and_reset_the_rest():
-    picks, weights = preset_values('hyper', ENC.categories)
+    picks, weights = preset_values('hyper', COMMON)
     assert picks['Price(USD)'] == 400_000 and weights == VIBES_BY_KEY['hyper'].weights
-    assert picks['Drivetrain'] == ENC.categories['Drivetrain'][0]  # not specified -> default
-    any_picks, any_weights = preset_values(ANY, ENC.categories)
+    # Not specified by the vibe -> the most common value, never an oddity like CNG.
+    assert (picks['State'], picks['Fuel type'], picks['Transmission']) == ('used', 'Gasoline', 'Automatic')
+    any_picks, any_weights = preset_values(ANY, COMMON)
     assert any_weights == DEFAULT_WEIGHTS and any_picks['Price(USD)'] == 20_000

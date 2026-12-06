@@ -279,15 +279,17 @@ ANY = 'any'
 BASE_NUMERIC_PICKS = {'Mileage': 10_000, 'Year': 2020, 'Price(USD)': 20_000}
 
 
-def preset_values(key: str, categories: dict):
+def preset_values(key: str, common: dict):
     """Full sidebar state for a vibe: (picks for every feature, weights for every feature).
 
-    Anything the vibe doesn't specify falls back to the defaults, so switching vibes never
-    leaves a previous vibe's settings behind.
+    `common` maps each categorical feature to its most common value in the listings.
+    Anything the vibe doesn't specify falls back to those, so switching vibes never
+    leaves a previous vibe's settings behind, and unused dropdowns show a typical
+    value (Used, Gasoline, Automatic) instead of an alphabetical oddity like CNG.
     """
     from recommender import CATEGORICAL, DEFAULT_WEIGHTS  # local import keeps vibes.py usable alone
 
-    picks = {col: categories[col][0] for col in CATEGORICAL}
+    picks = {col: common[col] for col in CATEGORICAL}
     picks.update(BASE_NUMERIC_PICKS)
     if key == ANY:
         return picks, dict(DEFAULT_WEIGHTS)

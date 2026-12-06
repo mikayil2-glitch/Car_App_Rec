@@ -21,6 +21,7 @@ data = pd.read_csv(file_path)
 encoding = fit_encoding(data)
 X = encode(data, encoding)
 tags = tag_listings(data)
+most_common = {col: data[col].astype(str).mode()[0] for col in CATEGORICAL}
 
 BADGE_HELP = ("Estimated from the model/trim name and listing details (make, price, drivetrain, "
               "gearbox, engine, color), not from measured specs like horsepower or handling.")
@@ -36,7 +37,7 @@ def vibe_label(key):
 
 def apply_vibe():
     """Load the chosen vibe's preset into every sidebar control."""
-    picks, weights = preset_values(st.session_state['vibe'], encoding.categories)
+    picks, weights = preset_values(st.session_state['vibe'], most_common)
     for feature, value in picks.items():
         st.session_state[f'pick_{feature}'] = value
     for feature, value in weights.items():
