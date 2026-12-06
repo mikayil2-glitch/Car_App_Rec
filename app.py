@@ -1,9 +1,9 @@
 import streamlit as st
 import pandas as pd
 import warnings
+from pathlib import Path
 
 from controls import HELP, LABELS, WEIGHT_HELP, WEIGHT_LABELS, display_value, price_options
-from photos import find_photo
 from recommender import CATEGORICAL, FEATURES, encode, fit_encoding, recommend
 from vibes import ANY, VIBES, VIBES_BY_KEY, preset_values, tag_listings
 
@@ -111,24 +111,34 @@ indices, distances = recommend(X, encode(df_user_input, encoding)[0], encoding, 
 recommended_cars = data.iloc[indices].copy()
 recommended_cars['Similarity'] = 1 - distances  # Similarity score (1 - distance)
 
-# Representative model photos from Wikipedia, looked up once per make/model per day.
-# A failed lookup raises, so st.cache_data does not cache it and the next run retries.
-@st.cache_data(ttl=24 * 60 * 60, show_spinner=False)
-def cached_photo(make, model):
-    return find_photo(make, model)
+# Year-matched photos from Wikimedia Commons, looked up offline by
+# scripts/build_photo_index.py (Wikimedia rate-limits live lookups). No network here.
+PHOTO_INDEX = Path('photo_index.csv')
 
-def show_photo(make, model):
-    try:
-        photo = cached_photo(make, model)
-    except Exception:
-        st.caption("Photo couldn't be loaded right now.")
+@st.cache_data(show_spinner=False)
+def load_photo_index(mtime):
+    index = pd.read_csv(PHOTO_INDEX, dtype=str, keep_default_na=False)  # 'True'/'False'/'' stay text
+    return {(int(r['Year']), r['Make'], r['Model']): r for r in index.to_dict('records')}
+
+photo_index = load_photo_index(PHOTO_INDEX.stat().st_mtime) if PHOTO_INDEX.exists() else None
+
+def show_photo(make, model, year):
+    if photo_index is None:
+        st.caption("Photos unavailable: photo_index.csv hasn't been built "
+                   "(run `python scripts/build_photo_index.py`).")
         return
-    if photo is None:
-        st.caption("No photo found for this model.")
+    entry = photo_index.get((int(year), make, str(model)))
+    if entry is None:
+        st.caption("This listing isn't in the photo index; rebuild it after changing the data.")
         return
-    st.image(photo.image_url, width="stretch")
-    st.caption(f"Representative photo of the [{photo.page_title}]({photo.page_url}) "
-               "from Wikipedia; not the listed car.")
+    if not entry['image_url']:
+        st.caption(f"No photo of a {year} {make} {model} available. "
+                   "We only show photos of the right model year, never a different generation.")
+        return
+    st.image(entry['image_url'], width="stretch")
+    note = "" if entry['exact'] == 'True' else f" Closest model year found: **{entry['photo_year']}**."
+    st.caption(f"Photo: [{entry['title']}]({entry['page_url']}), Wikimedia Commons. "
+               f"Same model, not the listed car.{note}")
 
 def vibes_of(index):
     return [VIBES_BY_KEY[k] for k, on in tags.loc[index].items() if on]
@@ -150,7 +160,7 @@ else:
                                  help=BADGE_HELP)
             photo_col, info_col = st.columns([1, 2])
             with photo_col:
-                show_photo(row['Make'], row['Model'])
+                show_photo(row['Make'], row['Model'], row['Year'])
             with info_col:
                 st.write(f"Model year: {row['Year']}")
                 st.write(f"Odometer: {int(row['Mileage']):,} miles")
