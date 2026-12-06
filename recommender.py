@@ -75,10 +75,18 @@ def column_weights(enc: Encoding, weights: dict) -> np.ndarray:
     return np.array([weights[f] for f in enc.column_feature], dtype=float)
 
 
-def recommend(X: np.ndarray, query: np.ndarray, enc: Encoding, weights: dict, k: int = 5):
-    """Return (row indices, distances) of the k listings closest to `query`, nearest first."""
+def recommend(X: np.ndarray, query: np.ndarray, enc: Encoding, weights: dict, k: int = 5,
+              candidates=None):
+    """Return (row indices, distances) of the k listings closest to `query`, nearest first.
+
+    `candidates` is an optional boolean mask over the rows of X; only those rows can be
+    returned. Fewer than k results come back when fewer than k rows are candidates.
+    """
     w = column_weights(enc, weights)
-    diff = (X - query.reshape(1, -1)) * w
+    pool = np.arange(len(X)) if candidates is None else np.flatnonzero(np.asarray(candidates, dtype=bool))
+    if candidates is not None and len(candidates) != len(X):
+        raise ValueError(f"candidates has {len(candidates)} entries for {len(X)} listings")
+    diff = (X[pool] - query.reshape(1, -1)) * w
     distances = np.sqrt((diff ** 2).sum(axis=1))
     order = np.argsort(distances, kind='stable')[:k]
-    return order, distances[order]
+    return pool[order], distances[order]
