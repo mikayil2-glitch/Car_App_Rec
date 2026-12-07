@@ -49,12 +49,42 @@ CASES = [
     (dict(make='Mercedes-Benz', model='C 300 AMG Line'), 'sport', False),
     (dict(make='Ford', model='Mustang Mach-E Premium', fuel='Electric'), 'sport', False),
     (dict(make='Chevrolet', model='Silverado 1500 LT'), 'sport', False),
-    # Hyper
-    (dict(make='Ferrari', model='296 GTB Base', price=350_000), 'hyper', True),
-    (dict(make='Porsche', model='911 GT3 RS', price=320_000), 'hyper', True),
-    (dict(make='Porsche', model='911 Carrera', price=120_000), 'hyper', False),
-    (dict(make='Toyota', model='Corolla LE', price=22_000), 'hyper', False),
+    # Supercar: exotic, mostly mid-engined performance cars
+    (dict(make='Ferrari', model='296 GTB Base', year=2023, price=350_000), 'super', True),
+    (dict(make='Ferrari', model='SF90 Spider Base', year=2022, price=700_000), 'super', True),  # 986 hp, under the ~1000 hp line
+    (dict(make='Ferrari', model='F12berlinetta Base', year=2014, price=230_000), 'super', True),
+    (dict(make='Lamborghini', model='Huracan EVO EVO Spyder', year=2020, price=240_000), 'super', True),
+    (dict(make='Lamborghini', model='Aventador SVJ Roadster', year=2021, price=800_000), 'super', True),
+    (dict(make='McLaren', model='720S Performance', year=2019, price=250_000), 'super', True),
+    (dict(make='Audi', model='R8 5.2 V10', year=2017, price=140_000), 'super', True),
+    (dict(make='Acura', model='NSX Base', year=2017, price=140_000), 'super', True),
+    (dict(make='Chevrolet', model='Corvette Z06', year=2023, price=110_000), 'super', True),
+    (dict(make='Maserati', model='MC20 Base', year=2022, price=185_000), 'super', True),
+    # ...and exotic badges or big prices that are NOT supercars
+    (dict(make='Ferrari', model='Roma Coupe', year=2022, price=270_000), 'super', False),        # front-engine GT
+    (dict(make='Ferrari', model='Portofino M Base', year=2022, price=300_000), 'super', False),
+    (dict(make='Ferrari', model='California T', year=2016, price=130_000), 'super', False),
+    (dict(make='Ferrari', model='GTC4Lusso V8', year=2018, price=240_000), 'super', False),
+    (dict(make='Lamborghini', model='Urus Performante', year=2023, price=320_000), 'super', False),  # SUV
+    (dict(make='McLaren', model='GT Luxe', year=2021, price=155_000), 'super', False),          # McLaren's GT
+    (dict(make='Chevrolet', model='Corvette Z06', year=2019, price=80_000), 'super', False),   # front-engine C7
+    (dict(make='Nissan', model='GT-R Premium', year=2021, price=338_000), 'super', False),
+    (dict(make='Porsche', model='911 Turbo S', year=2022, price=250_000), 'super', False),
+    (dict(make='Lamborghini', model='Revuelto Base', year=2024, price=830_000), 'super', False),  # it's a hypercar
+    # Hypercar: ~1000 hp or limited-run halo cars
+    (dict(make='Bugatti', model='Chiron Fully Exposed Carbon', year=2018, price=3_350_000), 'hyper', True),
+    (dict(make='Koenigsegg', model='Regera Regera', year=2021, price=4_000_000), 'hyper', True),
+    (dict(make='Lamborghini', model='Revuelto Base', year=2024, price=830_000), 'hyper', True),
+    (dict(make='Ferrari', model='LaFerrari', year=2015, price=4_000_000), 'hyper', True),
+    (dict(make='McLaren', model='P1 Base', year=2014, price=1_500_000), 'hyper', True),
+    (dict(make='Porsche', model='918 Spyder', year=2015, price=1_800_000), 'hyper', True),
+    (dict(make='Ferrari', model='SF90 Spider Base', year=2022, price=700_000), 'hyper', False),
+    (dict(make='Lamborghini', model='Aventador SVJ Roadster', year=2021, price=800_000), 'hyper', False),
+    (dict(make='Nissan', model='GT-R Premium', year=2021, price=338_000), 'hyper', False),  # price alone isn't enough
+    (dict(make='Porsche', model='911 GT3 RS', price=320_000), 'hyper', False),
+    (dict(make='Ferrari', model='Roma Coupe', year=2022, price=270_000), 'hyper', False),
     (dict(make='Rolls-Royce', model='Cullinan', price=400_000), 'hyper', False),
+    (dict(make='Mercedes-Benz', model='GLE 350 Base', price=60_000), 'hyper', False),
     # Old Money
     (dict(make='Rolls-Royce', model='Ghost Base', color='Black'), 'old_money', True),
     (dict(make='Land Rover', model='Range Rover HSE', color='Silver'), 'old_money', True),
@@ -135,11 +165,12 @@ def test_preset_is_consistent(vibe):
 def test_every_vibe_has_cars_and_filtering_keeps_only_them(vibe):
     tags = tag_listings(DATA)
     mask = tags[vibe.key].to_numpy()
-    assert mask.sum() >= 5, f"{vibe.name} has only {mask.sum()} cars"
+    # Hypercars are genuinely rare (4 listings); every other vibe has plenty.
+    assert mask.sum() >= (3 if vibe.key == 'hyper' else 5), f"{vibe.name} has only {mask.sum()} cars"
     X = encode(DATA, ENC)
     query = encode(DATA.iloc[[0]][FEATURES], ENC)[0]
     idx, _ = recommend(X, query, ENC, vibe.weights, k=5, candidates=mask)
-    assert len(idx) == 5 and mask[idx].all()
+    assert len(idx) == min(5, mask.sum()) and mask[idx].all()
 
 
 def test_candidates_smaller_than_k_returns_only_candidates():
@@ -171,8 +202,13 @@ def test_preset_values_cover_every_feature(key):
 
 def test_preset_values_apply_the_vibe_and_reset_the_rest():
     picks, weights = preset_values('hyper', COMMON)
-    assert picks['Price(USD)'] == 400_000 and weights == VIBES_BY_KEY['hyper'].weights
+    assert picks['Price(USD)'] == 1_000_000 and weights == VIBES_BY_KEY['hyper'].weights
     # Not specified by the vibe -> the most common value, never an oddity like CNG.
     assert (picks['State'], picks['Fuel type'], picks['Transmission']) == ('used', 'Gasoline', 'Automatic')
     any_picks, any_weights = preset_values(ANY, COMMON)
     assert any_weights == DEFAULT_WEIGHTS and any_picks['Price(USD)'] == 20_000
+
+
+def test_supercar_and_hypercar_never_overlap():
+    tags = tag_listings(DATA)
+    assert not (tags['super'] & tags['hyper']).any()

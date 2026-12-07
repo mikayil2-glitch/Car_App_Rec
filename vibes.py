@@ -88,8 +88,49 @@ def is_sport(df):
             | make_is(df, *EXOTIC_MAKES, 'Lotus')) & ~model_has(df, COMMERCIAL)
 
 
+# Supercar vs hypercar. There is no official definition; these lines follow the most-cited
+# press usage (Autocar, Gear Patrol, The Drive, Hagerty, evo):
+# - Hypercar: the top tier above supercars, roughly 1,000 hp or a limited-run halo car
+#   (Chiron, Koenigsegg, LaFerrari, P1, 918, Revuelto). Price alone does not make one:
+#   a $338k GT-R listing is still a GT-R.
+# - Supercar: exotic, usually mid-engined performance cars (Huracan, 488, 720S, R8, NSX,
+#   C8 Z06, MC20) and the front-engined V12 berlinettas (812, F12).
+# - Neither: front-engined GTs (Ferrari Roma, Portofino, California, GTC4Lusso, FF;
+#   McLaren GT) and SUVs (Lamborghini Urus), even though they wear exotic badges.
+HYPER_MAKES = ('Bugatti', 'Koenigsegg', 'Pagani', 'Rimac')
+
+
 def is_hyper(df):
-    return make_is(df, *EXOTIC_MAKES) | (is_sport(df) & (df['Price(USD)'] >= 300_000))
+    return (make_is(df, *HYPER_MAKES)
+            | (make_is(df, 'Ferrari') & model_has(df, words('LaFerrari', 'Enzo', 'F40', 'F50', 'F80')))
+            | (make_is(df, 'McLaren') & model_has(df, words('P1', 'Senna', 'Speedtail', 'Elva', 'W1')))
+            | (make_is(df, 'Lamborghini') & model_has(df, words('Revuelto', 'Sian', 'Sián', 'Veneno',
+                                                                 'Centenario')))
+            | (make_is(df, 'Porsche') & model_has(df, words('918', 'Carrera GT')))
+            | (make_is(df, 'Mercedes-Benz') & model_has(df, words('AMG ONE', 'AMG One')))
+            | (make_is(df, 'Aston Martin') & model_has(df, words('Valkyrie'))))
+
+
+def is_supercar(df):
+    ferrari = make_is(df, 'Ferrari') & model_has(df, r'^(?:Dino )?' + words(
+        '308', '328', '348', 'F355', '355', '360', 'F430', '430', '458', '488', 'F8', '296', 'SF90',
+        'Testarossa', '512', 'F512', '550', '575', '575M', '599', 'F12', 'F12berlinetta', 'F12tdf', '812',
+        'Daytona SP3', '12Cilindri')) & ~model_has(df, words('GT4'))  # Dino 308 GT4 is a 2+2
+    lamborghini = make_is(df, 'Lamborghini') & model_has(df, words(
+        'Huracan', 'Huracán', 'Gallardo', 'Aventador', 'Murcielago', 'Murciélago', 'Diablo', 'Countach',
+        'Temerario', 'Reventon'))
+    mclaren_gt = model_has(df, r'^GTS?(?![\w-])')  # McLaren GT / GTS: the brand's grand tourer
+    mclaren = make_is(df, 'McLaren') & ~mclaren_gt
+    corvette = (make_is(df, 'Chevrolet') & model_has(df, words('Corvette'))
+                & model_has(df, words('Z06', 'ZR1', 'ZR1X')) & (df['Year'] >= 2023))  # mid-engine C8 only
+    ford_gt = make_is(df, 'Ford') & model_has(df, r'^GT(?![\w-])') & df['Year'].isin(
+        [2005, 2006, *range(2017, 2023)])
+    others = ((make_is(df, 'Audi') & model_has(df, words('R8')))
+              | (make_is(df, 'Acura', 'Honda') & model_has(df, words('NSX')))
+              | (make_is(df, 'Maserati') & model_has(df, words('MC20', 'MCPura', 'MC12')))
+              | (make_is(df, 'Mercedes-Benz') & model_has(df, words('SLS', 'SLR', 'Black Series')))
+              | (make_is(df, 'Lexus') & model_has(df, words('LFA'))))
+    return (ferrari | lamborghini | mclaren | corvette | ford_gt | others) & ~is_hyper(df)
 
 
 def is_old_money(df):
@@ -224,10 +265,16 @@ VIBES = [
                 'Mileage': 20_000, 'Year': 2020, 'Price(USD)': 50_000},
          weights=_w(Drivetrain=0.25, Transmission=0.15, Fuel_type=0.1, Mileage=0.1, Year=0.1, Price=0.3),
          why='Driver\'s cars: RWD and a stick get a bonus, but AWD/automatic sports cars still qualify.'),
-    Vibe('hyper', 'Hyper', '🚀', 'Poster on your bedroom wall.', is_hyper,
-         picks={'Mileage': 3_000, 'Year': 2022, 'Price(USD)': 400_000},
+    Vibe('super', 'Supercar', '🏎️', 'Poster on your bedroom wall.', is_supercar,
+         picks={'Mileage': 5_000, 'Year': 2021, 'Price(USD)': 250_000},
          weights=_w(Mileage=0.2, Year=0.2, Price=0.3),
-         why='Exotics only. Gearbox and drivetrain don\'t matter here; newness, low miles and price do.'),
+         why='Exotic, mostly mid-engined performance cars: Huracan, 488/F8/296, 720S, R8, NSX, C8 Z06, '
+             'MC20. Front-engined GTs (Roma, Portofino, McLaren GT) and the Urus SUV are not supercars.'),
+    Vibe('hyper', 'Hypercar', '🚀', 'The top 1% of supercars.', is_hyper,
+         picks={'Mileage': 1_000, 'Year': 2022, 'Price(USD)': 1_000_000},
+         weights=_w(Mileage=0.2, Year=0.2, Price=0.3),
+         why='Around 1,000 hp or a limited-run halo car: Bugatti, Koenigsegg, Pagani, LaFerrari, P1, 918, '
+             'Revuelto. Very few for sale, so expect fewer than 5 results.'),
     Vibe('old_money', 'Old Money', '🎩', 'Quiet luxury. Doesn\'t need to shout.', is_old_money,
          picks={'Transmission': 'Automatic', 'Mileage': 15_000, 'Year': 2019, 'Price(USD)': 150_000},
          weights=_w(Transmission=0.05, Mileage=0.1, Year=0.05, Price=0.15),
