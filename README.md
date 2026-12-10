@@ -1,0 +1,70 @@
+# Car Recommendation System
+
+A Streamlit app that recommends used and new cars from about 14,600 Cars.com listings.
+Pick a vibe (Sport, Supercar, Old Money, Trail Rig, ...), set a price, odometer and
+model year, and it shows the 5 closest listings with a photo of the same model year
+and a plain-language comparison against what you asked for.
+
+## Run it
+
+```bash
+python -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/streamlit run app.py
+```
+
+Tests (no network needed):
+
+```bash
+.venv/bin/python -m pytest -q
+```
+
+## How it works
+
+**Ranking (`recommender.py`)** is a weighted nearest-neighbor search.
+- Price, odometer and model year are standardized: one unit = one standard deviation.
+- Condition, drivetrain, fuel, gearbox and engine are one-hot encoded and scaled so any
+  two different values are exactly one unit apart. No category is "closer" to another
+  just because of its spelling.
+- Each feature is multiplied by its importance weight, on the listings and on your
+  target alike, then listings are ranked by straight-line distance. A weight of 0 means
+  the feature is ignored.
+
+**Vibes (`vibes.py`)** are rules over make, model/trim text, year, price, drivetrain,
+gearbox, fuel and color. A vibe filters the listings first; the distance math then
+ranks what's left. The data has no horsepower, handling or body-style columns, so tags
+are estimates from names, and each rule's limits are documented in the code. Supercar
+and hypercar follow the most common press definitions (sources in the code comments).
+
+**Photos (`photos.py`, `photo_index.csv`)** come from Wikimedia Commons and must
+match the listing's make, model and model year (or the year next to it, labelled as
+such). They are looked up offline by `scripts/build_photo_index.py`, because Wikimedia
+rate-limits live lookups. Coverage: 67.5% of listings have an exact-year photo, 21.4%
+an adjacent-year photo, and 11.1% none (the app says so rather than show the wrong car).
+
+**Data cleaning at load (`listings.py`)** drops 328 exact duplicate listings and 3
+impossible odometers (over 500,000 miles, e.g. a new 2024 Honda at 656,000 miles).
+
+## Data
+
+| File | What it is |
+|---|---|
+| `all_vehicle_data.csv` | Raw scrape (`CarsComScraper.ipynb`) |
+| `pre_cleaned_data.csv` | Parsed listings, with the raw engine text |
+| `final_data.csv` | Cleaned listings the app uses (`CleanDatasetForML.ipynb`) |
+| `photo_index.csv` | One photo per (year, make, model), built by `scripts/build_photo_index.py` |
+
+**Engine column fix.** The notebook's `normalize_engine` labelled every engine
+containing "2.5" as a 5-cylinder (671 listings, mostly 2.5 L four-cylinder Mazdas,
+Subarus and Toyotas), missed the hyphenated "I-4"/"V-6" forms, and mixed sizes ("2L"),
+layouts ("V6") and counts in one column. `scripts/fix_engine_column.py` rebuilds the
+column from the raw text with `engine.py`: a cylinder count (3 to 16), Electric, Rotary,
+or Unknown when the listing doesn't say, plus a separate `Engine size (L)` column. The
+notebook itself still contains the old function, so after regenerating `final_data.csv`
+with it, run `python scripts/fix_engine_column.py` again (the app refuses to start
+without the `Engine size (L)` column and says so).
+
+**Known limits.** 26.8% of listings match no vibe. A few model names contain dealer
+marketing text. 142 listings marked "new" have over 1,000 miles (possibly dealer demo
+cars; left as is). The `models/` folder holds files from an earlier version of the app
+and is not used.

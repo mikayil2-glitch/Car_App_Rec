@@ -41,8 +41,8 @@ HELP = {
                  "Flex Fuel can also burn E85 ethanol.",
     'Transmission': "Automatic shifts for you. CVT is an automatic with no fixed gears: smooth and "
                     "efficient. Manual is a stick shift with a clutch pedal; you shift yourself.",
-    'Engine': "Engine size in liters (bigger usually means more power and more fuel used) or "
-              "cylinder layout (V6, V8...). Listings report this inconsistently.",
+    'Engine': "Number of cylinders (more usually means more power and more fuel used). "
+              "Electric means no gas engine. Unknown means the listing didn't say.",
     'Mileage': "Miles already driven. We look for cars near this number.",
     'Year': "The car's model year. We look for cars near this year.",
     'Price(USD)': "We look for cars near this price; it is a target, not a hard maximum.",
@@ -64,3 +64,75 @@ def display_value(feature: str, value) -> str:
     if feature == 'State':
         return CONDITION_NAMES.get(value, str(value))
     return str(value)
+
+
+def display_model(model) -> str:
+    """Model/trim text as shown to users: placeholder words removed, repeated words collapsed.
+
+    The listings contain scraper artifacts such as "Revuelto NULL", "Testarossa .",
+    "Huracan Sterrato Sterrato", "Veloster N N" and "AMG C 43 AMG C 43 4MATIC". Only the
+    display changes; the raw text is still used for tagging and photo lookups.
+    """
+    words = [w for w in str(model).split() if w not in ('NULL', '.', '-', '\u2013', 'nan')]
+    if not words:
+        return str(model)
+    # Remove a phrase that is immediately repeated ("A B A B" -> "A B"), longest first.
+    changed = True
+    while changed:
+        changed = False
+        for size in range(len(words) // 2, 0, -1):
+            for start in range(len(words) - 2 * size + 1):
+                if words[start:start + size] == words[start + size:start + 2 * size]:
+                    del words[start + size:start + 2 * size]
+                    changed = True
+                    break
+            if changed:
+                break
+    return ' '.join(words)
+
+
+def display_engine(category, size) -> str:
+    """'4-Cylinder, 2.5 L', 'Electric', or 'Unknown'."""
+    try:
+        size = float(size)
+    except (TypeError, ValueError):
+        size = float('nan')
+    if size == size and category != 'Electric':  # size is not NaN
+        return f"{category}, {size:.1f} L"
+    return str(category)
+
+
+def match_details(target: dict, car, weights: dict) -> list:
+    """Plain-language comparison of one recommended car against what the user asked for.
+
+    Only features the user gave a weight above 0 are listed, most important first, so
+    the explanation matches what the ranking actually used. Replaces the old
+    "Similarity Score" (1 - distance), which could go negative and had no meaning a
+    user could check.
+    """
+    order = sorted((f for f in LABELS if weights.get(f, 0) > 0), key=lambda f: -weights[f])
+    lines = []
+    for f in order:
+        want, have = target[f], car[f]
+        if f == 'Price(USD)':
+            diff = int(have) - int(want)
+            lines.append(f"Price: right on your ${int(want):,} target" if diff == 0 else
+                         f"Price: ${abs(diff):,} {'over' if diff > 0 else 'under'} your ${int(want):,} target")
+        elif f == 'Mileage':
+            diff = int(have) - int(want)
+            lines.append(f"Odometer: right on your {int(want):,}-mile target" if diff == 0 else
+                         f"Odometer: {abs(diff):,} miles {'more' if diff > 0 else 'fewer'} than your "
+                         f"{int(want):,}-mile target")
+        elif f == 'Year':
+            diff = int(have) - int(want)
+            plural = 's' if abs(diff) != 1 else ''
+            lines.append(f"Model year: {int(have)}, same as your target" if diff == 0 else
+                         f"Model year: {int(have)}, {abs(diff)} year{plural} "
+                         f"{'newer' if diff > 0 else 'older'} than your {int(want)} target")
+        else:
+            shown = display_value(f, have)
+            if str(have) == str(want):
+                lines.append(f"\u2705 {WEIGHT_LABELS[f]}: {shown}")
+            else:
+                lines.append(f"\u274c {WEIGHT_LABELS[f]}: {shown} (you picked {display_value(f, want)})")
+    return lines

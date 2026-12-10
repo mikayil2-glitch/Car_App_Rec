@@ -1,27 +1,40 @@
 import streamlit as st
 import pandas as pd
-import warnings
 from pathlib import Path
 
-from controls import HELP, LABELS, WEIGHT_HELP, WEIGHT_LABELS, display_value, price_options
+from controls import (HELP, LABELS, WEIGHT_HELP, WEIGHT_LABELS, display_engine, display_model,
+                      display_value, match_details, price_options)
+from listings import load_listings
 from recommender import CATEGORICAL, FEATURES, encode, fit_encoding, recommend
 from vibes import ANY, VIBES, VIBES_BY_KEY, preset_values, tag_listings
 
-# Ignore warnings
-warnings.filterwarnings('ignore')
-
-# Set page config with a new background and title
 st.set_page_config(page_title="Car Recommendation System", page_icon="🚗", layout="wide")
 
-# Loading the Data
-file_path = 'final_data.csv'
-data = pd.read_csv(file_path)
+DATA_FILE = Path('final_data.csv')
 
-# Encode listings: standardized numerics + one-hot categories (see recommender.py)
-encoding = fit_encoding(data)
-X = encode(data, encoding)
-tags = tag_listings(data)
-most_common = {col: data[col].astype(str).mode()[0] for col in CATEGORICAL}
+
+@st.cache_resource(show_spinner="Loading listings...")
+def load_model(mtime):
+    """Load, clean, encode and tag the listings once per server, not on every click.
+
+    Streamlit reruns this whole script on every interaction; caching keeps that fast.
+    `mtime` makes the cache refresh when the CSV changes. Nothing here is mutated later.
+    """
+    data, dropped = load_listings(DATA_FILE)
+    encoding = fit_encoding(data)  # standardized numerics + one-hot categories (recommender.py)
+    return {
+        'data': data,
+        'dropped': dropped,
+        'encoding': encoding,
+        'X': encode(data, encoding),
+        'tags': tag_listings(data),
+        'most_common': {col: data[col].astype(str).mode()[0] for col in CATEGORICAL},
+    }
+
+
+model = load_model(DATA_FILE.stat().st_mtime)
+data, encoding, X, tags = model['data'], model['encoding'], model['X'], model['tags']
+most_common = model['most_common']
 
 BADGE_HELP = ("Estimated from the model/trim name and listing details (make, price, drivetrain, "
               "gearbox, engine, color), not from measured specs like horsepower or handling.")
@@ -80,7 +93,8 @@ def get_user_input():
     # Interactive sliders for numerical features
     user_data['Mileage'] = st.sidebar.slider(LABELS['Mileage'], min_value=0, max_value=500000, step=1000,
                                              key='pick_Mileage', help=HELP['Mileage'])
-    user_data['Year'] = st.sidebar.slider(LABELS['Year'], min_value=1920, max_value=2025, step=1,
+    user_data['Year'] = st.sidebar.slider(LABELS['Year'], min_value=int(data['Year'].min()),
+                                          max_value=int(data['Year'].max()), step=1,
                                           key='pick_Year', help=HELP['Year'])
     user_data['Price(USD)'] = st.sidebar.select_slider(
         LABELS['Price(USD)'],
@@ -109,7 +123,7 @@ df_user_input, weights = get_user_input()
 indices, distances = recommend(X, encode(df_user_input, encoding)[0], encoding, weights, k=5,
                                candidates=candidates)
 recommended_cars = data.iloc[indices].copy()
-recommended_cars['Similarity'] = 1 - distances  # Similarity score (1 - distance)
+target = df_user_input.iloc[0].to_dict()
 
 # Year-matched photos from Wikimedia Commons, looked up offline by
 # scripts/build_photo_index.py (Wikimedia rate-limits live lookups). No network here.
@@ -132,7 +146,7 @@ def show_photo(make, model, year):
         st.caption("This listing isn't in the photo index; rebuild it after changing the data.")
         return
     if not entry['image_url']:
-        st.caption(f"No photo of a {year} {make} {model} available. "
+        st.caption(f"No photo of a {year} {make} {display_model(model)} available. "
                    "We only show photos of the right model year, never a different generation.")
         return
     st.image(entry['image_url'], width="stretch")
@@ -145,14 +159,16 @@ def vibes_of(index):
 
 # Check if there are any recommended cars
 if recommended_cars.empty:
-    st.error('No recommendations found within the specified threshold. Please adjust your preferences and try again.')
+    st.error('No listings to show. Pick a different vibe and try again.')
 else:
     # Display Recommendations with enhanced visuals
-    st.subheader('Top 5 Recommended Cars:')
+    count = len(recommended_cars)
+    st.subheader(f"Top {count} recommended car{'s' if count != 1 else ''}")
     for idx, row in recommended_cars.iterrows():
         car_vibes = vibes_of(idx)
         emojis = ''.join(v.emoji for v in car_vibes)
-        with st.expander(f"{emojis} {row['Make']} {row['Model']} - ${row['Price(USD)']:,.2f}".strip()):
+        title = f"{emojis} {row['Year']} {row['Make']} {display_model(row['Model'])} - ${row['Price(USD)']:,.0f}"
+        with st.expander(title.strip()):
             if car_vibes:
                 with st.container(horizontal=True):
                     for v in car_vibes:
@@ -165,12 +181,21 @@ else:
                 st.write(f"Model year: {row['Year']}")
                 st.write(f"Odometer: {int(row['Mileage']):,} miles")
                 st.write(f"Condition: {display_value('State', row['State'])}")
-                st.write(f"Engine: {row['Engine']}")
+                st.write(f"Engine: {display_engine(row['Engine'], row['Engine size (L)'])}")
                 st.write(f"Drivetrain: {row['Drivetrain']}")
                 st.write(f"Gearbox: {row['Transmission']}")
                 st.write(f"Fuel: {row['Fuel type']}")
-                st.write(f"Similarity Score: {row['Similarity']:.2f}")
+                reasons = match_details(target, row, weights)
+                if reasons:
+                    st.markdown("**How it compares to what you asked for:**\n"
+                                + "\n".join(f"- {line}" for line in reasons))
 
     # Button to expand all details about recommended cars
     if st.button('Show Full Details'):
-        st.write(recommended_cars.reset_index(drop=True))
+        table = recommended_cars.assign(Model=recommended_cars['Model'].map(display_model))
+        st.dataframe(table.reset_index(drop=True), hide_index=True)
+
+dropped = {reason: n for reason, n in model['dropped'].items() if n}
+if dropped:
+    st.caption(f"Searching {len(data):,} listings. Left out as data errors: "
+               + ", ".join(f"{n:,} {reason}" for reason, n in dropped.items()) + ".")

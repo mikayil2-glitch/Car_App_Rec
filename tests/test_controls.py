@@ -48,3 +48,60 @@ def test_condition_is_not_described_as_location():
 
 def test_price_help_says_target_not_maximum():
     assert 'target' in HELP['Price(USD)'] and 'not a hard maximum' in HELP['Price(USD)']
+
+
+# ------------------------------------------------------------ display helpers
+import pytest  # noqa: E402
+
+from controls import display_engine, display_model, match_details  # noqa: E402
+
+
+@pytest.mark.parametrize('raw,shown', [
+    ('Revuelto NULL', 'Revuelto'), ('Testarossa .', 'Testarossa'),
+    ('Huracan Sterrato Sterrato', 'Huracan Sterrato'), ('Veloster N N', 'Veloster N'),
+    ('Maybach S S 600', 'Maybach S 600'), ('Camry LE', 'Camry LE'),
+    ('Model 3 Long Range', 'Model 3 Long Range'),
+    ('AMG C 43 AMG C 43 4MATIC', 'AMG C 43 4MATIC'), ('EQB 300 EQB 300', 'EQB 300'),
+    ('ALPINA XB7 ALPINA XB7', 'ALPINA XB7'), ('F-350 F-350 XLT', 'F-350 XLT'),
+    ('300M 300M 4 DOOR SEDAN 3.5L V6 HO', '300M 4 DOOR SEDAN 3.5L V6 HO'),
+    ('NULL', 'NULL'),
+])
+def test_display_model(raw, shown):
+    assert display_model(raw) == shown
+
+
+def test_display_engine():
+    assert display_engine('4-Cylinder', 2.5) == '4-Cylinder, 2.5 L'
+    assert display_engine('8-Cylinder', 5.0) == '8-Cylinder, 5.0 L'
+    assert display_engine('Electric', float('nan')) == 'Electric'
+    assert display_engine('Unknown', None) == 'Unknown'
+
+
+TARGET = {'State': 'used', 'Drivetrain': 'AWD', 'Fuel type': 'Gasoline', 'Transmission': 'Automatic',
+          'Engine': '4-Cylinder', 'Mileage': 20_000, 'Year': 2020, 'Price(USD)': 30_000}
+CAR = {'State': 'certified', 'Drivetrain': 'AWD', 'Fuel type': 'Gasoline', 'Transmission': 'Manual',
+       'Engine': '4-Cylinder', 'Mileage': 26_500, 'Year': 2019, 'Price(USD)': 28_750}
+
+
+def test_match_details_lists_only_weighted_features_most_important_first():
+    weights = {'Price(USD)': 0.5, 'Mileage': 0.1, 'Year': 0.2, 'Drivetrain': 0.3, 'Transmission': 0.05,
+               'State': 0.0, 'Fuel type': 0.0, 'Engine': 0.0}
+    assert match_details(TARGET, CAR, weights) == [
+        'Price: $1,250 under your $30,000 target',
+        '✅ Drivetrain: AWD',
+        'Model year: 2019, 1 year older than your 2020 target',
+        'Odometer: 6,500 miles more than your 20,000-mile target',
+        '❌ Gearbox: Manual (you picked Automatic)',
+    ]
+
+
+def test_match_details_exact_hits_and_condition_names():
+    weights = dict.fromkeys(TARGET, 0.0) | {'Price(USD)': 1.0, 'Year': 0.9, 'Mileage': 0.8, 'State': 0.7}
+    car = TARGET | {'State': 'certified'}
+    assert match_details(TARGET, car, weights) == [
+        'Price: right on your $30,000 target',
+        'Model year: 2020, same as your target',
+        'Odometer: right on your 20,000-mile target',
+        '❌ Condition: Certified pre-owned (you picked Used)',
+    ]
+    assert match_details(TARGET, car, dict.fromkeys(TARGET, 0.0)) == []
