@@ -44,8 +44,9 @@ MAKE_ALIASES = {
 
 PHOTO_EXTENSIONS = ('.jpg', '.jpeg', '.png', '.webp')
 
-# Sub-brands that are not a nameplate on their own ("AMG EQE" is not "AMG GT").
-NOT_A_NAMEPLATE_ALONE = {'AMG', 'Maybach'}
+# Sub-brands that are not a nameplate on their own ("AMG EQE" is not "AMG GT", and Audi
+# "RS 5" is not "RS Q8" or "RS e-tron GT").
+NOT_A_NAMEPLATE_ALONE = {'AMG', 'Maybach', 'RS'}
 
 # Words that, right after a nameplate, make it a DIFFERENT car: Mustang vs Mustang
 # Mach-E, Rogue vs Rogue Sport, Range Rover vs Range Rover Evoque, Prius vs Prius c,
@@ -54,7 +55,14 @@ NOT_A_NAMEPLATE_ALONE = {'AMG', 'Maybach'}
 # also rejects some same-car photos (a "Wrangler Sport" photo for a "Wrangler
 # Rubicon"), which is the safe direction.
 SUBMODEL_WORDS = {'sport', 'mach-e', 'cross', 'evoque', 'velar', 'connect', 'c', 'v', 'l', 'ev', 'euv',
-                  'prime', 'prado', 'alltrack', 'sportwagen', 'trac', 'hybrid', 'max', 'classic'}
+                  'prime', 'prado', 'alltrack', 'sportwagen', 'trac', 'hybrid', 'max', 'classic',
+                  # A different vehicle (Encore GX, RS e-tron GT, Elantra N, Tiguan Allspace)...
+                  'gx', 'e-tron', 'n', 'allspace',
+                  }
+# Words that mean a different-looking car wherever they appear in the title, so the whole
+# title is checked, not just the next word ("Challenger SRT Demon 170", "Arteon R-Line
+# Shooting Break"): widebody halo versions and different body styles.
+HALO_WORDS = {'trx', 'raptor', 'demon', 'avant', 'shooting'}
 # Shots that don't show what the car looks like.
 NOT_A_CAR_SHOT = re.compile(
     # Letter boundaries, not \b: titles glue dates onto words ("rear6.21.20").
@@ -158,8 +166,12 @@ def _score(file_title: str, prefix: str, trim_words: list):
     if NOT_A_CAR_SHOT.search(rest):
         return None
     next_word = re.match(r'[\w-]*', rest.lstrip(' -,()')).group(0)
-    if next_word in SUBMODEL_WORDS and not (trim_words and trim_words[0].casefold() == next_word):
+    n_line = next_word == 'n' and re.match(r'[\s-]*n[\s-]+line(?![\w])', rest)  # appearance package, same body
+    if next_word in SUBMODEL_WORDS and not n_line and not (trim_words and trim_words[0].casefold() == next_word):
         return None  # a different car that shares the nameplate (e.g. Mustang Mach-E)
+    listed = {w.casefold() for w in trim_words}
+    if any(w in HALO_WORDS and w not in listed for w in re.findall(r'[\w-]+', rest)):
+        return None  # a halo version (Ram TRX) or other body (Avant wagon) the listing isn't
     matched = 0  # how many of the listing's trim words follow the nameplate, in order
     remaining = rest
     for word in trim_words:

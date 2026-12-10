@@ -187,6 +187,19 @@ def test_precomputed_nameplate_skips_wikipedia():
      '2019 Land Rover Range Rover Evoque.jpg'),
     ('Toyota', 'Prius Two', 2014, 'Toyota Prius', '2014 Toyota Prius', '2014 Toyota Prius c One.jpg'),
     ('Ford', 'Bronco Badlands', 2022, 'Ford Bronco', '2022 Ford Bronco', '2022 Ford Bronco Sport Badlands.jpg'),
+    # Real mismatches found in the built index (titles are real Commons files):
+    ('Buick', 'Encore Preferred', 2021, 'Buick Encore', '2021 Buick Encore',
+     '2021 Buick Encore GX Select AWD in Burnished Bronze metallic, front left.jpg'),
+    ('Audi', 'RS 5 2.9T', 2021, 'Audi RS', '2021 Audi RS', '2021 Audi RS e-tron GT.jpg'),
+    ('Hyundai', 'Elantra HEV Blue', 2025, 'Hyundai Elantra', '2025 Hyundai Elantra',
+     '2025 Hyundai Elantra N, front left, 03-29-2026.jpg'),
+    ('Audi', 'A6 45 Premium', 2024, 'Audi A6', '2024 Audi A6', '2024 Audi A6 Avant C8 IMG 0135.jpg'),
+    ('Volkswagen', 'Arteon 2.0T SEL R-Line', 2022, 'Volkswagen Arteon', '2022 Volkswagen Arteon',
+     '2022 Volkswagen Arteon Shooting Brake R-Line TSI.jpg'),
+    ('RAM', '1500 Big Horn', 2023, 'Ram 1500', '2023 RAM 1500',
+     '2023 Ram 1500 TRX Havoc Edition in Baja Yellow Clearcoat, Front Left, 04-30-2023.jpg'),
+    ('Dodge', 'Challenger GT', 2023, 'Dodge Challenger', '2023 Dodge Challenger',
+     '2023 Dodge Challenger SRT Demon 170, orange, front right side.jpg'),
 ])
 def test_different_car_sharing_the_nameplate_is_rejected(make, model, year, article, phrase, wrong_file):
     wiki = FakeWiki(articles=[article], files={phrase: [wrong_file]})
@@ -232,3 +245,36 @@ def test_rear_and_detail_shots_rejected_even_with_glued_dates(title):
                                    '2019 Volvo V60 Polestar Engineered', '2023 Rimac Nevera'])
 def test_ordinary_titles_not_rejected(title):
     assert not NOT_A_CAR_SHOT.search(title)
+
+
+def test_performance_variant_listing_accepts_its_own_photo():
+    wiki = FakeWiki(articles=['Hyundai Elantra'], files={
+        '2025 Hyundai Elantra': ['2025 Hyundai Elantra N, front left, 03-29-2026.jpg']})
+    assert find_photo('Hyundai', 'Elantra N', 2025, get=wiki).title.startswith('2025 Hyundai Elantra N')
+
+
+def test_halo_listing_accepts_its_own_photo():
+    wiki = FakeWiki(articles=['Ford F-150'], files={
+        '2022 Ford F-150': ['2022 Ford F-150 Raptor front.jpg', '2022 Ford F-150 XLT front.jpg']})
+    assert find_photo('Ford', 'F-150 Raptor', 2022, get=wiki).title == '2022 Ford F-150 Raptor front'
+    assert find_photo('Ford', 'F-150 Lariat', 2022, get=wiki).title == '2022 Ford F-150 XLT front'
+
+
+def test_n_line_photo_is_fine_for_a_regular_trim():
+    wiki = FakeWiki(articles=['Hyundai Kona'], files={
+        '2022 Hyundai Kona': ['2022 Hyundai Kona N Line front.jpg']})
+    assert find_photo('Hyundai', 'Kona SEL', 2022, get=wiki).title == '2022 Hyundai Kona N Line front'
+
+
+def test_body_style_word_later_in_title_is_rejected():
+    wiki = FakeWiki(articles=['Volkswagen Arteon'], files={
+        '2022 Volkswagen Arteon': ['2022 Volkswagen Arteon R-Line Shooting Break.jpg']})
+    assert find_photo('Volkswagen', 'Arteon 2.0T SEL R-Line', 2022, get=wiki) is None
+
+
+def test_audi_rs_needs_two_words():
+    wiki = FakeWiki(articles=['Audi RS'], files={
+        '2021 Audi RS': ['2021 Audi RS e-tron GT.jpg', '2020 Audi RS Q8 Front.jpg'],
+        '2021 Audi RS 5': ['2021 Audi RS 5 Sportback front.jpg']})
+    assert nameplate_length('Audi', 'RS 5 2.9T', get=wiki) == 2
+    assert find_photo('Audi', 'RS 5 2.9T', 2021, get=wiki).title == '2021 Audi RS 5 Sportback front'
