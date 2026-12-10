@@ -17,6 +17,7 @@ back off and retry.
 import argparse
 import csv
 import hashlib
+import http.client
 import json
 import sys
 import time
@@ -54,8 +55,11 @@ def cached_polite_get(delay: float):
                     raise
                 wait = int(err.headers.get('Retry-After') or 0) or min(30 * (attempt + 1), 300)
                 reason = f'HTTP {err.code}'
-            except (urllib.error.URLError, TimeoutError) as err:
+            # Dropped connections (RemoteDisconnected, ConnectionResetError) are not URLErrors.
+            except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as err:
                 wait, reason = 20 * (attempt + 1), f'network: {err}'
+            except photos.ApiError as err:  # e.g. "Search is currently too busy"
+                wait, reason = min(30 * (attempt + 1), 300), f'API: {err.info}'
             stats['waits'] += 1
             print(f'    {reason}; waiting {wait}s', flush=True)
             time.sleep(wait)
@@ -74,7 +78,7 @@ def cached_polite_get(delay: float):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--limit', type=int, help='only N random (Year, Make, Model) combos, for a trial')
-    parser.add_argument('--delay', type=float, default=1.0, help='seconds between live requests')
+    parser.add_argument('--delay', type=float, default=1.5, help='seconds between live requests')
     parser.add_argument('--output', type=Path, default=OUTPUT)
     args = parser.parse_args()
 

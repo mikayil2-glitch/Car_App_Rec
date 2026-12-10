@@ -57,8 +57,9 @@ SUBMODEL_WORDS = {'sport', 'mach-e', 'cross', 'evoque', 'velar', 'connect', 'c',
                   'prime', 'prado', 'alltrack', 'sportwagen', 'trac', 'hybrid', 'max', 'classic'}
 # Shots that don't show what the car looks like.
 NOT_A_CAR_SHOT = re.compile(
-    r'\b(rear|back|interior|inside|dashboard|dash|cockpit|engine|motor|badge|emblem|logo|wheel|rim|'
-    r'seat|seats|trunk|boot|detail|taillight|tail light|headlight|steering|gauge|gauges|key)\b',
+    # Letter boundaries, not \b: titles glue dates onto words ("rear6.21.20").
+    r'(?<![A-Za-z])(rear|rearview|back|interior|inside|dashboard|dash|cockpit|engine|motor|badge|emblem|logo|wheel|rim|'
+    r'seat|seats|trunk|boot|detail|taillight|tail light|headlight|steering|gauge|gauges|key)(?![A-Za-z])',
     re.IGNORECASE)
 
 
@@ -71,6 +72,14 @@ class Photo:
     exact: bool     # True if `year` is the listing's own model year
 
 
+class ApiError(RuntimeError):
+    """An error reported inside a MediaWiki API response (e.g. "Search is currently too busy")."""
+
+    def __init__(self, code: str, info: str):
+        super().__init__(f"MediaWiki API error {code}: {info}")
+        self.code, self.info = code, info
+
+
 def api_get(url: str, params: dict, timeout: float = 8.0) -> dict:
     """GET a MediaWiki API. HTTP errors (including 429 rate limits) and API errors are raised."""
     query = urllib.parse.urlencode({**params, 'format': 'json', 'formatversion': 2})
@@ -78,7 +87,7 @@ def api_get(url: str, params: dict, timeout: float = 8.0) -> dict:
     with urllib.request.urlopen(request, timeout=timeout) as response:
         data = json.load(response)
     if 'error' in data:
-        raise RuntimeError(f"MediaWiki API error: {data['error'].get('info', data['error'])}")
+        raise ApiError(str(data['error'].get('code', '')), str(data['error'].get('info', data['error'])))
     return data
 
 

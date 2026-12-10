@@ -8,7 +8,7 @@ import urllib.error
 
 import pytest
 
-from photos import COMMONS_API, WIKIPEDIA_API, find_photo, nameplate_length
+from photos import COMMONS_API, NOT_A_CAR_SHOT, WIKIPEDIA_API, find_photo, nameplate_length
 
 
 class FakeWiki:
@@ -206,3 +206,29 @@ def test_amg_needs_two_words():
         '2024 Mercedes-Benz AMG GT': ['2024 Mercedes-Benz AMG GT 63 front.jpg']})
     assert nameplate_length('Mercedes-Benz', 'AMG GT 63', get=wiki) == 2
     assert find_photo('Mercedes-Benz', 'AMG GT 63', 2024, get=wiki).exact
+
+
+def test_api_error_in_response_body_is_raised_as_api_error(monkeypatch):
+    import io, json, photos
+
+    class Response(io.BytesIO):
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+
+    body = {'error': {'code': 'search-error', 'info': 'Search is currently too busy. Please try again later.'}}
+    monkeypatch.setattr(photos.urllib.request, 'urlopen', lambda *a, **k: Response(json.dumps(body).encode()))
+    with pytest.raises(photos.ApiError) as excinfo:
+        photos.api_get(COMMONS_API, {'action': 'query'})
+    assert 'too busy' in excinfo.value.info
+
+
+@pytest.mark.parametrize('title', ['2021 Kia Seltos S AWD, rear6.21.20', '2019 Lexus UX rearview',
+                                   '2020 Kia Seltos interior'])
+def test_rear_and_detail_shots_rejected_even_with_glued_dates(title):
+    assert NOT_A_CAR_SHOT.search(title)
+
+
+@pytest.mark.parametrize('title', ['2021 Kia Seltos S AWD, front 6.21.20', '2007 Chevrolet Uplander LT Extended Wheelbase',
+                                   '2019 Volvo V60 Polestar Engineered', '2023 Rimac Nevera'])
+def test_ordinary_titles_not_rejected(title):
+    assert not NOT_A_CAR_SHOT.search(title)
