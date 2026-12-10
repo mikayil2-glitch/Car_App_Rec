@@ -16,10 +16,8 @@ Matching rules:
   appearance packages on ordinary cars.
 """
 
-import re
 from dataclasses import dataclass, field
 
-import numpy as np
 import pandas as pd
 
 
@@ -34,11 +32,6 @@ def model_has(df: pd.DataFrame, pattern: str) -> pd.Series:
 
 def make_is(df: pd.DataFrame, *makes: str) -> pd.Series:
     return df['Make'].isin(makes)
-
-
-def displacement_litres(engine: pd.Series) -> pd.Series:
-    """Engine displacement from values like '2L' or '5.7L'; NaN for '4-Cylinder', 'V6', etc."""
-    return pd.to_numeric(engine.astype(str).str.extract(r'^(\d+(?:\.\d+)?)L$')[0], errors='coerce')
 
 
 COMMERCIAL = words('Sprinter', r'Transit(?:-\d+)?', 'Transit Connect', 'ProMaster', 'Express', 'Savana',
@@ -79,7 +72,7 @@ def is_sport(df):
     amg = make_is(df, 'Mercedes-Benz') & model_has(df, r'(?<![\w-])AMG(?![\w-])(?! Line)')
     audi_s_rs = make_is(df, 'Audi') & model_has(df, words(r'S\d', r'RS ?\d', r'SQ\d', r'RS Q8', 'TT RS', 'TTS'))
     cadillac_v = make_is(df, 'Cadillac') & model_has(df, r'(?<![\w-])(?:CTS|CT4|CT5|ATS)-?V(?![\w-])')
-    hyundai_n = make_is(df, 'Hyundai') & model_has(df, words('N')) & ~model_has(df, words('N Line'))
+    hyundai_n = make_is(df, 'Hyundai') & model_has(df, words('N')) & ~model_has(df, words('N Line', 'N LINE'))
     toyota_86 = make_is(df, 'Toyota', 'Scion') & model_has(df, words('86'))
     nissan_z = make_is(df, 'Nissan') & model_has(df, r'^Z(?![\w-])')
     return (model_has(df, sports_models) | model_has(df, perf_trims) | mustang | bmw_m | amg
@@ -190,15 +183,19 @@ def is_trail_rig(df):
 
 
 def is_fuel_sipper(df):
-    """EVs always; hybrids and small engines only when they aren't performance cars.
+    """EVs always; hybrids only when they aren't performance cars.
 
     Performance hybrids (Ferrari 296 GTB, Panamera Turbo S E-Hybrid) use the battery
     for power, not mileage, so they don't belong next to a Prius.
+
+    Small gas engines are deliberately NOT included. The data has no fuel-economy
+    column, and the engine text is cut off at 64 characters, often before "turbo",
+    so a 35 mpg Versa 1.6 can't be told apart from a 28 mpg turbocharged 1.5 L
+    crossover. A rule that can't separate those would mislabel thousands of listings.
     """
     electric = df['Fuel type'] == 'Electric'
-    small = displacement_litres(df['Engine']) <= 1.6
-    frugal = (df['Fuel type'] == 'Hybrid') | (df['Engine'] == 'Electric/Hybrid') | (df['Engine'] == '3-Cylinder') | small
-    return electric | (frugal & ~is_sport(df))
+    hybrid = df['Fuel type'] == 'Hybrid'
+    return electric | (hybrid & ~is_sport(df))
 
 
 def is_sleeper(df):
@@ -296,7 +293,8 @@ VIBES = [
     Vibe('sipper', 'Fuel Sipper', '🍃', 'Waves at gas stations.', is_fuel_sipper,
          picks={'Fuel type': 'Hybrid', 'Mileage': 30_000, 'Year': 2021, 'Price(USD)': 25_000},
          weights=_w(Fuel_type=0.2, Mileage=0.2, Year=0.2, Price=0.3),
-         why='Hybrids, EVs and small engines (1.6 L or less, or 3 cylinders).'),
+         why='EVs and hybrids. Small gas engines aren\'t included: without fuel-economy data we '
+             'can\'t tell a frugal 1.6 from a thirsty turbo crossover.'),
     Vibe('sleeper', 'Sleeper', '😴', 'Looks like a commuter, hits like a muscle car.', is_sleeper,
          picks={'Fuel type': 'Gasoline', 'Drivetrain': 'AWD',
                 'Mileage': 30_000, 'Year': 2019, 'Price(USD)': 45_000},

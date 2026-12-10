@@ -7,14 +7,16 @@ import pandas as pd
 import pytest
 
 from controls import price_options
+from listings import load_listings
 from recommender import FEATURES, NUMERIC, encode, fit_encoding, recommend
-from vibes import VIBES, VIBES_BY_KEY, displacement_litres, tag_listings
+from vibes import VIBES, VIBES_BY_KEY, tag_listings
 
-DATA = pd.read_csv(Path(__file__).resolve().parent.parent / 'final_data.csv')
+# The same cleaned listings the app uses (duplicates and impossible odometers removed).
+DATA, _ = load_listings(Path(__file__).resolve().parent.parent / 'final_data.csv')
 
 
 def car(make, model, year=2020, price=40_000, miles=20_000, drivetrain='AWD', fuel='Gasoline',
-        transmission='Automatic', engine='V6', color='Black', state='used'):
+        transmission='Automatic', engine='6-Cylinder', color='Black', state='used'):
     return {'Make': make, 'Model': model, 'Year': year, 'Price(USD)': price, 'Mileage': miles,
             'Drivetrain': drivetrain, 'Fuel type': fuel, 'Transmission': transmission, 'Engine': engine,
             'Exterior color': color, 'State': state}
@@ -46,6 +48,7 @@ CASES = [
     (dict(make='Lexus', model='RX 350 F Sport'), 'sport', False),
     (dict(make='Volkswagen', model='Atlas 2.0T SEL R-Line'), 'sport', False),
     (dict(make='Hyundai', model='Kona N Line S'), 'sport', False),
+    (dict(make='Hyundai', model='Kona N N LINE'), 'sport', False),  # real listing text, upper case
     (dict(make='Mercedes-Benz', model='C 300 AMG Line'), 'sport', False),
     (dict(make='Ford', model='Mustang Mach-E Premium', fuel='Electric'), 'sport', False),
     (dict(make='Chevrolet', model='Silverado 1500 LT'), 'sport', False),
@@ -116,8 +119,11 @@ CASES = [
     (dict(make='Jeep', model='Wrangler Sport', drivetrain='RWD'), 'trail', False),
     # Fuel Sipper
     (dict(make='Toyota', model='Prius LE', fuel='Hybrid'), 'sipper', True),
-    (dict(make='Mitsubishi', model='Mirage ES', engine='1.2L'), 'sipper', True),
-    (dict(make='Ford', model='F-150 XLT', engine='5L'), 'sipper', False),
+    (dict(make='Ford', model='F-150 XLT', engine='8-Cylinder'), 'sipper', False),
+    # Small turbo gas engines are not sippers (no mpg data to tell them from frugal ones).
+    (dict(make='Ford', model='Bronco Sport Big Bend', engine='3-Cylinder'), 'sipper', False),
+    (dict(make='Chevrolet', model='Trax LT', engine='3-Cylinder'), 'sipper', False),
+    (dict(make='Toyota', model='RAV4 Hybrid XLE', engine='4-Cylinder', fuel='Hybrid'), 'sipper', True),
     (dict(make='Ferrari', model='296 GTB Base', fuel='Hybrid', price=400_000), 'sipper', False),
     (dict(make='Porsche', model='Panamera E-Hybrid Turbo S', fuel='Hybrid'), 'sipper', False),
     (dict(make='Hyundai', model='IONIQ 5 SE', fuel='Electric'), 'sipper', True),
@@ -138,11 +144,6 @@ CASES = [
                          ids=[f"{c[0]['make']} {c[0]['model']}->{c[1]}={c[2]}" for c in CASES])
 def test_tagging(kw, vibe, expected):
     assert (vibe in tags_of(**kw)) is expected
-
-
-def test_displacement_parsing():
-    s = displacement_litres(pd.Series(['2L', '5.7L', 'V6', '4-Cylinder', 'Turbo', '1.6L']))
-    assert s.tolist()[:2] == [2.0, 5.7] and s.tolist()[5] == 1.6 and s.iloc[2:5].isna().all()
 
 
 ENC = fit_encoding(DATA)
