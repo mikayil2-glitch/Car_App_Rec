@@ -144,3 +144,31 @@ def test_boosted_weight_raises_but_never_lowers():
     assert boosted_weight(0.0) == 0.5
     assert boosted_weight(0.13) == 0.5
     assert boosted_weight(0.8) == 0.8
+
+
+def test_fit_picks_leaves_every_vibe_preset_unchanged_on_the_full_inventory():
+    """The fix for small datasets must not move any preset on the real data."""
+    from controls import fit_picks
+    from listings import load_listings
+    from recommender import fit_encoding
+    from vibes import ANY, VIBES, preset_values
+    data, _ = load_listings(Path(__file__).resolve().parent.parent / 'final_data.csv')
+    categories = fit_encoding(data).categories
+    common = {col: data[col].mode()[0] for col in categories}
+    years = (int(data['Year'].min()), int(data['Year'].max()))
+    stops = price_options(data['Price(USD)'].max())
+    for key in [ANY] + [v.key for v in VIBES]:
+        picks, _ = preset_values(key, common)
+        assert fit_picks(picks, years, stops, categories, common) == picks, key
+
+
+def test_fit_picks_clamps_year_snaps_price_and_replaces_missing_categories():
+    from controls import fit_picks
+    picks = {'Year': 2020, 'Price(USD)': 1_000_000, 'Fuel type': 'Hybrid', 'Drivetrain': 'FWD', 'Mileage': 5_000}
+    fitted = fit_picks(picks, years=(2022, 2024), prices=[0, 20_000, 50_000],
+                       categories={'Fuel type': ['Gasoline'], 'Drivetrain': ['AWD', 'FWD']},
+                       common={'Fuel type': 'Gasoline', 'Drivetrain': 'AWD'})
+    assert fitted == {'Year': 2022, 'Price(USD)': 50_000, 'Fuel type': 'Gasoline', 'Drivetrain': 'FWD',
+                      'Mileage': 5_000}
+    assert fit_picks({'Year': 2030}, (2022, 2024), [0], {}, {})['Year'] == 2024
+    assert picks['Year'] == 2020  # the caller's dict is not modified

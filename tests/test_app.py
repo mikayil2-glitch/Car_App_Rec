@@ -2,6 +2,7 @@
 import re
 from pathlib import Path
 
+import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
 
@@ -204,3 +205,21 @@ def test_driven_new_cars_carry_a_check_and_the_default_search_does_not(app):
     assert all('<span class="tag">Check</span>Listed as new with' in c for c in cards)
     assert 'Listed as new with 7,867 mi' in cards[0] and 'New, as listed' in cards[0]
     assert spec(app, 'Condition')[0] == 'New (as listed; 7,867 miles is unusual for a new car)'
+
+
+def test_small_dataset_outside_the_preset_ranges_still_opens_every_vibe(monkeypatch, tmp_path):
+    """Presets assume the full inventory (year 2020, $1M hypercar, Hybrid, 4WD...). A dataset
+    with only 2022-2024 front-drive gasoline cars under $60k used to crash on first load."""
+    from vibes import VIBES
+    rows = pd.read_csv(ROOT / 'final_data.csv')
+    rows = rows[(rows['Year'] >= 2022) & (rows['Price(USD)'] < 60_000) & (rows['Fuel type'] == 'Gasoline')
+                & (rows['Drivetrain'] == 'FWD')].head(6)
+    path = tmp_path / 'narrow.csv'
+    rows.to_csv(path, index=False)
+    at = start(monkeypatch, data=path, photos=tmp_path / 'none.csv')
+    assert not at.exception
+    assert at.session_state['pick_Year'] == 2022 and len(listing_ids(at)) == 5
+    for vibe in VIBES:
+        at.button_group(key='vibe').set_value(vibe.key).run()
+        assert not at.exception, vibe.key
+        assert at.session_state['pick_Fuel type'] == 'Gasoline', vibe.key

@@ -60,6 +60,26 @@ WEIGHT_HELP = {f: f"How much {WEIGHT_LABELS[f].lower()} matters when ranking. "
 CONDITION_NAMES = {'new': 'New', 'used': 'Used', 'certified': 'Certified pre-owned'}
 
 
+def fit_picks(picks: dict, years: tuple, prices: list, categories: dict, common: dict) -> dict:
+    """A vibe's preset adjusted to what the sidebar can show for the loaded listings.
+
+    Presets are written for the full inventory. On a smaller dataset a preset year can sit
+    outside the year slider, a price outside the price stops, or a dropdown value can be
+    missing, and Streamlit then refuses to draw the control. Year is clamped to `years`
+    (min, max), price moves to the nearest stop in `prices`, and a missing category falls
+    back to the most common one. Values that already fit are returned unchanged.
+    """
+    fitted = dict(picks)
+    if 'Year' in fitted:
+        fitted['Year'] = min(max(int(fitted['Year']), years[0]), years[1])
+    if 'Price(USD)' in fitted:
+        fitted['Price(USD)'] = min(prices, key=lambda stop: abs(stop - fitted['Price(USD)']))
+    for col, options in categories.items():
+        if col in fitted and fitted[col] not in options:
+            fitted[col] = common[col]
+    return fitted
+
+
 def display_value(feature: str, value) -> str:
     """How a category value is shown in a dropdown (the underlying value is unchanged)."""
     if feature == 'State':

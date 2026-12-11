@@ -6,7 +6,7 @@ import pandas as pd
 import streamlit as st
 
 from controls import (HELP, LABELS, PICK_BOOST, WEIGHT_HELP, WEIGHT_LABELS, boosted_weight,
-                      display_engine, display_model, display_value, linked_picks, match_details,
+                      display_engine, display_model, display_value, fit_picks, linked_picks, match_details,
                       price_options)
 from listings import ID, load_listings
 from recommender import CATEGORICAL, FEATURES, encode, fit_encoding, recommend
@@ -94,12 +94,15 @@ except (OSError, ValueError, pd.errors.ParserError, pd.errors.EmptyDataError) as
 
 data, encoding, X, tags = model['data'], model['encoding'], model['X'], model['tags']
 most_common = model['most_common']
+YEARS = (int(data['Year'].min()), int(data['Year'].max()))
+PRICE_STOPS = price_options(data['Price(USD)'].max())
 
 
 # ------------------------------------------------------------------ state and callbacks
 def apply_vibe():
     """Load the chosen vibe's preset into every sidebar control (the price limit stays)."""
     picks, weights = preset_values(st.session_state['vibe'], most_common)
+    picks = fit_picks(picks, YEARS, PRICE_STOPS, encoding.categories, most_common)
     for feature, value in picks.items():
         st.session_state[f'pick_{feature}'] = value
     for feature, value in weights.items():
@@ -194,12 +197,11 @@ def get_user_input():
 
     user_data['Mileage'] = st.sidebar.slider(LABELS['Mileage'], min_value=0, max_value=500000, step=1000,
                                              key='pick_Mileage', help=HELP['Mileage'])
-    user_data['Year'] = st.sidebar.slider(LABELS['Year'], min_value=int(data['Year'].min()),
-                                          max_value=int(data['Year'].max()), step=1,
+    user_data['Year'] = st.sidebar.slider(LABELS['Year'], min_value=YEARS[0], max_value=YEARS[1], step=1,
                                           key='pick_Year', help=HELP['Year'])
     user_data['Price(USD)'] = st.sidebar.select_slider(
         LABELS['Price(USD)'],
-        options=price_options(data['Price(USD)'].max()),
+        options=PRICE_STOPS,
         format_func=lambda p: f"${p:,}",
         key='pick_Price(USD)',
         help=HELP['Price(USD)'],
