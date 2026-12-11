@@ -114,6 +114,15 @@ def search_all_vibes():
     st.session_state['vibe'] = ANY
 
 
+# A vibe with fewer listings than a full shortlist points to its nearest neighbour.
+RELATED_VIBE = {'hyper': 'super'}
+
+
+def switch_vibe(key):
+    st.session_state['vibe'] = key
+    apply_vibe()
+
+
 def set_price_limit(value):
     st.session_state['max_price'] = value
 
@@ -337,6 +346,17 @@ if count == 0:
     show_empty_state()
 else:
     st.subheader(f"{count} recommended car{'s' if count != 1 else ''}")
+    vibe_total = steps[1][1] if vibe is not None else None
+    # Only when the vibe itself is the reason for a short list (not the price limit).
+    if vibe_total is not None and count == vibe_total < TOP_K:
+        with st.container(horizontal=True, vertical_alignment='center'):
+            st.info(f"Only {vibe_total} listing{'s' if vibe_total != 1 else ''} in this inventory "
+                    f"{'match' if vibe_total != 1 else 'matches'} {vibe.name}, so this is the whole "
+                    "list, not a cut-off.", icon=':material/info:')
+            related = VIBES_BY_KEY.get(RELATED_VIBE.get(vibe_key, ''))
+            if related is not None:
+                st.button(f"Browse {related.emoji} {related.name} instead", key='related_vibe',
+                          on_click=switch_vibe, args=(related.key,))
     funnel = " → ".join(f"{n:,} {desc}" for desc, n in steps)
     st.caption(f"Ranked from {steps[-1][1]:,} eligible listings ({funnel})." if len(steps) > 1 else
                f"Ranked from all {steps[0][1]:,} listings; no vibe or price limit set.")

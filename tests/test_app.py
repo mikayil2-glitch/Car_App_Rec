@@ -176,3 +176,17 @@ def test_cards_announce_rank_and_point_to_the_right_spreadsheet_line(app):
     assert '<span class="sr-only">Recommendation </span>1</span>' in first_card
     # Listing 1561 (the Tiguan) is line 1,563 of final_data.csv: header + 1-based rows.
     assert any(c.value.startswith('Listing ID 1561 (line 1,563 of final_data.csv') for c in app.caption)
+
+
+def test_rare_vibe_says_the_list_is_complete_and_offers_supercars(app):
+    app.button_group(key='vibe').set_value('hyper').run()
+    assert app.info[0].value.startswith('Only 4 listings in this inventory match Hypercar')
+    app.button(key='related_vibe').click().run()
+    assert app.session_state['vibe'] == 'super' and len(listing_ids(app)) == 5
+    assert not app.info  # a full Supercar list needs no notice
+
+
+def test_rare_vibe_notice_hides_when_the_price_limit_is_the_cause(app):
+    app.button_group(key='vibe').set_value('hyper').run()
+    app.number_input(key='max_price').set_value(1_000_000).run()  # keeps only the 2 Revueltos
+    assert len(listing_ids(app)) == 2 and not app.info

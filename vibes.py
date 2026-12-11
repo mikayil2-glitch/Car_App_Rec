@@ -86,6 +86,11 @@ def is_sport(df):
 # - Hypercar: the top tier above supercars, roughly 1,000 hp or a limited-run halo car
 #   (Chiron, Koenigsegg, LaFerrari, P1, 918, Revuelto). Price alone does not make one:
 #   a $338k GT-R listing is still a GT-R.
+#   The Ferrari SF90 (986 hp, 1,000 metric cv) stays a supercar: it is a series-production
+#   car at about half the ~$1M hypercar price point, and Top Gear and Autocar both launched
+#   it as a "hybrid supercar". Limited production is the trait definitions agree on most.
+#   This inventory therefore holds only 4 hypercars; the app says so instead of padding
+#   the list (checked 2026-12-10).
 # - Supercar: exotic, usually mid-engined performance cars (Huracan, 488, 720S, R8, NSX,
 #   C8 Z06, MC20) and the front-engined V12 berlinettas (812, F12).
 # - Neither: front-engined GTs (Ferrari Roma, Portofino, California, GTC4Lusso, FF;
