@@ -53,7 +53,9 @@ def test_price_help_says_target_not_maximum():
 # ------------------------------------------------------------ display helpers
 import pytest  # noqa: E402
 
-from controls import display_engine, display_model, match_details  # noqa: E402
+import re  # noqa: E402
+
+from controls import AD_TEXT_MODELS, display_engine, display_model, match_details  # noqa: E402
 
 
 @pytest.mark.parametrize('raw,shown', [
@@ -65,9 +67,24 @@ from controls import display_engine, display_model, match_details  # noqa: E402
     ('ALPINA XB7 ALPINA XB7', 'ALPINA XB7'), ('F-350 F-350 XLT', 'F-350 XLT'),
     ('300M 300M 4 DOOR SEDAN 3.5L V6 HO', '300M 4 DOOR SEDAN 3.5L V6 HO'),
     ('NULL', 'NULL'),
+    ('Q70 2015 INFINITI Q70 V6 4D SEDAN GREAT-DEAL 615-730-9991', 'Q70'),
 ])
 def test_display_model(raw, shown):
     assert display_model(raw) == shown
+
+
+AD_MARKERS = re.compile(r'[!*$]|\d{3}-\d{3}-\d{4}|\b(RARE|DEAL|MILES|LOADED|MSRP|BUY IT NOW)\b')
+
+
+def test_ad_text_overrides_match_real_listings():
+    # A stale key (model renamed or removed from the data) would silently do nothing.
+    assert set(AD_TEXT_MODELS) <= set(DATA['Model'])
+
+
+def test_no_listing_shows_dealer_ad_text():
+    shown = {display_model(m) for m in DATA['Model'].unique()}
+    leaking = sorted(m for m in shown if AD_MARKERS.search(m))
+    assert leaking == []
 
 
 def test_display_engine():

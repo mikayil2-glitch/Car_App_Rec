@@ -66,13 +66,32 @@ def display_value(feature: str, value) -> str:
     return str(value)
 
 
+# Listings whose model field holds a dealer's ad copy (prices, phone numbers, "RARE!").
+# Found by searching the data for $, !, *, phone numbers and sales words; listed one by
+# one because the ad text has no consistent shape that a rule could strip safely.
+AD_TEXT_MODELS = {
+    'Q70 2015 INFINITI Q70 V6 4D SEDAN GREAT-DEAL 615-730-9991': 'Q70',
+    'Wraith STARLIGHT- FACTORY TWO TONE-VOSSENST!': 'Wraith',
+    'GT ($251,125 MSRP!) *ONLY 5400 MILES* *MSO PAINT COLOR*': 'GT',
+    'Montero CENTER DIFF LOCK LOADED': 'Montero',
+    'M2 6-SPEED MANUAL RARE 12K MI BMW M2 MANUAL RARE 6SPD': 'M2',
+    'Aventador SVJ LP 770-4 SVJ Roadster! Bronze Zenas! RARE!': 'Aventador SVJ LP 770-4 Roadster',
+    'GT COUPE! Electrochromic Roof Loaded! IPE Exhaust! $235k+MSRP!': 'GT',
+    'F-250 LARIAT 4WD CREW CAB w/ $5655 IN OPTIONS!!!': 'F-250 Lariat 4WD Crew Cab',
+    'Silver Seraph MSRP WAS OVER $220,000 BUY IT NOW FOR A FRACTION': 'Silver Seraph',
+}
+
+
 def display_model(model) -> str:
     """Model/trim text as shown to users: placeholder words removed, repeated words collapsed.
 
     The listings contain scraper artifacts such as "Revuelto NULL", "Testarossa .",
-    "Huracan Sterrato Sterrato", "Veloster N N" and "AMG C 43 AMG C 43 4MATIC". Only the
-    display changes; the raw text is still used for tagging and photo lookups.
+    "Huracan Sterrato Sterrato", "Veloster N N" and "AMG C 43 AMG C 43 4MATIC", and a few
+    dealer ads (AD_TEXT_MODELS). Only the display changes; the raw text is still used for
+    tagging and photo lookups.
     """
+    if model in AD_TEXT_MODELS:
+        return AD_TEXT_MODELS[model]
     words = [w for w in str(model).split() if w not in ('NULL', '.', '-', '\u2013', 'nan')]
     if not words:
         return str(model)
