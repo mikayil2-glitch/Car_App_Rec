@@ -29,7 +29,7 @@ def load_listings(path):
     raw = pd.read_csv(path)
     missing = [col for col in REQUIRED if col not in raw.columns]
     if missing:
-        hint = (" Run `python scripts/fix_engine_column.py` (needed after regenerating the data "
+        hint = (" Run `python scripts/fix_columns.py` (needed after regenerating the data "
                 "with CleanDatasetForML.ipynb)." if 'Engine size (L)' in missing else "")
         raise ValueError(f"{path} is missing column(s) {missing}.{hint}")
     return clean_listings(raw)

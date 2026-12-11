@@ -54,17 +54,19 @@ impossible odometers (over 500,000 miles, e.g. a new 2024 Honda at 656,000 miles
 | `final_data.csv` | Cleaned listings the app uses (`CleanDatasetForML.ipynb`) |
 | `photo_index.csv` | One photo per (year, make, model), built by `scripts/build_photo_index.py` |
 
-**Engine column fix.** The notebook's `normalize_engine` labelled every engine
+**Column fixes.** The notebook's `normalize_engine` labelled every engine
 containing "2.5" as a 5-cylinder (671 listings, mostly 2.5 L four-cylinder Mazdas,
 Subarus and Toyotas), missed the hyphenated "I-4"/"V-6" forms, and mixed sizes ("2L"),
-layouts ("V6") and counts in one column. `scripts/fix_engine_column.py` rebuilds the
+layouts ("V6") and counts in one column. `scripts/fix_columns.py` rebuilds the
 column from the raw text with `engine.py`: a cylinder count (3 to 16), Electric, Rotary,
-or Unknown when the listing doesn't say, plus a separate `Engine size (L)` column. The
-notebook itself still contains the old function, so after regenerating `final_data.csv`
-with it, run `python scripts/fix_engine_column.py` again (the app refuses to start
+or Unknown when the listing doesn't say, plus a separate `Engine size (L)` column. It
+also rebuilds Transmission and Fuel type with `categories.py`: the notebook filed 711
+"Automatic CVT" listings under Automatic but plain "CVT" under CVT, put "6-Speed M/T"
+and dual-clutch gearboxes under Other, and made "Premium Unleaded" a fuel of its own.
+The notebook itself still contains the old functions, so after regenerating `final_data.csv`
+with it, run `python scripts/fix_columns.py` again (the app refuses to start
 without the `Engine size (L)` column and says so).
 
-**Known limits.** 26.8% of listings match no vibe. A few model names contain dealer
-marketing text. 142 listings marked "new" have over 1,000 miles (possibly dealer demo
+**Known limits.** 26.2% of listings match no vibe. 142 listings marked "new" have over 1,000 miles (possibly dealer demo
 cars; left as is). The `models/` folder holds files from an earlier version of the app
 and is not used.

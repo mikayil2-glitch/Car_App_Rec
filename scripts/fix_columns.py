@@ -1,11 +1,12 @@
-"""Rebuild final_data.csv's Engine column from the raw engine text, and add 'Engine size (L)'.
+"""Rebuild final_data.csv's Engine, Transmission and Fuel type columns from the raw text,
+and add 'Engine size (L)'.
 
-    python scripts/fix_engine_column.py
+    python scripts/fix_columns.py
 
 The raw text is in pre_cleaned_data.csv, which has the same rows in the same order as
 final_data.csv. The script checks that alignment (condition, mileage, price, year, make
 and model must match on every row) and stops without writing if it doesn't hold.
-Parsing rules and the reason for this fix are in engine.py. Safe to run more than once.
+Parsing rules and the reasons for these fixes are in engine.py and categories.py. Safe to run more than once.
 """
 import sys
 from pathlib import Path
@@ -15,6 +16,7 @@ sys.path.insert(0, str(ROOT))
 
 import pandas as pd  # noqa: E402
 
+from categories import parse_fuel, parse_transmission  # noqa: E402
 from engine import parse_engine  # noqa: E402
 
 FINAL = ROOT / 'final_data.csv'
@@ -33,7 +35,10 @@ def main():
         if mismatched:
             sys.exit(f'{mismatched} rows differ in {col!r}; files are not aligned; not writing.')
 
-    before = final['Engine'].value_counts()
+    before = {col: final[col].value_counts().to_dict() for col in ('Fuel type', 'Transmission', 'Engine')}
+    # Fuel first: the engine parser uses it to tell EVs from hybrids listed as "electric".
+    final['Fuel type'] = raw['Fuel type'].map(parse_fuel)
+    final['Transmission'] = raw['Transmission'].map(parse_transmission)
     parsed = pd.Series([parse_engine(text, fuel) for text, fuel in zip(raw['Engine'], final['Fuel type'])],
                        index=final.index)
     final['Engine'] = parsed.str[0]
@@ -44,8 +49,9 @@ def main():
         final.insert(final.columns.get_loc('Engine') + 1, SIZE, sizes)
     final.to_csv(FINAL, index=False)
 
-    print('Engine before:', before.to_dict())
-    print('Engine after: ', final['Engine'].value_counts().to_dict())
+    for col, counts in before.items():
+        print(f'{col} before:', counts)
+        print(f'{col} after: ', final[col].value_counts().to_dict())
     print(f'{SIZE} known for {sizes.notna().mean():.1%} of listings')
 
 

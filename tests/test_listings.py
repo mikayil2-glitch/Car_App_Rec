@@ -26,7 +26,7 @@ def test_drops_exact_duplicates_and_impossible_odometers():
 def test_missing_engine_size_column_fails_with_instructions(tmp_path):
     path = tmp_path / 'data.csv'
     pd.read_csv(PATH).drop(columns=['Engine size (L)']).to_csv(path, index=False)
-    with pytest.raises(ValueError, match='fix_engine_column.py'):
+    with pytest.raises(ValueError, match='fix_columns.py'):
         load_listings(path)
 
 

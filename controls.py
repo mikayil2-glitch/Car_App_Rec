@@ -40,7 +40,8 @@ HELP = {
     'Fuel type': "What it runs on. Hybrids pair gas with a battery; Electric is battery-only; "
                  "Flex Fuel can also burn E85 ethanol.",
     'Transmission': "Automatic shifts for you. CVT is an automatic with no fixed gears: smooth and "
-                    "efficient. Manual is a stick shift with a clutch pedal; you shift yourself.",
+                    "efficient. Manual is a stick shift with a clutch pedal; you shift yourself. "
+                    "Dual-clutch gearboxes count as Automatic. Unknown means the listing didn't say.",
     'Engine': "Number of cylinders (more usually means more power and more fuel used). "
               "Electric means no gas engine. Unknown means the listing didn't say.",
     'Mileage': "Miles already driven. We look for cars near this number.",
