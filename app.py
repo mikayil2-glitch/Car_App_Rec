@@ -238,7 +238,8 @@ def show_photo(make, model, year):
         return
     entry = photo_index.get((int(year), make, str(model)))
     if entry is None:
-        st.caption("No photo: this listing isn't in the photo index.")
+        st.caption("No photo: this listing isn't in the photo index "
+                   "(rebuild it with `python scripts/build_photo_index.py` after changing the data).")
         return
     if not entry['image_url']:
         st.caption(f"No photo of a {year} {make} {display_model(model)} available. "
@@ -276,7 +277,7 @@ def card_html(rank, car, signals, compared):
         parts = ' · '.join(f'<span class="diff">{esc(c)}</span>' for c in compared)
         rows.append(f'<div class="car-row"><span class="tag">vs #1</span>'
                     f'{parts or "same price, odometer and specs"}</div>')
-    return (f'<div class="car-head"><span class="car-rank" aria-label="Recommendation {rank}">{rank}</span>'
+    return (f'<div class="car-head"><span class="car-rank"><span class="sr-only">Recommendation </span>{rank}</span>'
             f'<span class="car-name">{esc(name)}</span>'
             f'<span class="car-price">${int(car["Price(USD)"]):,}</span></div>'
             f'<div class="car-facts">{facts}</div>' + ''.join(rows))
@@ -310,7 +311,9 @@ def show_details(car):
         reasons = match_details(target, car, weights)
         if reasons:
             st.markdown("**Against what you asked for:**\n" + "\n".join(f"- {line}" for line in reasons))
-        st.caption(f"Listing ID {int(car[ID])} (row in {DATA_FILE.name}).")
+        # IDs count data rows from 0; a spreadsheet adds a header row and counts from 1.
+        st.caption(f"Listing ID {int(car[ID])} (line {int(car[ID]) + 2:,} of {DATA_FILE.name} "
+                   "in a spreadsheet).")
 
 
 def show_empty_state():
@@ -348,10 +351,11 @@ else:
                 show_details(car)
 
     with st.expander("Compare side by side", key='compare_table'):
+        # Price before the name so it stays on screen on a phone, where the table scrolls sideways.
         table = pd.DataFrame({
             '#': range(1, count + 1),
-            'Car': [f"{c['Year']} {c['Make']} {display_model(c['Model'])}" for _, c in recommended_cars.iterrows()],
             'Price': recommended_cars['Price(USD)'].to_numpy(),
+            'Car': [f"{c['Year']} {c['Make']} {display_model(c['Model'])}" for _, c in recommended_cars.iterrows()],
             'Odometer': recommended_cars['Mileage'].to_numpy(),
             'Drivetrain': recommended_cars['Drivetrain'].to_numpy(),
             'Gearbox': recommended_cars['Transmission'].to_numpy(),

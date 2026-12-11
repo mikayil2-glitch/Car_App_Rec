@@ -106,7 +106,7 @@ def test_zero_matches_keeps_selections_and_offers_fixes(app):
 def test_missing_attributes_render_as_unverified(monkeypatch):
     at = start(monkeypatch, data=FIXTURE, photos=ROOT / 'tests' / 'fixtures' / 'no_such_index.csv')
     assert not at.exception
-    cards = [m.value for m in at.markdown if 'car-head' in m.value]
+    cards = [m.value for m in at.markdown if 'class="car-head"' in m.value]
     camry = next(c for c in cards if 'Camry' in c)
     assert 'Drivetrain not listed' in camry and 'Gearbox not listed' in camry
     assert 'class="sig unverified"' in camry  # unknown gearbox/drivetrain is not called a match
@@ -169,3 +169,10 @@ def test_boost_works_inside_a_vibe_and_a_new_vibe_resets_it(app):
     assert spec(app, 'Fuel') == ['Diesel'] * 5
     app.button_group(key='vibe').set_value('daily').run()
     assert app.session_state['w_Fuel type'] == VIBES_BY_KEY['daily'].weights['Fuel type']
+
+
+def test_cards_announce_rank_and_point_to_the_right_spreadsheet_line(app):
+    first_card = next(m.value for m in app.markdown if 'class="car-head"' in m.value)
+    assert '<span class="sr-only">Recommendation </span>1</span>' in first_card
+    # Listing 1561 (the Tiguan) is line 1,563 of final_data.csv: header + 1-based rows.
+    assert any(c.value.startswith('Listing ID 1561 (line 1,563 of final_data.csv') for c in app.caption)
