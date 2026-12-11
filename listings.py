@@ -12,13 +12,21 @@ import pandas as pd
 MAX_MILEAGE = 500_000
 
 
+ID = 'Listing ID'
+
+
 def clean_listings(raw: pd.DataFrame):
-    """(cleaned DataFrame with a fresh 0..n-1 index, dict of how many rows each rule dropped)."""
+    """(cleaned DataFrame with a fresh 0..n-1 index, dict of how many rows each rule dropped).
+
+    Each kept row gets a 'Listing ID': its row label in the input (for final_data.csv, the
+    0-based data row), so a result can be traced back to the file.
+    """
     duplicate = raw.duplicated()
     bad_mileage = ~duplicate & (raw['Mileage'] > MAX_MILEAGE)
     dropped = {'duplicate listings': int(duplicate.sum()),
                f'listings with an odometer over {MAX_MILEAGE:,} miles': int(bad_mileage.sum())}
-    return raw[~duplicate & ~bad_mileage].reset_index(drop=True), dropped
+    kept = raw[~duplicate & ~bad_mileage]
+    return kept.assign(**{ID: kept.index}).reset_index(drop=True), dropped
 
 
 REQUIRED = ['State', 'Mileage', 'Price(USD)', 'Year', 'Make', 'Model', 'Exterior color', 'Drivetrain',

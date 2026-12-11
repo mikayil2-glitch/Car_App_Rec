@@ -19,6 +19,7 @@ def test_drops_exact_duplicates_and_impossible_odometers():
                        index=[10, 11, 12, 13, 14])
     cleaned, dropped = clean_listings(raw)
     assert len(cleaned) == 3 and list(cleaned.index) == [0, 1, 2]
+    assert list(cleaned['Listing ID']) == [10, 13, 14]  # traceable to the input rows
     assert cleaned['Mileage'].max() == MAX_MILEAGE  # the limit itself is allowed
     assert dropped == {'duplicate listings': 1, f'listings with an odometer over {MAX_MILEAGE:,} miles': 1}
 
@@ -34,5 +35,5 @@ def test_real_data():
     cleaned, dropped = load_listings(PATH)
     raw = pd.read_csv(PATH)
     assert len(cleaned) == len(raw) - sum(dropped.values())
-    assert not cleaned.duplicated().any() and cleaned['Mileage'].max() <= MAX_MILEAGE
+    assert not cleaned.drop(columns='Listing ID').duplicated().any() and cleaned['Mileage'].max() <= MAX_MILEAGE
     assert dropped[f'listings with an odometer over {MAX_MILEAGE:,} miles'] == 3  # Sonic 999,999; Prologue; NX 300

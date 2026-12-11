@@ -185,6 +185,9 @@ def match_details(target: dict, car, weights: dict) -> list:
             lines.append(f"Model year: {int(have)}, same as your target" if diff == 0 else
                          f"Model year: {int(have)}, {abs(diff)} year{plural} "
                          f"{'newer' if diff > 0 else 'older'} than your {int(want)} target")
+        elif str(have) == 'Unknown':
+            lines.append(f"\u2754 {WEIGHT_LABELS[f]}: not listed, so it can't be confirmed as "
+                         f"{display_value(f, want)}")
         else:
             shown = display_value(f, have)
             if str(have) == str(want):
