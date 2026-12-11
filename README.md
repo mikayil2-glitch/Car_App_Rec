@@ -39,13 +39,26 @@ ranks what's left. The data has no horsepower, handling or body-style columns, s
 are estimates from names, and each rule's limits are documented in the code. Supercar
 and hypercar follow the most common press definitions (sources in the code comments).
 
+**Shortlist (`shortlist.py`, `app.py`)** keeps three things apart on every card:
+- *Eligible*: hard rules applied before ranking. The vibe and the optional **price
+  limit** (a hard maximum; a listing exactly at the limit qualifies). If nothing
+  qualifies, the page keeps your selections and offers to raise or remove the limit or
+  search all vibes.
+- *Ranked on*: only the features with a weight above 0, heaviest first (✓ match,
+  ✗ differs, ? not listed, ≈ distance from your price/odometer/year target).
+- *Facts*: odometer, drivetrain and gearbox in a fixed order, a "vs #1" line with the
+  differences from the top result, and the full spec list under Details.
+
+The theme lives in `.streamlit/config.toml`. `CAR_APP_DATA` and `CAR_APP_PHOTOS` point
+the app at other CSVs (used by the tests' labelled fixtures in `tests/fixtures/`).
+
 **Photos (`photos.py`, `photo_index.csv`)** come from Wikimedia Commons and must
 match the listing's make, model and model year (or the year next to it, labelled as
 such). They are looked up offline by `scripts/build_photo_index.py`, because Wikimedia
 rate-limits live lookups. Coverage: 67.5% of listings have an exact-year photo, 21.4%
 an adjacent-year photo, and 11.1% none (the app says so rather than show the wrong car).
 
-**Data cleaning at load (`listings.py`)** drops 328 exact duplicate listings and 3
+**Data cleaning at load (`listings.py`)** drops 329 exact duplicate listings and 3
 impossible odometers (over 500,000 miles, e.g. a new 2024 Honda at 656,000 miles).
 
 ## Data

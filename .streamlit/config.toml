@@ -1,0 +1,15 @@
+# Dark automotive theme: charcoal surfaces, high-contrast text, quiet dividers and one
+# accent color (primaryColor) used for selection and primary actions.
+[theme]
+base = "dark"
+primaryColor = "#4F8CFF"
+backgroundColor = "#141619"
+secondaryBackgroundColor = "#1D2025"
+textColor = "#ECEEF1"
+borderColor = "#2C3037"
+dataframeBorderColor = "#2C3037"
+baseRadius = "0.6rem"
+showSidebarBorder = true
+
+[theme.sidebar]
+backgroundColor = "#181A1E"

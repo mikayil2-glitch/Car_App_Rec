@@ -1,31 +1,135 @@
 """End-to-end checks that run app.py headlessly with Streamlit's AppTest."""
+import re
 from pathlib import Path
 
 import pytest
 from streamlit.testing.v1 import AppTest
 
-APP = str(Path(__file__).resolve().parent.parent / 'app.py')
+ROOT = Path(__file__).resolve().parent.parent
+APP = str(ROOT / 'app.py')
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'missing_attributes.csv'
+
+# Baseline recorded before the redesign (main @ 904fbc2) for the default request: Any vibe,
+# Used / AWD / Gasoline / Automatic / 4-Cylinder, 10,000 mi, 2020, $20,000 target.
+# IDs are 0-based data rows of final_data.csv.
+BASELINE_ANY = [1561, 13380, 3570, 6468, 7878]
+BASELINE_DAILY = [13402, 11698, 11404, 12578, 13090]
+
+
+def start(monkeypatch, data=None, photos=None):
+    monkeypatch.chdir(ROOT)  # the app reads its CSVs from the working directory
+    if data is not None:
+        monkeypatch.setenv('CAR_APP_DATA', str(data))
+    if photos is not None:
+        monkeypatch.setenv('CAR_APP_PHOTOS', str(photos))
+    return AppTest.from_file(APP, default_timeout=60).run()
 
 
 @pytest.fixture
 def app(monkeypatch):
-    monkeypatch.chdir(Path(APP).parent)  # the app reads its CSVs from the working directory
-    at = AppTest.from_file(APP, default_timeout=60).run()
+    at = start(monkeypatch)
     assert not at.exception
     return at
 
 
-def result_lines(at, prefix):
-    """The `prefix` line ("Fuel: ...", "Gearbox: ...") of each result card."""
-    return [m.value for e in at.expander for m in e.markdown if m.value.startswith(prefix)]
+def listing_ids(at):
+    """IDs of the result cards, in display order (from each card's details caption)."""
+    return [int(m.group(1)) for c in at.caption if (m := re.match(r'Listing ID (\d+)', c.value))]
+
+
+def spec(at, label):
+    """One spec ("Fuel", "Gearbox", ...) from each card's details list, in display order."""
+    values = []
+    for e in at.expander:
+        if e.label.startswith('Details:'):
+            text = next(m.value for m in e.markdown if f'**{label}:**' in m.value)
+            values.append(re.search(rf'\*\*{label}:\*\* (.+)', text).group(1))
+    return values
+
+
+def prices(at):
+    return [int(m.group(1).replace(',', '')) for md in at.markdown
+            if (m := re.search(r'class="car-price">\$([\d,]+)<', md.value))]
+
+
+def test_baseline_order_is_unchanged(app):
+    assert listing_ids(app) == BASELINE_ANY
+    app.button_group(key='vibe').set_value('daily').run()
+    assert listing_ids(app) == BASELINE_DAILY
+
+
+def test_vibe_updates_and_any_vibe_restores_the_shortlist(app):
+    app.button_group(key='vibe').set_value('sport').run()
+    sport = listing_ids(app)
+    assert sport and sport != BASELINE_ANY
+    app.button(key='clear_vibe').click().run()
+    assert app.session_state['vibe'] == 'any'
+    assert listing_ids(app) == BASELINE_ANY
+
+
+def test_price_limit_is_applied_before_the_top_five_cutoff(app):
+    # The Tiguan (1561) costs exactly $22,444; baseline #2-#5 all cost more.
+    app.number_input(key='max_price').set_value(22_444).run()
+    ids = listing_ids(app)
+    assert ids[0] == 1561 and len(ids) == 5  # 4 cheaper cars were pulled in to fill the list
+    assert max(prices(app)) <= 22_444
+    app.number_input(key='max_price').set_value(22_443).run()
+    ids = listing_ids(app)
+    assert 1561 not in ids and len(ids) == 5 and max(prices(app)) <= 22_443
+
+
+def test_fewer_than_five_matches_shows_the_real_count(app):
+    app.button_group(key='vibe').set_value('hyper').run()  # only 4 hypercars in the data
+    assert len(listing_ids(app)) == 4
+    assert [s.value for s in app.subheader] == ['4 recommended cars']
+
+
+def test_zero_matches_keeps_selections_and_offers_fixes(app):
+    app.button_group(key='vibe').set_value('super').run()
+    picks = {k: app.session_state[k] for k in ('pick_Price(USD)', 'pick_Year', 'pick_Drivetrain')}
+    app.number_input(key='max_price').set_value(20_000).run()
+    assert listing_ids(app) == []
+    assert [s.value for s in app.subheader] == ['No cars match your limits']
+    assert {k: app.session_state[k] for k in picks} == picks and app.session_state['vibe'] == 'super'
+    raise_button = app.button(key='raise_limit')
+    assert raise_button.label.startswith('Raise price limit to $')
+    raise_button.click().run()
+    assert len(listing_ids(app)) >= 1 and not app.exception
+    # "Search all vibes" drops only the vibe.
+    app.number_input(key='max_price').set_value(20_000).run()
+    app.button(key='all_vibes').click().run()
+    assert app.session_state['vibe'] == 'any' and app.session_state['max_price'] == 20_000
+    assert {k: app.session_state[k] for k in picks} == picks
+    assert max(prices(app)) <= 20_000
+
+
+def test_missing_attributes_render_as_unverified(monkeypatch):
+    at = start(monkeypatch, data=FIXTURE, photos=ROOT / 'tests' / 'fixtures' / 'no_such_index.csv')
+    assert not at.exception
+    cards = [m.value for m in at.markdown if 'car-head' in m.value]
+    camry = next(c for c in cards if 'Camry' in c)
+    assert 'Drivetrain not listed' in camry and 'Gearbox not listed' in camry
+    assert 'class="sig unverified"' in camry  # unknown gearbox/drivetrain is not called a match
+    assert 'Very Long Trim Name' in camry
+    assert any('Photos unavailable' in c.value for c in at.caption)
+    camry_specs = next(m.value for e in at.expander if 'Camry' in e.label for m in e.markdown if '**Gearbox:**' in m.value)
+    assert '**Gearbox:** Not listed' in camry_specs and '**Interior color:** Not listed' in camry_specs
+    assert 'nan' not in camry_specs
+
+
+def test_load_failure_has_its_own_message_and_retry(monkeypatch, tmp_path):
+    at = start(monkeypatch, data=tmp_path / 'missing.csv')
+    assert not at.exception
+    assert "couldn't be loaded" in at.error[0].value
+    assert at.button(key='retry_load').label == 'Try again'
+    assert not at.subheader  # no shortlist on a failed load
 
 
 def test_picking_electric_returns_electric_cars(app):
     # Regression: Engine stayed on 4-Cylinder, so all five results were gas cars.
     app.selectbox(key='pick_Fuel type').set_value('Electric').run()
     assert app.session_state['pick_Engine'] == 'Electric'
-    fuels = result_lines(app, 'Fuel: ')
-    assert fuels == ['Fuel: Electric'] * 5
+    assert spec(app, 'Fuel') == ['Electric'] * 5
 
 
 def test_leaving_electric_resets_the_engine(app):
@@ -38,23 +142,22 @@ def test_leaving_electric_resets_the_engine(app):
 def test_every_vibe_runs(app):
     from vibes import VIBES
     for vibe in VIBES:
-        app.session_state['vibe'] = vibe.key
-        app.run()
+        app.button_group(key='vibe').set_value(vibe.key).run()
         assert not app.exception, vibe.key
-        assert result_lines(app, 'Model year: '), vibe.key
+        assert listing_ids(app), vibe.key
 
 
-@pytest.mark.parametrize('feature,value,prefix', [
-    ('Fuel type', 'Diesel', 'Fuel: '), ('Transmission', 'Manual', 'Gearbox: '),
-    ('Drivetrain', 'RWD', 'Drivetrain: '),
+@pytest.mark.parametrize('feature,value,label', [
+    ('Fuel type', 'Diesel', 'Fuel'), ('Transmission', 'Manual', 'Gearbox'),
+    ('Drivetrain', 'RWD', 'Drivetrain'),
 ])
-def test_changing_a_dropdown_makes_results_follow_it(app, feature, value, prefix):
+def test_changing_a_dropdown_makes_results_follow_it(app, feature, value, label):
     # Regression: at the default weight, picking Diesel returned 1 diesel out of 5.
     untouched = app.session_state['w_Price(USD)']
     app.selectbox(key=f'pick_{feature}').set_value(value).run()
     assert app.session_state[f'w_{feature}'] == 0.5
     assert app.session_state['w_Price(USD)'] == untouched
-    assert result_lines(app, prefix) == [f'{prefix}{value}'] * 5
+    assert spec(app, label) == [value] * 5
 
 
 def test_boost_works_inside_a_vibe_and_a_new_vibe_resets_it(app):
@@ -63,6 +166,6 @@ def test_boost_works_inside_a_vibe_and_a_new_vibe_resets_it(app):
     assert app.session_state['w_Fuel type'] == 0.0  # Trail Rig ignores fuel by default
     app.selectbox(key='pick_Fuel type').set_value('Diesel').run()
     assert app.session_state['w_Fuel type'] == 0.5
-    assert result_lines(app, 'Fuel: ') == ['Fuel: Diesel'] * 5
+    assert spec(app, 'Fuel') == ['Diesel'] * 5
     app.button_group(key='vibe').set_value('daily').run()
     assert app.session_state['w_Fuel type'] == VIBES_BY_KEY['daily'].weights['Fuel type']

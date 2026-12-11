@@ -1,0 +1,4 @@
+State,Mileage,Price(USD),Year,Make,Model,Exterior color,Interior color,Drivetrain,Fuel type,Transmission,Engine,Engine size (L)
+used,30000,21000,2020,Honda,Accord EX Fixture Complete Listing,Black,Black,FWD,Gasoline,Automatic,4-Cylinder,1.5
+used,32000,20500,2019,Toyota,Camry LE Fixture With Unknown Drivetrain Gearbox And Engine And A Very Long Trim Name That Must Wrap,Silver,,Unknown,Gasoline,Unknown,Unknown,
+new,10,40000,2024,Ford,F-150 XLT Fixture,Blue,Gray,4WD,Gasoline,Automatic,6-Cylinder,3.5
