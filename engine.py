@@ -20,9 +20,10 @@ ROTARY = 'Rotary'
 VALID_CYLINDERS = {2, 3, 4, 5, 6, 8, 10, 12, 16}
 
 # A layout letter (I, V, H = flat/boxer, W, L = inline, F = flat, IC = inline) right before
-# the count, optionally hyphenated: I-4, V6, H-4, W12, IC4. Not preceded by a letter or
+# the count, optionally hyphenated: I-4, V6, H-4, W12, IC4, and lowercase "v8" (one listing
+# writes it that way; other lowercase letters stay out so words can't match). Not preceded by a letter or
 # digit, so "16V" (valves) and "V-Tec" never match.
-_LAYOUT = re.compile(r'(?<![A-Za-z0-9])(?:IC|I|V|H|W|L|F)-?(\d{1,2})(?![0-9])')
+_LAYOUT = re.compile(r'(?<![A-Za-z0-9])(?:IC|I|V|v|H|W|L|F)-?(\d{1,2})(?![0-9])')
 _WORDS = re.compile(r'(?i)(?<![a-z])(?:inline|flat|straight)[- ]?(\d{1,2})(?![0-9])')
 _CYL = re.compile(r'(?i)(?<![0-9.])(\d{1,2})[- ]?cyl')
 _LITRES = re.compile(r'(?i)(?<![0-9.])(\d{1,2}(?:\.\d)?)\s?L(?![a-z])')

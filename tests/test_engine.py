@@ -21,6 +21,8 @@ CASES = [
     ('2.0L I4 16V GDI DOHC Turbo Hybrid', ('4-Cylinder', 2.0)),
     ('Pentastar 3.6L V-6 DOHC, variable valve control, regular unleade', ('6-Cylinder', 3.6)),
     ('5.7L V8 16V MPFI OHV', ('8-Cylinder', 5.7)),
+    ('v8', ('8-Cylinder', None)),
+    ('2.0L 16v DOHC', ('Unknown', 2.0)),
     ('6.0L W12 48V GDI DOHC Twin Turbo', ('12-Cylinder', 6.0)),
     ('8.0L W16 64V GDI DOHC Turbo', ('16-Cylinder', 8.0)),
     ('3.3 IC6 G', ('6-Cylinder', None)),
