@@ -66,9 +66,8 @@ or Unknown when the listing doesn't say, plus a separate `Engine size (L)` colum
 also rebuilds Transmission and Fuel type with `categories.py`: the notebook filed 711
 "Automatic CVT" listings under Automatic but plain "CVT" under CVT, put "6-Speed M/T"
 and dual-clutch gearboxes under Other, and made "Premium Unleaded" a fuel of its own.
-The notebook itself still contains the old functions, so after regenerating `final_data.csv`
-with it, run `python scripts/fix_columns.py` again (the app refuses to start
-without the `Engine size (L)` column and says so).
+The notebook now calls the same `engine.py` and `categories.py` parsers, so regenerating
+`final_data.csv` with it reproduces the committed file byte for byte, `Engine size (L)` included.
 
 **Known limits.** 26.2% of listings match no vibe. 142 listings marked "new" have over 1,000 miles (possibly dealer demo
 cars; left as is). The `models/` folder holds files from an earlier version of the app
