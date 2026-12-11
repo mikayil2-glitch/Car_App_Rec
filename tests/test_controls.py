@@ -55,7 +55,8 @@ import pytest  # noqa: E402
 
 import re  # noqa: E402
 
-from controls import AD_TEXT_MODELS, display_engine, display_model, linked_picks, match_details  # noqa: E402
+from controls import (AD_TEXT_MODELS, boosted_weight, display_engine, display_model,  # noqa: E402
+                      linked_picks, match_details)
 
 
 @pytest.mark.parametrize('raw,shown', [
@@ -137,3 +138,9 @@ COMMON = {'Fuel type': 'Gasoline', 'Engine': '4-Cylinder'}
 ])
 def test_linked_picks(changed, picks, expected):
     assert linked_picks(changed, picks, COMMON) == expected
+
+
+def test_boosted_weight_raises_but_never_lowers():
+    assert boosted_weight(0.0) == 0.5
+    assert boosted_weight(0.13) == 0.5
+    assert boosted_weight(0.8) == 0.8

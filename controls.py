@@ -111,6 +111,20 @@ def display_model(model) -> str:
     return ' '.join(words)
 
 
+# Weight a dropdown gets once the user changes it. The defaults (0.13 per dropdown, often 0
+# in a vibe) let price outrank an explicit choice: picking Diesel returned 1 diesel out
+# of 5, and inside most vibes changing a dropdown often returned no matching car. At 0.5
+# a mismatch costs as much as being 2.5 price standard deviations (about $150,000) off
+# target at the default price weight. Measured on 10 single changes x 11 vibes, every
+# result matched whenever the vibe had matching cars, and the median price gap barely moved.
+PICK_BOOST = 0.5
+
+
+def boosted_weight(current: float) -> float:
+    """Weight for a dropdown the user just changed: raised to PICK_BOOST, never lowered."""
+    return max(float(current), PICK_BOOST)
+
+
 def linked_picks(changed: str, picks: dict, common: dict) -> dict:
     """Changes to make to the other dropdown so Fuel type and Engine don't contradict.
 

@@ -3,7 +3,8 @@ import pandas as pd
 from pathlib import Path
 
 from controls import (HELP, LABELS, WEIGHT_HELP, WEIGHT_LABELS, display_engine, display_model,
-                      display_value, linked_picks, match_details, price_options)
+                      PICK_BOOST, boosted_weight, display_value, linked_picks, match_details,
+                      price_options)
 from listings import load_listings
 from recommender import CATEGORICAL, FEATURES, encode, fit_encoding, recommend
 from vibes import ANY, VIBES, VIBES_BY_KEY, preset_values, tag_listings
@@ -79,7 +80,9 @@ else:
 # ------------------------------------------------------------------ sidebar
 st.sidebar.header('Select Your Preferences')
 
-def keep_fuel_and_engine_consistent(changed):
+def on_pick_change(changed):
+    """A changed dropdown gets more weight, and Fuel type and Engine are kept consistent."""
+    st.session_state[f'w_{changed}'] = boosted_weight(st.session_state[f'w_{changed}'])
     picks = {col: st.session_state[f'pick_{col}'] for col in ('Fuel type', 'Engine')}
     for feature, value in linked_picks(changed, picks, most_common).items():
         st.session_state[f'pick_{feature}'] = value
@@ -94,7 +97,7 @@ def get_user_input():
             format_func=lambda value, col=col: display_value(col, value),
             key=f'pick_{col}',
             help=HELP[col],
-            on_change=keep_fuel_and_engine_consistent if col in ('Fuel type', 'Engine') else None,
+            on_change=on_pick_change,
             args=(col,),
         )
 
@@ -115,7 +118,9 @@ def get_user_input():
     # Allow user to rate the importance of each feature
     weights = {}
     with st.sidebar.expander("Advanced: tune it yourself"):
-        st.caption("How much each feature matters when ranking. 0 = doesn't matter at all.")
+        st.caption("How much each feature matters when ranking. 0 = doesn't matter at all. "
+                   f"Changing a dropdown above raises its weight to at least {PICK_BOOST} "
+                   "so the results follow your choice.")
         for feature in ['Price(USD)', 'Mileage', 'Year', 'Drivetrain', 'Transmission', 'Fuel type',
                         'Engine', 'State']:
             weights[feature] = st.slider(WEIGHT_LABELS[feature], 0.0, 1.0,

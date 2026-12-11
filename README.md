@@ -29,6 +29,9 @@ Tests (no network needed):
 - Each feature is multiplied by its importance weight, on the listings and on your
   target alike, then listings are ranked by straight-line distance. A weight of 0 means
   the feature is ignored.
+- Changing a dropdown raises its weight to at least 0.5 (`PICK_BOOST` in `controls.py`),
+  so an explicit choice like Diesel isn't outranked by a slightly better price. Picking
+  Electric for fuel or engine sets the other to Electric too.
 
 **Vibes (`vibes.py`)** are rules over make, model/trim text, year, price, drivetrain,
 gearbox, fuel and color. A vibe filters the listings first; the distance math then
