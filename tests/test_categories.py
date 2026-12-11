@@ -35,7 +35,8 @@ def test_parse_transmission(raw, expected):
     ('Gasoline / Natural Gas', 'Gasoline'), ('Diesel (B20 capable)', 'Diesel'),
     ('Plug-In Hybrid', 'Hybrid'), ('PHEV (plug-in hybrid electric vehicle)', 'Hybrid'),
     ('Electric', 'Electric'), ('Compressed Natural Gas', 'CNG'), ('E85 Flex Fuel', 'Flex Fuel'),
-    ('–', 'Other'), ('Unspecified', 'Other'),
+    ('–', 'Unknown'), ('Unspecified', 'Unknown'), ('', 'Unknown'), (None, 'Unknown'),
+    (float('nan'), 'Unknown'), ('Gaseous', 'Other'), ('Other', 'Other'),
 ])
 def test_parse_fuel(raw, expected):
     assert parse_fuel(raw) == expected

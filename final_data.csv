@@ -37,11 +37,11 @@ used,61649,13106,2019,Toyota,Yaris Sedan L,Silver,Silver,FWD,Gasoline,Automatic,
 used,1686,64990,2024,BMW,M2 Base (M6),Blue,Black,RWD,Gasoline,Manual,6-Cylinder,3.0
 used,45910,12890,2010,MINI,Cooper S Base,Red,Black,FWD,Gasoline,Manual,4-Cylinder,1.6
 used,52685,13995,2017,INFINITI,QX30 Premium,White,Black,FWD,Gasoline,Automatic,4-Cylinder,2.0
-used,141090,18500,1988,Toyota,Supra Turbo Targa,Red,Black,Unknown,Other,Automatic,6-Cylinder,
+used,141090,18500,1988,Toyota,Supra Turbo Targa,Red,Black,Unknown,Unknown,Automatic,6-Cylinder,
 used,93903,18488,2018,Buick,Regal TourX Essence,White,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
 used,45600,54225,2023,BMW,X7 xDrive40i,White,Black,AWD,Gasoline,Automatic,6-Cylinder,3.0
 used,3267,35999,2022,Mazda,MX-5 Miata RF Club,Red,Black,RWD,Gasoline,Manual,4-Cylinder,2.0
-used,13752,14000,1980,Dodge,Mirada SE,Black,Brown,Unknown,Other,Automatic,Unknown,
+used,13752,14000,1980,Dodge,Mirada SE,Black,Brown,Unknown,Unknown,Automatic,Unknown,
 used,25833,87900,2022,Audi,RS Q8 4.0T quattro,White,Black,AWD,Gasoline,Automatic,8-Cylinder,4.0
 used,96350,19995,2016,Land Rover,Range Rover 3.0L Turbocharged Diesel Td6,White,Black,4WD,Diesel,Automatic,6-Cylinder,3.0
 used,99019,11695,2015,Chrysler,200 S,Black,Black,AWD,Gasoline,Automatic,6-Cylinder,3.6
@@ -576,7 +576,7 @@ new,5,24660,2025,Nissan,Sentra SV,Silver,Black,FWD,Gasoline,CVT,4-Cylinder,2.0
 new,0,29920,2024,Buick,Encore GX Preferred,White,Black,FWD,Gasoline,Automatic,3-Cylinder,1.3
 new,10,43470,2024,GMC,Terrain Denali,Blue,Brown,AWD,Gasoline,Automatic,4-Cylinder,1.5
 new,5,54355,2025,Mazda,CX-70 3.3 Turbo S Premium,Silver,Red,AWD,Gasoline,Automatic,6-Cylinder,3.3
-new,22,26000,2025,Volkswagen,Jetta 1.5T SE,Silver,Black,FWD,Other,Automatic,Unknown,
+new,22,26000,2025,Volkswagen,Jetta 1.5T SE,Silver,Black,FWD,Unknown,Automatic,Unknown,
 new,7,69228,2024,Mercedes-Benz,Sprinter 3500 High Roof,Silver,Black,RWD,Diesel,Automatic,4-Cylinder,2.0
 new,6,22195,2024,Nissan,Versa 1.6 SV,White,Black,FWD,Gasoline,CVT,4-Cylinder,1.6
 new,8,39093,2024,Hyundai,Santa Cruz Limited,Silver,Silver,AWD,Gasoline,Automatic,4-Cylinder,2.5
@@ -880,17 +880,17 @@ used,68000,9750,2006,Ford,E350 Super Duty Chateau,Red,Silver,RWD,Gasoline,Automa
 used,51309,31500,2021,Toyota,RAV4 Prime SE,Silver,Black,AWD,Gasoline,CVT,4-Cylinder,2.5
 used,95021,11815,2020,Hyundai,Accent SE,Blue,Black,FWD,Gasoline,Automatic,4-Cylinder,1.6
 used,60912,25249,2020,Hyundai,Palisade SEL,Black,Black,AWD,Gasoline,Automatic,6-Cylinder,3.8
-used,33398,129950,1968,Ford,Mustang Shelby GT Base,Green,Black,Unknown,Other,Automatic,Unknown,
+used,33398,129950,1968,Ford,Mustang Shelby GT Base,Green,Black,Unknown,Unknown,Automatic,Unknown,
 used,9374,90650,2023,Porsche,Panamera Platinum Edition,Blue,Other,RWD,Gasoline,Automatic,6-Cylinder,2.9
 used,196168,5295,2004,Lincoln,Town Car Signature,Yellow,Brown,RWD,Gasoline,Automatic,8-Cylinder,4.6
 used,85686,5995,2009,smart,ForTwo passion,White,Black,RWD,Gasoline,Automatic,3-Cylinder,1.0
 used,113111,5990,2010,Chevrolet,Cobalt LT,Green,Silver,FWD,Gasoline,Automatic,4-Cylinder,2.2
 used,29000,16900,2016,Subaru,Legacy Premium,White,Black,AWD,Gasoline,Automatic,4-Cylinder,2.5
-used,150,799980,2024,Lamborghini,Revuelto NULL,Purple,Black,AWD,Other,Automatic,Unknown,
+used,150,799980,2024,Lamborghini,Revuelto NULL,Purple,Black,AWD,Unknown,Automatic,Unknown,
 used,63550,21482,2022,Chrysler,Voyager LX,Silver,Black,FWD,Gasoline,Automatic,6-Cylinder,3.6
 used,49675,33500,2018,Cadillac,CT6 3.0L Twin Turbo Platinum,White,Brown,AWD,Gasoline,Automatic,6-Cylinder,3.0
 used,13330,15300,2019,Chevrolet,Sonic LS,White,Black,FWD,Gasoline,Automatic,4-Cylinder,1.4
-used,150562,6342,2013,Chrysler,Town & Country Touring,Silver,Black,FWD,Other,Automatic,6-Cylinder,3.6
+used,150562,6342,2013,Chrysler,Town & Country Touring,Silver,Black,FWD,Unknown,Automatic,6-Cylinder,3.6
 used,27305,36227,2023,Toyota,Crown Limited,Red,Black,AWD,Gasoline,Automatic,4-Cylinder,2.5
 used,52005,30500,2022,Audi,A5 45 Premium,White,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
 used,170480,3299,2010,Jeep,Commander Sport,Blue,Silver,4WD,Gasoline,Automatic,6-Cylinder,3.7
@@ -899,7 +899,7 @@ used,147098,8999,2008,Ford,Explorer Sport Trac Limited,Silver,Silver,4WD,Gasolin
 used,188042,6142,2007,Dodge,Ram 1500 ST,Silver,Silver,RWD,Gasoline,Automatic,6-Cylinder,3.7
 used,84992,17000,2013,Lexus,RX 350 F Sport,Silver,Black,AWD,Gasoline,Automatic,6-Cylinder,3.5
 used,109507,18995,2016,Audi,A7 3.0T Premium Plus,Black,Black,AWD,Gasoline,Automatic,6-Cylinder,3.0
-used,180000,2500,1994,Chevrolet,1500 Cheyenne Extended Cab,Brown,Brown,RWD,Other,Automatic,Unknown,
+used,180000,2500,1994,Chevrolet,1500 Cheyenne Extended Cab,Brown,Brown,RWD,Unknown,Automatic,Unknown,
 used,85202,9995,2009,Scion,xB Base,Black,Black,FWD,Gasoline,Automatic,4-Cylinder,2.4
 used,7027,70887,2023,Rivian,R1S Adventure,White,Black,AWD,Electric,Automatic,Electric,
 used,127210,23766,2017,Ford,Transit-350 XLT,White,Black,RWD,Gasoline,Automatic,6-Cylinder,3.7
@@ -915,7 +915,7 @@ used,77949,10980,2014,Kia,Optima Hybrid LX,White,Brown,FWD,Hybrid,Automatic,4-Cy
 used,8190,44880,2024,Nissan,Z Performance,Silver,Black,RWD,Gasoline,Manual,6-Cylinder,3.0
 used,71500,5800,2008,Buick,Lucerne CXL,White,Brown,FWD,Gasoline,Automatic,6-Cylinder,3.8
 used,101118,9985,2016,Kia,Optima LX,Silver,Brown,FWD,Gasoline,Automatic,4-Cylinder,2.4
-used,24323,159995,1989,Ferrari,Testarossa,Black,Other,Unknown,Other,Unknown,Unknown,
+used,24323,159995,1989,Ferrari,Testarossa,Black,Other,Unknown,Unknown,Unknown,Unknown,
 used,76038,6990,2008,MINI,Cooper S Base,Brown,Black,FWD,Gasoline,Automatic,4-Cylinder,1.6
 used,68703,17991,2018,Ford,Fusion Sport,Silver,Silver,AWD,Gasoline,Automatic,6-Cylinder,2.7
 used,80340,18000,2019,Lincoln,MKC Reserve,Red,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
@@ -998,7 +998,7 @@ used,97080,39990,2015,Porsche,Cayman S,Black,Brown,RWD,Gasoline,Manual,6-Cylinde
 used,25800,45995,2021,Lexus,RX 350L Luxury,Black,Other,AWD,Gasoline,Automatic,6-Cylinder,3.5
 used,56500,17022,2019,Buick,Regal TourX AWD Preferred,White,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
 used,41673,18999,2011,Dodge,Ram 1500 ST,White,Silver,4WD,Flex Fuel,Automatic,Unknown,4.7
-used,208954,2525,1994,Volvo,940 I,Silver,Red,RWD,Other,Automatic,Unknown,
+used,208954,2525,1994,Volvo,940 I,Silver,Red,RWD,Unknown,Automatic,Unknown,
 used,83323,56395,2018,Toyota,Land Cruiser Base,Black,Black,4WD,Gasoline,Automatic,8-Cylinder,5.7
 used,83559,11995,2013,Cadillac,CTS Luxury,White,Brown,AWD,Gasoline,Automatic,6-Cylinder,3.0
 used,99325,76000,1994,Toyota,Supra Turbo,Silver,Black,Unknown,Gasoline,Automatic,6-Cylinder,3.0
@@ -1048,7 +1048,7 @@ used,27203,63356,2021,Land Rover,Range Rover P525 Westminster,Blue,White,4WD,Gas
 used,78821,6000,2005,Buick,LeSabre Custom,Silver,Black,FWD,Gasoline,Automatic,6-Cylinder,3.8
 used,42496,24994,2021,Subaru,Crosstrek Limited,White,Black,AWD,Gasoline,Automatic,4-Cylinder,2.5
 certified,25912,64429,2023,Mercedes-Benz,EQS 450 4MATIC,White,Blue,AWD,Electric,Automatic,Electric,
-used,70130,32900,1973,Triumph,TR6 Base,Yellow,Red,Unknown,Other,Manual,Unknown,
+used,70130,32900,1973,Triumph,TR6 Base,Yellow,Red,Unknown,Unknown,Manual,Unknown,
 used,102058,8995,2014,Toyota,Prius c Two,Silver,Black,FWD,Gasoline,Automatic,4-Cylinder,1.5
 used,96500,9971,2016,MINI,Paceman Cooper S ALL4,Blue,Other,AWD,Gasoline,Manual,4-Cylinder,1.6
 used,16671,85900,2023,Land Rover,Range Rover Sport SE,White,Black,4WD,Gasoline,Automatic,6-Cylinder,3.0
@@ -1100,7 +1100,7 @@ used,180959,19498,2014,Toyota,FJ Cruiser Base,Green,Black,4WD,Gasoline,Automatic
 used,4178,44995,2008,Porsche,Cayman Base,Yellow,Black,RWD,Gasoline,Manual,6-Cylinder,2.7
 used,127150,16995,1995,BMW,325 325is Coupe 2D,Red,Black,RWD,Gasoline,Manual,6-Cylinder,2.5
 certified,6764,117395,2023,Porsche,Taycan Turbo,Silver,Black,AWD,Electric,Automatic,Electric,
-used,112071,1800,1993,Saab,900 S,Red,Brown,FWD,Other,Automatic,Unknown,
+used,112071,1800,1993,Saab,900 S,Red,Brown,FWD,Unknown,Automatic,Unknown,
 used,16035,24492,2019,Volkswagen,Jetta GLI 2.0T S,Silver,Black,FWD,Gasoline,Automatic,4-Cylinder,2.0
 used,31022,41974,2021,Audi,A7 55 Premium Plus,White,Black,AWD,Gasoline,Automatic,6-Cylinder,3.0
 used,67915,16995,2017,BMW,330 Gran Turismo xDrive,Silver,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
@@ -1133,7 +1133,7 @@ certified,28291,65547,2022,Mercedes-Benz,AMG E 53 4MATIC,White,Black,AWD,Gasolin
 used,34405,65681,2022,Mercedes-Benz,AMG GT 43 C,Black,Black,AWD,Gasoline,Automatic,6-Cylinder,3.0
 used,72646,39700,2022,Ford,Transit-350 XLT,White,Black,RWD,Gasoline,Automatic,6-Cylinder,3.5
 used,76745,12500,2013,MINI,Convertible Cooper S,Silver,Black,FWD,Gasoline,Automatic,4-Cylinder,1.6
-used,52721,67500,1975,Ferrari,Dino GT4,Red,Other,Unknown,Other,Manual,Unknown,
+used,52721,67500,1975,Ferrari,Dino GT4,Red,Other,Unknown,Unknown,Manual,Unknown,
 used,18084,20980,2021,Jeep,Renegade Latitude,Silver,Black,4WD,Gasoline,Automatic,4-Cylinder,2.4
 used,24456,41598,2022,Toyota,Tundra SR5,Silver,Other,4WD,Gasoline,Automatic,6-Cylinder,3.4
 used,130526,25302,2018,Ford,Transit-350 Base,Red,Silver,RWD,Gasoline,Automatic,6-Cylinder,3.5
@@ -1176,7 +1176,7 @@ used,44853,68745,2021,BMW,X5 M Base,Blue,Silver,AWD,Gasoline,Automatic,8-Cylinde
 used,40069,29000,2004,Honda,S2000 2DR ROADSTER VTEC,Black,Black,RWD,Gasoline,Manual,4-Cylinder,2.2
 used,43788,8995,2006,Buick,Lucerne CXL,Silver,Blue,FWD,Gasoline,Automatic,6-Cylinder,3.8
 used,30114,41572,2022,Maserati,Quattroporte Modena,Silver,Black,RWD,Gasoline,Automatic,6-Cylinder,3.0
-used,11686,97994,1999,Ferrari,F355 Spider,Red,Brown,Unknown,Other,Automatic,Unknown,
+used,11686,97994,1999,Ferrari,F355 Spider,Red,Brown,Unknown,Unknown,Automatic,Unknown,
 used,29340,31998,2022,Honda,Pilot Special Edition,Silver,Black,RWD,Gasoline,Automatic,Unknown,
 used,77340,10998,2014,Nissan,Versa S,Black,Black,RWD,Gasoline,Manual,Unknown,
 used,138928,4999,2003,Ford,E350 Super Duty,White,Other,RWD,Gasoline,Automatic,8-Cylinder,5.4
@@ -1412,7 +1412,7 @@ new,0,29320,2024,Buick,Encore GX Preferred,Black,Black,FWD,Gasoline,Automatic,3-
 new,2,25848,2025,Chevrolet,Malibu RS,Red,Black,FWD,Gasoline,CVT,4-Cylinder,1.5
 new,0,34718,2024,Volkswagen,Tiguan 2.0T SE R-Line Black 4MOTION,White,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
 new,4,66860,2025,Mercedes-Benz,Sprinter 2500 Crew 144 WB,White,Other,RWD,Diesel,Automatic,4-Cylinder,
-new,0,54795,2024,Subaru,Solterra Touring,White,Black,AWD,Other,Automatic,Unknown,
+new,0,54795,2024,Subaru,Solterra Touring,White,Black,AWD,Unknown,Automatic,Unknown,
 new,5,38005,2025,Honda,CR-V Hybrid Sport-L,Silver,Black,AWD,Hybrid,Automatic,4-Cylinder,2.0
 new,0,21240,2024,Nissan,Versa S,Black,Other,FWD,Gasoline,CVT,4-Cylinder,1.6
 new,0,100220,2025,GMC,HUMMER EV 2X,Other,Other,4WD,Electric,Automatic,Electric,
@@ -1601,7 +1601,7 @@ used,195240,7200,2014,Dodge,Charger R/T,Black,Black,RWD,Gasoline,Automatic,8-Cyl
 used,161145,9450,2012,Honda,Crosstour EX-L,Black,Black,4WD,Gasoline,Automatic,6-Cylinder,3.5
 used,20608,55000,2024,Jeep,Wagoneer Series II,Silver,Black,RWD,Gasoline,Automatic,6-Cylinder,3.0
 used,53036,25899,2019,Genesis,G70 3.3T Advanced,Blue,Black,AWD,Gasoline,Automatic,6-Cylinder,3.3
-used,206500,10500,1993,Toyota,MR2 Base,Red,Black,RWD,Other,Manual,Unknown,
+used,206500,10500,1993,Toyota,MR2 Base,Red,Black,RWD,Unknown,Manual,Unknown,
 new,2,43801,2025,Cadillac,CT5 Premium Luxury RWD,White,Black,RWD,Gasoline,Automatic,4-Cylinder,2.0
 new,11,51815,2025,Cadillac,XT6 Luxury AWD,Red,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
 used,110740,12599,2016,Chevrolet,Malibu Limited LS,Silver,Silver,RWD,Gasoline,Automatic,Unknown,
@@ -1904,7 +1904,7 @@ used,80356,16290,2017,Ford,Transit Connect XLT,Blue,Black,FWD,Gasoline,Automatic
 used,26679,19998,2020,Ford,Fusion SE,White,Black,4WD,Gasoline,Automatic,Unknown,
 new,0,47795,2024,Kia,Niro EV Wave,White,Black,FWD,Electric,Automatic,Electric,
 used,11376,299999,2013,Lamborghini,Aventador LP700-4 Coupe,Yellow,Yellow,AWD,Gasoline,Automatic,12-Cylinder,6.5
-used,1101,3999900,2021,Koenigsegg,Regera Regera,Blue,Other,Unknown,Other,Unknown,8-Cylinder,5.0
+used,1101,3999900,2021,Koenigsegg,Regera Regera,Blue,Other,Unknown,Unknown,Unknown,8-Cylinder,5.0
 new,8,34468,2024,Volkswagen,Taos 1.5T SE Black,Black,Black,AWD,Gasoline,Automatic,4-Cylinder,1.5
 certified,34165,219900,2019,Rolls-Royce,Dawn Convertible,Brown,White,RWD,Gasoline,Automatic,12-Cylinder,6.6
 used,38483,38998,2015,Mercedes-Benz,GL-Class,Black,Black,4WD,Gasoline,Automatic,Unknown,
@@ -2178,7 +2178,7 @@ used,31030,29490,2018,Jeep,Wrangler Unlimited Sahara,White,Black,4WD,Gasoline,Au
 used,4583,62544,2023,Toyota,Tundra Hybrid Capstone,Black,Other,4WD,Hybrid,Automatic,6-Cylinder,3.4
 used,69022,53998,2019,Lexus,LX 570,Silver,Brown,4WD,Gasoline,Automatic,Unknown,
 used,10310,41003,2023,BMW,530 i xDrive,White,Other,AWD,Gasoline,Automatic,4-Cylinder,2.0
-used,20003,25991,2021,Nissan,Rogue,Other,Other,Unknown,Other,Unknown,Unknown,
+used,20003,25991,2021,Nissan,Rogue,Other,Other,Unknown,Unknown,Unknown,Unknown,
 new,78,32335,2024,Kia,Sportage Hybrid LX,White,Black,AWD,Hybrid,Automatic,4-Cylinder,1.6
 used,120604,13995,2010,Dodge,Ram 1500 TRX,White,Black,4WD,Gasoline,Automatic,8-Cylinder,5.7
 new,10,29995,2025,Chevrolet,Equinox 1LT,Blue,Black,FWD,Gasoline,Automatic,4-Cylinder,1.5
@@ -2602,7 +2602,7 @@ certified,25785,28795,2021,Cadillac,XT5 Premium Luxury,Silver,Brown,FWD,Gasoline
 used,151380,13499,2015,Volvo,XC70 T6,Silver,Black,AWD,Gasoline,Automatic,6-Cylinder,3.0
 new,44,51594,2024,Honda,Passport AWD Black,Other,Black,AWD,Gasoline,Automatic,6-Cylinder,3.5
 used,74310,24980,2011,Ford,E350 Super Duty XLT,White,Silver,RWD,Gasoline,Automatic,8-Cylinder,5.4
-used,86257,24000,1977,Mercedes-Benz,450SL 450SL,Black,Black,Unknown,Other,Automatic,8-Cylinder,4.5
+used,86257,24000,1977,Mercedes-Benz,450SL 450SL,Black,Black,Unknown,Unknown,Automatic,8-Cylinder,4.5
 used,103572,10995,2017,Chevrolet,Cruze Premier,Red,Black,FWD,Gasoline,Automatic,4-Cylinder,1.4
 new,6,25585,2025,Chevrolet,Trax LT,Red,Black,FWD,Gasoline,Automatic,3-Cylinder,1.2
 new,2,27485,2024,Chevrolet,Trailblazer LT,Red,Black,AWD,Gasoline,Automatic,3-Cylinder,1.3
@@ -2783,9 +2783,9 @@ new,5,43850,2025,Honda,Passport TrailSport,White,Black,AWD,Gasoline,Automatic,6-
 new,8,75290,2025,BMW,X5 PHEV xDrive50e,White,Black,AWD,Gasoline,Automatic,6-Cylinder,3.0
 new,10,29995,2025,Chevrolet,Equinox 1LT,Green,Black,FWD,Gasoline,Automatic,4-Cylinder,1.5
 new,0,60984,2024,Ford,Bronco Badlands,Black,Black,4WD,Gasoline,Automatic,6-Cylinder,2.7
-used,155801,14500,1975,Mercedes-Benz,450SL 450SL,Yellow,Brown,Unknown,Other,Automatic,8-Cylinder,4.5
-used,73694,14500,1980,Mercedes-Benz,450SL 450SL,Red,Brown,Unknown,Other,Automatic,8-Cylinder,4.5
-used,73085,15000,1978,Mercedes-Benz,450SL 450SL,Silver,Black,Unknown,Other,Automatic,8-Cylinder,
+used,155801,14500,1975,Mercedes-Benz,450SL 450SL,Yellow,Brown,Unknown,Unknown,Automatic,8-Cylinder,4.5
+used,73694,14500,1980,Mercedes-Benz,450SL 450SL,Red,Brown,Unknown,Unknown,Automatic,8-Cylinder,4.5
+used,73085,15000,1978,Mercedes-Benz,450SL 450SL,Silver,Black,Unknown,Unknown,Automatic,8-Cylinder,
 new,0,36155,2025,Honda,CR-V Hybrid Sport,White,Black,FWD,Hybrid,CVT,Unknown,
 used,41817,33577,2021,Lexus,NX 300 Base,White,Red,FWD,Gasoline,Automatic,4-Cylinder,2.0
 new,2,59765,2025,Cadillac,XT5 Premium Luxury,Silver,Other,AWD,Gasoline,Automatic,6-Cylinder,3.6
@@ -2900,7 +2900,7 @@ used,121066,25995,2018,Chevrolet,Suburban LT,Black,Black,4WD,Gasoline,Automatic,
 used,106292,7999,2006,INFINITI,M35 Base,White,Other,RWD,Gasoline,Automatic,6-Cylinder,3.5
 new,0,21945,2024,Nissan,Versa S,Silver,Other,FWD,Gasoline,CVT,4-Cylinder,1.6
 used,25295,27990,2022,Toyota,Corolla Cross XLE,Silver,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
-used,54677,10500,1986,Alfa Romeo,Spider Graduate,Red,Black,Unknown,Other,Manual,Unknown,2.0
+used,54677,10500,1986,Alfa Romeo,Spider Graduate,Red,Black,Unknown,Unknown,Manual,Unknown,2.0
 new,4,55280,2025,Chevrolet,Silverado 2500 Custom,Black,Black,4WD,Gasoline,Automatic,8-Cylinder,6.6
 used,41826,33998,2021,Jeep,Grand Cherokee L Altitude,White,Black,4WD,Gasoline,Automatic,Unknown,
 used,23519,73995,2018,Porsche,718 Cayman GTS,Blue,Black,RWD,Gasoline,Manual,4-Cylinder,2.5
@@ -2926,7 +2926,7 @@ new,5,66000,2024,Ford,Expedition XLT MAX,Silver,Black,4WD,Gasoline,Automatic,6-C
 used,22778,20500,2021,Hyundai,Kona Limited,White,Black,FWD,Gasoline,Automatic,4-Cylinder,1.6
 used,121989,6500,2008,Mazda,Mazda5 Grand Touring,Brown,Other,FWD,Gasoline,Automatic,4-Cylinder,2.3
 new,5,22195,2024,Nissan,Versa 1.6 SV,White,Black,FWD,Gasoline,CVT,4-Cylinder,1.6
-used,88701,13000,1980,Mercedes-Benz,450SL 450SL,Other,Brown,Unknown,Other,Automatic,8-Cylinder,
+used,88701,13000,1980,Mercedes-Benz,450SL 450SL,Other,Brown,Unknown,Unknown,Automatic,8-Cylinder,
 new,0,25930,2025,Chevrolet,Trailblazer LS,White,Black,FWD,Gasoline,Automatic,3-Cylinder,1.3
 new,0,37500,2025,Nissan,Rogue Rock Creek,Black,Black,AWD,Gasoline,CVT,3-Cylinder,1.5
 used,65355,24950,2020,Kia,Telluride EX,White,Black,FWD,Gasoline,Automatic,6-Cylinder,
@@ -2961,7 +2961,7 @@ used,39874,45900,2021,Lincoln,Aviator Reserve AWD,White,Other,AWD,Gasoline,Autom
 used,41172,8988,2016,FIAT,500 Pop,Silver,Silver,FWD,Gasoline,Automatic,4-Cylinder,
 used,60631,21991,2022,Kia,Sportage S,Black,Black,AWD,Gasoline,Automatic,4-Cylinder,2.4
 used,51905,23991,2022,Nissan,Altima 2.5 SR,Black,Other,FWD,Gasoline,CVT,4-Cylinder,2.5
-used,103719,15500,1973,Mercedes-Benz,450SL 450SL,White,Black,Unknown,Other,Automatic,8-Cylinder,
+used,103719,15500,1973,Mercedes-Benz,450SL 450SL,White,Black,Unknown,Unknown,Automatic,8-Cylinder,
 used,54298,17991,2019,Volkswagen,Tiguan 2.0T SE 4MOTION,Red,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
 used,92078,6991,2006,Scion,xA,Silver,Black,FWD,Gasoline,Automatic,4-Cylinder,1.5
 used,24368,36988,2021,Jeep,Gladiator Overland,White,Black,4WD,Gasoline,Automatic,6-Cylinder,3.0
@@ -3203,7 +3203,7 @@ new,8675,48820,2024,RAM,ProMaster 3500 High Roof,Silver,Black,FWD,Gasoline,Autom
 new,3,70470,2024,RAM,3500 Tradesman,White,Black,4WD,Diesel,Automatic,6-Cylinder,6.7
 used,83257,22995,2014,Audi,S7 4.0T Prestige,Blue,Black,AWD,Gasoline,Automatic,8-Cylinder,4.0
 used,39605,47189,2022,RAM,1500 Limited,White,Other,4WD,Gasoline,Automatic,8-Cylinder,5.7
-used,2973,299900,1989,Ferrari,328,Red,Black,RWD,Other,Manual,8-Cylinder,
+used,2973,299900,1989,Ferrari,328,Red,Black,RWD,Unknown,Manual,8-Cylinder,
 used,181915,37995,2019,GMC,Sierra 3500 SLT,White,Other,4WD,Diesel,Automatic,8-Cylinder,6.6
 new,6,44163,2025,Volkswagen,Atlas Cross Sport 2.0T SE w/Technology,Blue,Black,FWD,Gasoline,Automatic,4-Cylinder,2.0
 used,70117,27077,2017,Lexus,GS 350 F Sport,Black,Other,RWD,Gasoline,Automatic,6-Cylinder,3.5
@@ -3818,7 +3818,7 @@ new,1575,62540,2024,Honda,Prologue Elite,White,Silver,AWD,Electric,Automatic,Ele
 new,6,53420,2024,Nissan,Pathfinder Platinum,Black,Other,FWD,Gasoline,Automatic,6-Cylinder,3.5
 used,34100,16998,2020,Ford,EcoSport SE,Red,Black,RWD,Gasoline,Automatic,Unknown,
 used,144506,19950,2007,Toyota,FJ Cruiser Base,Black,Black,4WD,Gasoline,Manual,6-Cylinder,4.0
-new,5,60350,2025,Mazda,CX-70 CX-70,White,Black,AWD,Other,Automatic,4-Cylinder,
+new,5,60350,2025,Mazda,CX-70 CX-70,White,Black,AWD,Unknown,Automatic,4-Cylinder,
 used,38985,25789,2023,Buick,Envision Essence FWD,Black,Black,FWD,Gasoline,Automatic,4-Cylinder,2.0
 new,8,75665,2024,Ford,Expedition Max Limited,Silver,Black,4WD,Gasoline,Automatic,6-Cylinder,3.5
 new,13,53550,2024,Honda,Prologue Touring,Black,Black,FWD,Electric,Automatic,Electric,
@@ -3923,7 +3923,7 @@ used,24596,56997,2021,GMC,Yukon SLT,White,Black,4WD,Gasoline,Automatic,8-Cylinde
 new,0,58985,2024,Hyundai,IONIQ 5 Limited,Black,Black,AWD,Electric,Automatic,Electric,
 new,10,25145,2025,Kia,K4 EX,Other,Silver,FWD,Gasoline,CVT,4-Cylinder,2.0
 new,4,53835,2024,Ford,Mustang Mach-E Premium,White,Other,AWD,Electric,Automatic,Electric,
-used,300000,7500,1995,Chevrolet,Caprice Classic Base,White,Silver,RWD,Other,Automatic,Unknown,
+used,300000,7500,1995,Chevrolet,Caprice Classic Base,White,Silver,RWD,Unknown,Automatic,Unknown,
 used,172145,4975,2007,Chevrolet,Cobalt LS,Blue,Silver,FWD,Gasoline,Manual,4-Cylinder,2.2
 used,81640,17995,2016,Ford,Edge SEL,White,Black,AWD,Gasoline,Automatic,6-Cylinder,3.5
 used,129725,11790,2009,BMW,335 xDrive,Silver,Black,AWD,Gasoline,Manual,6-Cylinder,3.0
@@ -4579,7 +4579,7 @@ used,82646,7200,2009,Pontiac,G6 SE,Other,Other,FWD,Gasoline,Automatic,4-Cylinder
 new,6,38995,2024,Kia,Sportage Plug-In Hybrid X-Line,Green,Black,AWD,Hybrid,Automatic,4-Cylinder,1.6
 used,32224,21599,2022,Volkswagen,Taos 1.5T S,White,Black,AWD,Gasoline,Automatic,Unknown,1.5
 used,16618,57995,2014,Aston Martin,V8 Vantage Base,Silver,Brown,RWD,Gasoline,Manual,8-Cylinder,4.7
-used,85541,21000,1967,Chrysler,Newport,Green,Black,Unknown,Other,Automatic,8-Cylinder,
+used,85541,21000,1967,Chrysler,Newport,Green,Black,Unknown,Unknown,Automatic,8-Cylinder,
 new,12,62600,2024,Ford,F-450 XL,White,Black,RWD,Diesel,Automatic,8-Cylinder,6.7
 new,5,46995,2024,Ford,Explorer XLT,Black,Black,4WD,Gasoline,Automatic,4-Cylinder,2.3
 used,4435,133999,2015,Ferrari,California T,Black,Brown,RWD,Gasoline,Automatic,8-Cylinder,3.9
@@ -4602,10 +4602,10 @@ used,28893,31998,2020,Honda,Ridgeline RTL-E,Silver,Silver,4WD,Gasoline,Automatic
 new,0,39966,2024,Ford,Mustang EcoBoost Premium,White,Black,RWD,Gasoline,Automatic,4-Cylinder,2.3
 used,127948,13495,2015,Jeep,Grand Cherokee Limited,Silver,Black,4WD,Gasoline,Automatic,6-Cylinder,3.6
 new,11,29992,2024,Hyundai,Sonata Hybrid SE,Black,Silver,FWD,Hybrid,Automatic,4-Cylinder,2.0
-new,60,48295,2025,Mazda,CX-70 PR,White,Black,AWD,Other,Automatic,6-Cylinder,
+new,60,48295,2025,Mazda,CX-70 PR,White,Black,AWD,Unknown,Automatic,6-Cylinder,
 new,5,67775,2024,Ford,Expedition Max XLT,White,Other,4WD,Gasoline,Automatic,6-Cylinder,3.5
 new,27,30390,2024,Mazda,CX-30 2.5 S Preferred Package,Black,Black,AWD,Gasoline,Automatic,4-Cylinder,2.5
-new,10,72590,2024,Jeep,Wagoneer LAUNCH EDITION,Other,Other,4WD,Other,Automatic,Unknown,
+new,10,72590,2024,Jeep,Wagoneer LAUNCH EDITION,Other,Other,4WD,Unknown,Automatic,Unknown,
 new,7,45635,2024,BMW,228 Gran Coupe i sDrive,White,Red,FWD,Gasoline,Automatic,4-Cylinder,2.0
 used,24633,45500,2022,Mercedes-Benz,GLE 350 4MATIC,Black,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
 used,59436,45900,2022,Chrysler,Voyager LX,White,Other,FWD,Gasoline,Automatic,6-Cylinder,3.6
@@ -4701,7 +4701,7 @@ new,4,34405,2025,Honda,CR-V EX,White,Black,AWD,Gasoline,CVT,4-Cylinder,1.5
 new,7,30805,2025,Honda,HR-V AWD Sport,White,Black,AWD,Gasoline,CVT,4-Cylinder,2.0
 new,9,20252,2024,Nissan,Versa 1.6 S,Other,Black,FWD,Gasoline,Automatic,4-Cylinder,1.6
 new,0,44195,2024,Chevrolet,Equinox EV 2LT,Red,Blue,FWD,Electric,Automatic,Electric,
-used,139000,7500,1991,INFINITI,M30 2D Convertible,Black,Other,Unknown,Other,Unknown,Unknown,
+used,139000,7500,1991,INFINITI,M30 2D Convertible,Black,Other,Unknown,Unknown,Unknown,Unknown,
 used,34152,17250,2018,FIAT,124 Spider Base,Red,Black,RWD,Gasoline,Manual,4-Cylinder,1.4
 used,197300,3999,2002,BMW,330 i,Other,Other,RWD,Gasoline,Manual,6-Cylinder,3.0
 new,0,38340,2025,Nissan,Rogue Rock Creek,Silver,Black,AWD,Gasoline,CVT,3-Cylinder,1.5
@@ -5060,7 +5060,7 @@ used,30870,34773,2021,Jeep,Grand Cherokee High Altitude,Black,Black,4WD,Gasoline
 new,0,29240,2023,Buick,Encore GX Select,White,White,FWD,Gasoline,CVT,3-Cylinder,1.2
 new,9,99835,2024,Ford,F-350 Platinum,Black,Black,4WD,Diesel,Automatic,8-Cylinder,6.7
 new,10,62880,2024,Cadillac,XT6 Premium Luxury AWD,Red,Other,AWD,Gasoline,Automatic,6-Cylinder,3.6
-used,81298,39995,1996,Bentley,Turbo R,Black,Silver,RWD,Other,Automatic,Unknown,
+used,81298,39995,1996,Bentley,Turbo R,Black,Silver,RWD,Unknown,Automatic,Unknown,
 new,5,80895,2024,Ford,Expedition Limited,Blue,Other,4WD,Gasoline,Automatic,6-Cylinder,3.5
 new,3,27340,2025,Hyundai,Sonata SE,Silver,Black,FWD,Gasoline,Automatic,4-Cylinder,2.5
 new,15,44426,2024,Volkswagen,Atlas Cross Sport 2.0T SEL,Black,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
@@ -5615,7 +5615,7 @@ used,24931,135900,2019,Mercedes-Benz,AMG G 63 4MATIC,Silver,Black,AWD,Gasoline,A
 new,0,58375,2024,Mercedes-Benz,EQB 250 250+,White,Other,FWD,Electric,Automatic,Electric,
 used,19635,50990,2021,Toyota,Supra 3.0 Premium,Silver,Black,RWD,Gasoline,Automatic,6-Cylinder,3.0
 new,37,49245,2024,RAM,ProMaster 3500 High Roof,White,Black,FWD,Gasoline,Automatic,6-Cylinder,3.6
-used,158596,11000,1995,Dodge,Ram Van Primetime,Blue,Blue,RWD,Other,Automatic,8-Cylinder,5.2
+used,158596,11000,1995,Dodge,Ram Van Primetime,Blue,Blue,RWD,Unknown,Automatic,8-Cylinder,5.2
 used,18111,26500,2024,Ford,Bronco Sport Big Bend,Other,Other,4WD,Gasoline,Automatic,3-Cylinder,1.5
 new,9,41897,2025,Kia,Sorento Hybrid EX,White,Black,AWD,Hybrid,Automatic,4-Cylinder,1.6
 new,8,44946,2024,Jeep,Grand Cherokee 4xe Base,White,Black,4WD,Gasoline,Automatic,4-Cylinder,2.0
@@ -5732,7 +5732,7 @@ new,2,39220,2024,Ford,Ranger XL,Black,Black,4WD,Gasoline,Automatic,4-Cylinder,2.
 new,5,72492,2024,Cadillac,LYRIQ Luxury w/1SE,Silver,Blue,RWD,Electric,Automatic,Electric,
 new,16,104390,2024,BMW,840 i,Black,Other,RWD,Gasoline,Automatic,6-Cylinder,3.0
 new,0,44995,2024,Chevrolet,Equinox EV RS,Silver,Black,FWD,Electric,Automatic,Electric,
-used,8618,279900,1989,Ferrari,328,Red,Black,RWD,Other,Manual,8-Cylinder,
+used,8618,279900,1989,Ferrari,328,Red,Black,RWD,Unknown,Manual,8-Cylinder,
 used,11597,58503,2018,Ford,Shelby GT350 Base,White,Black,RWD,Gasoline,Manual,8-Cylinder,5.2
 used,46670,14595,2018,Chevrolet,Cruze LT,Silver,Black,FWD,Gasoline,Automatic,4-Cylinder,1.4
 used,1228,22485,2024,Volkswagen,Jetta 1.4T S,Black,Brown,FWD,Gasoline,Automatic,4-Cylinder,1.5
@@ -5796,7 +5796,7 @@ used,45595,25980,2019,Maserati,Levante Base,White,Black,AWD,Gasoline,Automatic,6
 new,5,62850,2024,RAM,2500 Tradesman,White,Black,4WD,Diesel,Automatic,6-Cylinder,6.7
 used,6344,76954,2022,RAM,ProMaster 3500 Window Van High Roof,Silver,Black,FWD,Gasoline,Automatic,6-Cylinder,3.6
 used,147100,11499,2014,INFINITI,Q50 Hybrid Premium,Black,Black,AWD,Hybrid,Automatic,6-Cylinder,3.5
-used,64129,11995,2017,Dodge,Journey Crossroad,Silver,Black,FWD,Other,Automatic,4-Cylinder,2.4
+used,64129,11995,2017,Dodge,Journey Crossroad,Silver,Black,FWD,Unknown,Automatic,4-Cylinder,2.4
 used,27808,32200,2020,Ford,F-150 XL,Blue,Silver,4WD,Gasoline,Automatic,6-Cylinder,2.7
 used,40046,50490,2023,Chevrolet,Suburban Premier,Blue,Black,RWD,Gasoline,Automatic,6-Cylinder,3.0
 used,53683,17975,2021,Mitsubishi,Outlander Sport SE,Black,Black,FWD,Gasoline,Automatic,4-Cylinder,2.0
@@ -5867,7 +5867,7 @@ new,2,76915,2024,Cadillac,LYRIQ Luxury,Red,Black,AWD,Electric,Automatic,Electric
 used,25648,39988,2020,Maserati,Quattroporte S,Blue,Other,RWD,Gasoline,Automatic,6-Cylinder,3.0
 used,69718,19950,2022,Kia,Sportage LX,Silver,Silver,AWD,Gasoline,Automatic,4-Cylinder,2.4
 new,5,30936,2025,Buick,Envista Avenir,Silver,Black,FWD,Flex Fuel,Automatic,3-Cylinder,1.2
-used,17397,37000,1969,GMC,Suburban,Green,Silver,Unknown,Other,Automatic,8-Cylinder,
+used,17397,37000,1969,GMC,Suburban,Green,Silver,Unknown,Unknown,Automatic,8-Cylinder,
 used,20400,64988,2022,Lexus,LS 500 Base,Black,Black,AWD,Gasoline,Automatic,6-Cylinder,3.5
 used,52158,35995,2015,Mercedes-Benz,M-Class ML 63 AMG,Black,Black,AWD,Gasoline,Automatic,8-Cylinder,5.5
 used,75196,16800,2017,Volvo,V60 Cross Country T5,Black,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
@@ -6001,7 +6001,7 @@ new,10,118315,2024,Mercedes-Benz,GLS 580 Base 4MATIC,White,Black,AWD,Gasoline,Au
 new,10,45290,2025,Chevrolet,Equinox EV RS,Red,Red,FWD,Electric,Automatic,Electric,
 new,10,44795,2025,Chevrolet,Equinox EV RS,Black,Red,FWD,Electric,Automatic,Electric,
 used,2457,439990,2023,Ferrari,296 GTB .,Blue,Red,RWD,Gasoline,Automatic,6-Cylinder,3.0
-used,32480,179900,1999,Ferrari,F355,Other,Other,Unknown,Other,Unknown,Unknown,
+used,32480,179900,1999,Ferrari,F355,Other,Other,Unknown,Unknown,Unknown,Unknown,
 new,5,33660,2025,Mazda,CX-5 2.5 S Preferred Package,Silver,Black,AWD,Gasoline,Automatic,4-Cylinder,2.5
 used,17036,50000,2018,Maserati,GranTurismo Sport,White,Other,RWD,Gasoline,Automatic,8-Cylinder,4.7
 used,109989,12895,2013,Lincoln,MKX Base,White,Silver,AWD,Gasoline,Automatic,6-Cylinder,3.7
@@ -6425,7 +6425,7 @@ new,2,48095,2024,Chevrolet,Equinox EV RS,Silver,Black,FWD,Electric,Automatic,Ele
 new,5,48295,2025,Honda,Pilot TrailSport,Silver,Black,AWD,Gasoline,Automatic,6-Cylinder,3.5
 used,111958,13995,1997,Chevrolet,1500 Fleetside,Silver,Other,4WD,Gasoline,Automatic,8-Cylinder,5.7
 used,52393,31495,2021,Ford,Explorer Limited,Black,Black,4WD,Gasoline,Automatic,4-Cylinder,2.3
-new,6,56025,2025,Mazda,CX-70 CX-70,White,Black,AWD,Other,Automatic,6-Cylinder,
+new,6,56025,2025,Mazda,CX-70 CX-70,White,Black,AWD,Unknown,Automatic,6-Cylinder,
 used,54173,24260,2023,Mitsubishi,Outlander SEL Black Edition,Silver,Black,FWD,Gasoline,CVT,4-Cylinder,2.5
 used,171000,6495,2011,Scion,tC Base,Black,Black,FWD,Gasoline,Manual,4-Cylinder,2.5
 used,31912,38449,2022,Jeep,Wrangler Unlimited Rubicon,Silver,Black,4WD,Gasoline,Automatic,4-Cylinder,2.0
@@ -6514,7 +6514,7 @@ certified,3062,56998,2024,Mercedes-Benz,EQB 300 4MATIC,Black,Black,AWD,Electric,
 new,227,23495,2025,Buick,Envista Preferred,White,Black,FWD,Flex Fuel,Automatic,3-Cylinder,1.2
 new,5,81320,2025,Genesis,GV80 3.5T Prestige,Blue,White,AWD,Gasoline,Automatic,6-Cylinder,3.5
 used,39334,82000,2023,GMC,Yukon XL Denali Ultimate,Black,Other,4WD,Gasoline,Automatic,8-Cylinder,6.2
-used,1090,22140,1967,Plymouth,Barracuda BASE,Silver,Brown,Unknown,Other,Unknown,Unknown,
+used,1090,22140,1967,Plymouth,Barracuda BASE,Silver,Brown,Unknown,Unknown,Unknown,Unknown,
 used,38534,47151,2022,RAM,2500 Big Horn Crew Cab 4x4 6'4' Box,Silver,Black,4WD,Diesel,Automatic,6-Cylinder,6.7
 used,39707,29998,2022,Volkswagen,Atlas Cross Sport SE w/Tech,Silver,Black,RWD,Gasoline,Automatic,Unknown,
 used,47680,17484,2020,Jeep,Compass Latitude,Black,Black,FWD,Gasoline,Automatic,4-Cylinder,2.4
@@ -6632,7 +6632,7 @@ used,20645,41999,2023,Kia,Telluride SX X-Pro,Black,Black,AWD,Gasoline,Automatic,
 new,0,43065,2024,Chevrolet,Colorado 4WD Trail Boss,Silver,Black,4WD,Gasoline,Automatic,4-Cylinder,2.7
 new,14,33175,2025,Hyundai,Elantra N Base,Black,Black,FWD,Gasoline,Manual,4-Cylinder,2.0
 new,2,71385,2024,Cadillac,LYRIQ Sport w/1SJ,Silver,Blue,RWD,Electric,Automatic,Electric,
-used,1595,129995,1973,Plymouth,Barracuda TRIBUTE EDITON,Green,Black,RWD,Other,Automatic,Unknown,
+used,1595,129995,1973,Plymouth,Barracuda TRIBUTE EDITON,Green,Black,RWD,Unknown,Automatic,Unknown,
 new,10,111890,2024,Cadillac,Escalade Premium Luxury,White,Other,AWD,Gasoline,Automatic,8-Cylinder,6.2
 used,73677,9995,2002,Chevrolet,Camaro Z28,White,Black,RWD,Gasoline,Automatic,8-Cylinder,5.7
 used,19651,17299,2008,Saturn,Sky Red Line,Yellow,Black,RWD,Gasoline,Manual,4-Cylinder,2.0
@@ -6795,7 +6795,7 @@ new,1606,43826,2024,Jeep,Grand Cherokee 4xe Base,White,Black,4WD,Gasoline,Automa
 new,0,28038,2024,Ford,Escape Active,Black,Black,AWD,Gasoline,Automatic,3-Cylinder,1.5
 new,14,57380,2024,Mercedes-Benz,GLB 250 4MATIC,Red,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
 new,0,25048,2025,Chevrolet,Trax LT,Black,Black,FWD,Gasoline,Automatic,3-Cylinder,1.2
-new,49,49666,2025,Mazda,CX-70 CX-70,Black,Black,AWD,Other,Automatic,6-Cylinder,
+new,49,49666,2025,Mazda,CX-70 CX-70,Black,Black,AWD,Unknown,Automatic,6-Cylinder,
 new,8,40480,2024,Nissan,Rogue SL,White,Black,FWD,Gasoline,CVT,3-Cylinder,1.5
 new,5,24295,2025,Nissan,Sentra SV,Silver,Black,FWD,Gasoline,CVT,4-Cylinder,2.0
 new,0,60490,2024,Cadillac,LYRIQ Tech,Silver,Other,RWD,Electric,Automatic,Electric,
@@ -6875,7 +6875,7 @@ used,41586,38000,2021,Mercedes-Benz,AMG GLC 43 Base 4MATIC,Silver,Black,AWD,Gaso
 used,66726,8999,2004,Volvo,C70 HT,Silver,Silver,FWD,Gasoline,Automatic,5-Cylinder,2.3
 used,36882,85598,2021,BMW,M5 Competition,Blue,Silver,AWD,Gasoline,Automatic,8-Cylinder,4.4
 used,57990,53988,2018,Porsche,Panamera E-Hybrid Sport Turismo 4,Silver,Brown,AWD,Hybrid,Automatic,6-Cylinder,2.9
-used,85000,1200,1995,Ford,Aerostar XLT 4WD,Green,Brown,AWD,Other,Automatic,Unknown,
+used,85000,1200,1995,Ford,Aerostar XLT 4WD,Green,Brown,AWD,Unknown,Automatic,Unknown,
 used,1850,87900,2024,Audi,S6 Prestige TFSI quattro Tiptronic,Black,Black,AWD,Gasoline,Automatic,6-Cylinder,2.9
 used,148000,10000,2012,Land Rover,LR4 HSE,Silver,Black,AWD,Gasoline,Automatic,8-Cylinder,5.0
 used,141993,14350,2017,GMC,Acadia Limited Limited,Black,Brown,AWD,Gasoline,Automatic,6-Cylinder,3.6
@@ -6954,7 +6954,7 @@ used,70064,37455,2021,Genesis,GV80 2.5T,Silver,Black,AWD,Gasoline,Automatic,4-Cy
 used,26625,64720,2016,Chevrolet,Corvette Z06,Black,Black,RWD,Gasoline,Manual,8-Cylinder,6.2
 used,17870,29900,2003,Chevrolet,SSR LS,Red,Black,RWD,Gasoline,Automatic,8-Cylinder,5.3
 used,58758,45991,2020,Mercedes-Benz,AMG CLS 53 4MATIC,Black,Black,AWD,Gasoline,Automatic,6-Cylinder,3.0
-used,63568,35900,1970,Ford,Torino,Other,Other,Unknown,Other,Unknown,Unknown,
+used,63568,35900,1970,Ford,Torino,Other,Other,Unknown,Unknown,Unknown,Unknown,
 used,71482,13289,2008,Nissan,350Z Touring,Black,Black,RWD,Gasoline,Manual,6-Cylinder,3.5
 used,23899,36696,2023,Tesla,Model Y Long Range,Blue,Black,AWD,Electric,Automatic,Electric,
 used,107487,18656,2020,Toyota,RAV4 LE,White,Black,FWD,Gasoline,Automatic,4-Cylinder,2.5
@@ -6974,9 +6974,9 @@ used,113198,3995,2004,Kia,Spectra LX,Silver,Brown,FWD,Gasoline,Automatic,4-Cylin
 used,115412,7499,2012,Nissan,Quest SV,Black,Brown,FWD,Gasoline,CVT,6-Cylinder,3.5
 used,100609,14999,2015,BMW,X4 xDrive28i,Silver,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
 certified,29041,47929,2021,BMW,M340 i xDrive,Black,Black,AWD,Gasoline,Automatic,6-Cylinder,3.0
-used,12525,55925,1972,Chevrolet,El Camino SS,Silver,Black,Unknown,Other,Automatic,Unknown,
+used,12525,55925,1972,Chevrolet,El Camino SS,Silver,Black,Unknown,Unknown,Automatic,Unknown,
 used,142000,3600,2008,smart,ForTwo Passion,Other,Other,RWD,Gasoline,Automatic,3-Cylinder,1.0
-used,8657,120100,1964,Porsche,356 SC,Blue,Other,Unknown,Other,Manual,Unknown,
+used,8657,120100,1964,Porsche,356 SC,Blue,Other,Unknown,Unknown,Manual,Unknown,
 used,226730,2399,2007,Saturn,Ion 3,Silver,Silver,FWD,Gasoline,Automatic,4-Cylinder,2.2
 used,65096,27998,2017,BMW,340 xDrive,White,Brown,AWD,Gasoline,Automatic,6-Cylinder,3.0
 used,42175,20479,2020,Kia,Forte GT-Line,Black,Black,FWD,Gasoline,Automatic,4-Cylinder,2.0
@@ -7100,7 +7100,7 @@ used,43544,67190,2021,Cadillac,Escalade ESV Sport Platinum,Black,White,4WD,Gasol
 used,17557,22990,2024,Nissan,Altima 2.5 SV,Silver,Black,FWD,Gasoline,Automatic,4-Cylinder,2.5
 used,111503,6494,2004,Buick,LeSabre Limited,Yellow,Brown,FWD,Gasoline,Automatic,6-Cylinder,3.8
 used,56003,59998,2020,BMW,M760 xDrive,Black,Black,AWD,Gasoline,Automatic,12-Cylinder,6.6
-used,97980,39995,1995,Bentley,Continental,Green,Brown,Unknown,Other,Automatic,8-Cylinder,6.7
+used,97980,39995,1995,Bentley,Continental,Green,Brown,Unknown,Unknown,Automatic,8-Cylinder,6.7
 used,28201,23050,2022,Chevrolet,Trailblazer LT,Red,Black,AWD,Gasoline,Automatic,3-Cylinder,1.3
 used,133753,19999,2010,Chevrolet,Avalanche 1500 LS,Red,Black,4WD,Flex Fuel,Automatic,8-Cylinder,5.3
 used,98709,7995,2006,BMW,325 325XI 4DR SPORTS WGN AWD,Blue,Brown,AWD,Gasoline,Automatic,6-Cylinder,3.0
@@ -7110,7 +7110,7 @@ used,13602,22991,2024,Chevrolet,Trax LT,White,Black,FWD,Gasoline,Automatic,3-Cyl
 used,190645,5995,2008,BMW,528 528i 4dr Sedan Luxury,White,Brown,RWD,Gasoline,Manual,6-Cylinder,3.0
 used,26739,34999,2022,Lexus,IS 300 Base,White,Black,AWD,Gasoline,Automatic,6-Cylinder,3.5
 used,58434,42000,2020,Lexus,LS 500 Base,Black,Black,AWD,Gasoline,Automatic,6-Cylinder,3.5
-used,19192,37991,1970,Chevrolet,Monte Carlo,Blue,Blue,Unknown,Other,Automatic,Unknown,
+used,19192,37991,1970,Chevrolet,Monte Carlo,Blue,Blue,Unknown,Unknown,Automatic,Unknown,
 used,55376,18327,2021,Kia,Soul X-Line,Black,Black,FWD,Gasoline,CVT,4-Cylinder,2.0
 used,50823,21998,2019,Mazda,CX-5 Grand Touring,Black,Black,RWD,Gasoline,Automatic,Unknown,
 used,9715,38964,2024,Mazda,CX-90 Premium Plus,White,Black,AWD,Gasoline,Automatic,Unknown,3.3
@@ -7234,7 +7234,7 @@ used,31494,31805,2019,Audi,A6 55 Prestige,Blue,Black,AWD,Gasoline,Automatic,6-Cy
 new,140,74170,2024,BMW,Z4 M40i,Black,Black,RWD,Gasoline,Automatic,6-Cylinder,3.0
 new,12,52180,2025,Jeep,Grand Cherokee Limited X,Silver,Black,4WD,Gasoline,Automatic,6-Cylinder,3.6
 new,8,86429,2024,Mercedes-Benz,Sprinter 3500XD 170 WB High Roof Cargo,White,Black,AWD,Diesel,Automatic,4-Cylinder,2.0
-used,90483,35000,1971,Chevrolet,El Camino,Blue,Black,Unknown,Other,Automatic,Unknown,
+used,90483,35000,1971,Chevrolet,El Camino,Blue,Black,Unknown,Unknown,Automatic,Unknown,
 used,135000,6000,2006,Land Rover,LR3 SE,Silver,Brown,4WD,Gasoline,Automatic,8-Cylinder,4.4
 new,5,46623,2024,Chevrolet,Silverado 1500 WT,White,Black,4WD,Gasoline,Automatic,8-Cylinder,5.3
 used,31691,25999,2005,Mercedes-Benz,SL-Class SL 55 AMG,Silver,Silver,RWD,Gasoline,Automatic,8-Cylinder,5.5
@@ -7456,7 +7456,7 @@ new,5,70450,2024,Acura,ZDX A-Spec,White,Black,AWD,Electric,Automatic,Electric,
 new,6,82998,2024,Mercedes-Benz,Sprinter 2500 Standard Roof,Silver,Other,AWD,Diesel,Automatic,4-Cylinder,2.0
 new,12,41353,2024,Jeep,Gladiator Sport,Red,Black,4WD,Gasoline,Automatic,6-Cylinder,3.6
 new,0,65980,2024,Jeep,Wagoneer Base,Black,Black,RWD,Gasoline,Automatic,6-Cylinder,3.0
-used,79851,44000,1958,Chevrolet,Delray,White,Black,Unknown,Other,Automatic,8-Cylinder,
+used,79851,44000,1958,Chevrolet,Delray,White,Black,Unknown,Unknown,Automatic,8-Cylinder,
 new,0,70450,2024,Acura,ZDX A-SPEC,White,Other,AWD,Electric,Automatic,Electric,
 used,13895,31841,2023,Toyota,Camry Hybrid XLE,Red,Black,FWD,Hybrid,CVT,4-Cylinder,2.5
 new,9,50040,2024,Jeep,Grand Cherokee 4xe Base,White,Black,4WD,Gasoline,Automatic,4-Cylinder,2.0
@@ -7479,7 +7479,7 @@ used,89087,23888,2019,Mercedes-Benz,Metris Base,White,Black,RWD,Gasoline,Automat
 new,5,90495,2024,Chevrolet,Silverado EV RST,White,Black,AWD,Electric,Automatic,Electric,
 certified,4692,43495,2024,Mercedes-Benz,CLA 250 Base 4MATIC,White,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
 new,5,33254,2025,Subaru,Legacy,Silver,Black,AWD,Gasoline,CVT,4-Cylinder,2.5
-used,268878,2977,2011,Dodge,Durango Crew,Black,Other,AWD,Other,Automatic,6-Cylinder,3.6
+used,268878,2977,2011,Dodge,Durango Crew,Black,Other,AWD,Unknown,Automatic,6-Cylinder,3.6
 used,150509,4495,2006,Cadillac,DTS Luxury,White,Silver,FWD,Gasoline,Automatic,8-Cylinder,4.6
 used,175608,4999,2015,Nissan,Quest SV,White,Silver,FWD,Gasoline,CVT,6-Cylinder,3.5
 used,52122,27940,2019,Lexus,IS 300 Base,Silver,Red,AWD,Gasoline,Automatic,6-Cylinder,3.5
@@ -7516,7 +7516,7 @@ used,139150,6950,2015,Ford,Fiesta SE,Other,Other,FWD,Gasoline,Manual,3-Cylinder,
 used,6975,37571,2024,Lexus,UX 250h Base,White,Black,FWD,Hybrid,CVT,4-Cylinder,2.0
 used,97884,4995,2007,Pontiac,G6 Base,Silver,Black,FWD,Gasoline,Automatic,4-Cylinder,2.4
 new,3,43099,2024,Chevrolet,Equinox EV 2LT,Silver,Black,FWD,Electric,Automatic,Electric,
-used,85353,16500,1985,Toyota,Celica GT,Red,Silver,Unknown,Other,Automatic,4-Cylinder,2.4
+used,85353,16500,1985,Toyota,Celica GT,Red,Silver,Unknown,Unknown,Automatic,4-Cylinder,2.4
 new,5,37886,2024,Subaru,WRX Premium,White,Black,AWD,Gasoline,Automatic,4-Cylinder,2.4
 used,81506,8900,2012,Scion,iQ 3dr HB (Natl),Orange,Black,FWD,Gasoline,Automatic,4-Cylinder,1.3
 new,12,34463,2025,Kia,K5 EX,Red,Black,FWD,Gasoline,Automatic,4-Cylinder,2.5
@@ -7617,7 +7617,7 @@ used,51143,30998,2021,Toyota,Highlander XLE,White,Black,FWD,Gasoline,Automatic,6
 used,44423,29350,2021,Chevrolet,Blazer 3LT,Blue,Black,FWD,Gasoline,Automatic,6-Cylinder,3.6
 used,159677,8950,2011,Acura,TSX 2.4,Black,Black,FWD,Gasoline,Automatic,4-Cylinder,2.4
 used,48543,47990,2022,Lexus,RX 450h Base,Other,Other,AWD,Gasoline,Automatic,6-Cylinder,3.5
-used,4295,3350000,2018,Bugatti,Chiron Fully Exposed Carbon,Other,Other,Unknown,Other,Automatic,Unknown,
+used,4295,3350000,2018,Bugatti,Chiron Fully Exposed Carbon,Other,Other,Unknown,Unknown,Automatic,Unknown,
 used,54162,13845,2017,Toyota,Yaris L,White,Black,FWD,Gasoline,Automatic,4-Cylinder,1.5
 used,72434,7500,2015,smart,ForTwo pure 2dr Hatchback,Black,Black,RWD,Gasoline,Automatic,3-Cylinder,1.0
 new,10,34403,2024,Volkswagen,Tiguan 2.0T SE,Silver,Black,AWD,Gasoline,Automatic,Unknown,2.0
@@ -7633,7 +7633,7 @@ used,994,119995,2024,Tesla,Cybertruck Cyberbeast,Silver,Black,AWD,Electric,Autom
 new,5,49910,2024,RAM,ProMaster 3500 High Roof,White,Black,FWD,Gasoline,Automatic,6-Cylinder,3.6
 used,59813,39264,2022,Jeep,Wagoneer Series III,White,Black,4WD,Gasoline,Automatic,8-Cylinder,5.7
 new,1,38160,2024,Nissan,Rogue Platinum,Silver,Black,FWD,Gasoline,CVT,3-Cylinder,1.5
-used,23200,22576,2022,Kia,Niro LXS,Other,Silver,FWD,Other,Automatic,Unknown,
+used,23200,22576,2022,Kia,Niro LXS,Other,Silver,FWD,Unknown,Automatic,Unknown,
 used,27030,25750,2018,Toyota,RAV4 Hybrid XLE,White,Black,AWD,Hybrid,Automatic,4-Cylinder,2.5
 new,3,36711,2024,Hyundai,Sonata Hybrid Limited,Silver,Silver,FWD,Hybrid,Automatic,4-Cylinder,2.0
 used,61550,20766,2019,Chevrolet,Camaro 1LT,White,Black,RWD,Gasoline,Manual,4-Cylinder,2.0
@@ -7778,7 +7778,7 @@ new,6,50250,2024,Honda,Prologue EX,Blue,Black,AWD,Electric,Automatic,Electric,
 new,4,59795,2024,Chevrolet,Colorado ZR2,Black,Black,4WD,Gasoline,Automatic,4-Cylinder,2.7
 new,15,52769,2024,Jeep,Wrangler Willys,Red,Black,4WD,Gasoline,Automatic,6-Cylinder,3.6
 used,10711,41991,2024,Volvo,XC40 B5 Ultimate Bright Theme,Silver,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
-used,151242,31000,1982,Jeep,CJ-7 Base,White,Black,Unknown,Other,Manual,6-Cylinder,
+used,151242,31000,1982,Jeep,CJ-7 Base,White,Black,Unknown,Unknown,Manual,6-Cylinder,
 new,1,37232,2025,Nissan,Rogue SL,Black,Silver,AWD,Gasoline,CVT,3-Cylinder,1.5
 used,128547,16709,2021,Honda,Insight EX,White,Black,FWD,Gasoline,Automatic,4-Cylinder,1.5
 new,3,22645,2025,Chevrolet,Malibu 1LS,Silver,Black,FWD,Gasoline,CVT,4-Cylinder,1.5
@@ -7841,7 +7841,7 @@ used,30788,59989,2016,BMW,M5 Base,Silver,Black,RWD,Gasoline,Automatic,8-Cylinder
 used,118000,7999,2017,MINI,Clubman Cooper S,White,Black,FWD,Gasoline,Automatic,4-Cylinder,2.0
 used,60338,17266,2018,BMW,330 Gran Turismo xDrive,Black,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
 used,17700,83000,2014,Nissan,GT-R Premium,White,Red,AWD,Gasoline,Automatic,6-Cylinder,3.8
-used,145222,13000,1985,Mazda,RX-7,Silver,Red,Unknown,Other,Manual,Rotary,
+used,145222,13000,1985,Mazda,RX-7,Silver,Red,Unknown,Unknown,Manual,Rotary,
 used,32655,35995,2020,Toyota,Avalon Hybrid Limited,Brown,Black,FWD,Hybrid,Automatic,4-Cylinder,2.5
 new,10,46250,2024,Nissan,Titan SV,White,Black,RWD,Gasoline,Automatic,8-Cylinder,5.6
 new,7,61891,2024,Ford,Bronco Wildtrak,Black,Black,4WD,Gasoline,Automatic,6-Cylinder,2.7
@@ -7890,7 +7890,7 @@ new,3,27205,2025,Honda,HR-V LX,White,Other,FWD,Gasoline,Automatic,4-Cylinder,2.0
 used,111221,9395,2014,Nissan,Cube 1.8 S,White,Black,FWD,Gasoline,CVT,4-Cylinder,1.8
 new,10,52676,2024,RAM,2500 Tradesman Crew Cab 4x4 6'4' Box,White,Black,4WD,Gasoline,Automatic,8-Cylinder,6.4
 used,24698,22998,2023,Mazda,CX-30 2.5 S Select Package,Silver,Black,4WD,Gasoline,Automatic,Unknown,
-used,52635,29900,1971,Datsun,240Z,Yellow,Black,Unknown,Other,Manual,Unknown,
+used,52635,29900,1971,Datsun,240Z,Yellow,Black,Unknown,Unknown,Manual,Unknown,
 new,0,45068,2025,Ford,Explorer ST-Line,Red,Other,4WD,Gasoline,Automatic,4-Cylinder,2.3
 used,78000,16000,2003,Ford,Thunderbird Premium,Red,Black,RWD,Gasoline,Automatic,8-Cylinder,3.9
 used,81863,12500,2015,Honda,Fit EX,Blue,Black,FWD,Gasoline,Automatic,4-Cylinder,1.5
@@ -7926,10 +7926,10 @@ used,42327,38659,2021,Lexus,GX 460 Premium,White,Brown,4WD,Gasoline,Automatic,8-
 new,10,47999,2024,Chevrolet,Blazer EV eAWD LT,White,Black,AWD,Electric,Automatic,Electric,
 new,10,50865,2025,Kia,Carnival SX,Blue,Black,FWD,Hybrid,Automatic,4-Cylinder,1.6
 new,15,53052,2024,Jeep,Wrangler Sport,Red,Black,4WD,Gasoline,Automatic,4-Cylinder,2.0
-used,142189,27000,1983,Jeep,CJ-7 Base,Blue,Silver,Unknown,Other,Manual,6-Cylinder,
-used,70052,24000,1978,Jeep,CJ-7 Renegade,Silver,Black,Unknown,Other,Manual,8-Cylinder,
-used,22887,16500,1981,Jeep,CJ-7 Base,Brown,Black,Unknown,Other,Manual,6-Cylinder,4.2
-used,94219,32000,1985,Jeep,CJ-7,Red,Black,Unknown,Other,Automatic,6-Cylinder,
+used,142189,27000,1983,Jeep,CJ-7 Base,Blue,Silver,Unknown,Unknown,Manual,6-Cylinder,
+used,70052,24000,1978,Jeep,CJ-7 Renegade,Silver,Black,Unknown,Unknown,Manual,8-Cylinder,
+used,22887,16500,1981,Jeep,CJ-7 Base,Brown,Black,Unknown,Unknown,Manual,6-Cylinder,4.2
+used,94219,32000,1985,Jeep,CJ-7,Red,Black,Unknown,Unknown,Automatic,6-Cylinder,
 used,98000,12990,2019,Toyota,Yaris Sedan LE,Black,Other,FWD,Gasoline,Automatic,4-Cylinder,1.5
 used,64712,39999,2022,RAM,3500 Tradesman Crew Cab 4x4 8' Box,White,Black,4WD,Gasoline,Automatic,8-Cylinder,6.4
 used,122783,23944,2016,RAM,2500 Tradesman,Silver,Black,4WD,Gasoline,Automatic,8-Cylinder,6.4
@@ -7983,7 +7983,7 @@ new,5,28940,2025,Buick,Encore GX Preferred,Black,Black,AWD,Gasoline,Automatic,3-
 new,85,60350,2024,Ford,Transit-250 Base,White,Silver,RWD,Gasoline,Automatic,6-Cylinder,3.5
 new,12,115345,2024,BMW,i7 eDrive50,Silver,Brown,RWD,Electric,Automatic,Electric,
 new,21,50040,2024,Jeep,Grand Cherokee 4xe Base,White,Black,4WD,Gasoline,Automatic,4-Cylinder,2.0
-new,34,48715,2024,Jeep,Grand Cherokee L Limited,White,Black,4WD,Other,Automatic,6-Cylinder,3.6
+new,34,48715,2024,Jeep,Grand Cherokee L Limited,White,Black,4WD,Unknown,Automatic,6-Cylinder,3.6
 new,0,37515,2024,Ford,Bronco Sport Outer Banks,Blue,Blue,4WD,Gasoline,Automatic,3-Cylinder,1.5
 used,35896,10489,2017,FIAT,500e Battery Electric,Silver,Black,FWD,Electric,Automatic,Electric,
 used,24613,41998,2023,Honda,Odyssey Elite,Silver,Silver,FWD,Gasoline,Automatic,6-Cylinder,3.5
@@ -7995,7 +7995,7 @@ used,155989,4500,2007,Pontiac,G6 Base,Blue,Black,FWD,Gasoline,Automatic,6-Cylind
 new,0,32705,2025,Ford,Escape ST-Line,Red,Black,AWD,Gasoline,Automatic,3-Cylinder,1.5
 new,11,48800,2025,Ford,Explorer Active,Black,Silver,4WD,Gasoline,Automatic,4-Cylinder,2.3
 used,22520,21495,2022,Kia,Sportage LX,Black,Silver,AWD,Gasoline,Automatic,4-Cylinder,2.4
-used,87024,15000,1983,Mazda,RX-7,Red,Black,Unknown,Other,Automatic,Rotary,
+used,87024,15000,1983,Mazda,RX-7,Red,Black,Unknown,Unknown,Automatic,Rotary,
 used,77225,11900,2002,BMW,325 Ci,Black,Black,RWD,Gasoline,Automatic,6-Cylinder,2.5
 new,12,54400,2025,Acura,RDX Advance Package,Other,Other,AWD,Gasoline,Automatic,Unknown,2.0
 new,13,34500,2024,Kia,Sportage X-Pro,Blue,Black,AWD,Gasoline,Automatic,4-Cylinder,2.5
@@ -8070,12 +8070,12 @@ used,81939,26995,2020,Toyota,RAV4 Adventure,Black,Black,AWD,Gasoline,Automatic,4
 new,11,46665,2024,Cadillac,XT5 Luxury,White,Black,FWD,Gasoline,Automatic,4-Cylinder,2.0
 new,505,37999,2024,Dodge,Hornet R/T Plus,Other,Black,AWD,Hybrid,Automatic,4-Cylinder,1.3
 new,547,38441,2024,Dodge,Hornet R/T Plus,Other,Black,AWD,Hybrid,Automatic,4-Cylinder,1.3
-used,93481,14500,1984,Mazda,RX-7,Red,Silver,Unknown,Other,Manual,Rotary,
+used,93481,14500,1984,Mazda,RX-7,Red,Silver,Unknown,Unknown,Manual,Rotary,
 new,10,35290,2025,Chevrolet,Equinox EV LT,Silver,Black,FWD,Electric,Automatic,Electric,
 used,26069,59999,2018,Porsche,718 Cayman GTS,Silver,Black,RWD,Gasoline,Automatic,4-Cylinder,2.5
 used,168502,3750,2005,Chevrolet,Trailblazer LS,Black,Silver,4WD,Gasoline,Automatic,6-Cylinder,4.2
 used,69184,14990,2012,Toyota,Camry Hybrid LE,Blue,Silver,FWD,Hybrid,Automatic,4-Cylinder,2.5
-new,285,57399,2025,Mazda,CX-70 CX-70,Black,Black,AWD,Other,Automatic,6-Cylinder,
+new,285,57399,2025,Mazda,CX-70 CX-70,Black,Black,AWD,Unknown,Automatic,6-Cylinder,
 used,289,154000,2023,Audi,R8 V10 performance RWD S tronic,Black,Black,RWD,Gasoline,Automatic,10-Cylinder,5.2
 used,28817,53998,2021,Mercedes-Benz,AMG E 53 4MATIC,Black,Black,AWD,Gasoline,Automatic,6-Cylinder,3.0
 new,8,63299,2025,Mercedes-Benz,Sprinter 2500 Standard Roof,White,Other,RWD,Diesel,Automatic,4-Cylinder,2.0
@@ -8104,7 +8104,7 @@ new,0,38505,2024,Ford,Bronco Sport Outer Banks,Silver,Black,4WD,Gasoline,Automat
 used,12419,24595,2023,Toyota,Corolla XSE,White,Black,FWD,Gasoline,CVT,4-Cylinder,2.0
 new,1,22195,2024,Nissan,Versa 1.6 SV,White,Black,FWD,Gasoline,CVT,4-Cylinder,1.6
 used,92301,16962,2005,Mercedes-Benz,SL-Class AMGÂ,Black,Black,RWD,Gasoline,Automatic,8-Cylinder,5.5
-used,3952,19000,1976,Jeep,CJ-7 Base,Blue,Black,Unknown,Other,Manual,8-Cylinder,
+used,3952,19000,1976,Jeep,CJ-7 Base,Blue,Black,Unknown,Unknown,Manual,8-Cylinder,
 new,0,37480,2025,Nissan,Rogue SV,Other,Other,AWD,Gasoline,CVT,3-Cylinder,1.5
 new,0,42775,2024,Dodge,Hornet GT,Red,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
 new,0,40635,2024,Dodge,Hornet GT,Other,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
@@ -8147,7 +8147,7 @@ new,334,47325,2025,Chevrolet,Blazer 3LT,White,Black,AWD,Gasoline,Automatic,6-Cyl
 new,6,74065,2024,Mercedes-Benz,AMG C 43 Base 4MATIC,Black,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
 used,21918,77989,2022,Ford,F-250 Platinum,White,Black,4WD,Diesel,Automatic,8-Cylinder,6.7
 new,1,57735,2024,Mercedes-Benz,C-Class C 300,Blue,Black,RWD,Gasoline,Automatic,4-Cylinder,2.0
-new,104,48050,2024,Jeep,Grand Cherokee L Limited,White,Black,4WD,Other,Automatic,6-Cylinder,3.6
+new,104,48050,2024,Jeep,Grand Cherokee L Limited,White,Black,4WD,Unknown,Automatic,6-Cylinder,3.6
 new,11,51795,2024,Honda,Prologue AWD EX,Silver,Other,AWD,Electric,Automatic,Electric,
 new,4,46595,2024,Chevrolet,Equinox EV LT,Blue,Black,FWD,Electric,Automatic,Electric,
 new,3,120840,2024,Cadillac,Escalade Sport Platinum,Silver,White,AWD,Gasoline,Automatic,8-Cylinder,6.2
@@ -8505,7 +8505,7 @@ used,87073,16189,2019,Nissan,NV200 SV,Other,Silver,FWD,Gasoline,Automatic,4-Cyli
 new,1,54695,2024,Mercedes-Benz,C-Class C 300,White,Other,RWD,Gasoline,Automatic,4-Cylinder,2.0
 new,12,25535,2024,Nissan,Kicks SV,Red,Black,FWD,Gasoline,CVT,4-Cylinder,1.6
 used,60590,16189,2019,Mazda,CX-3 Sport,Red,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
-used,227982,5450,1993,Lexus,SC 400 Base,Black,Silver,RWD,Other,Automatic,Unknown,
+used,227982,5450,1993,Lexus,SC 400 Base,Black,Silver,RWD,Unknown,Automatic,Unknown,
 new,8,47495,2024,Chevrolet,Equinox EV RS,Black,Black,FWD,Electric,Automatic,Electric,
 new,3,42495,2024,Chevrolet,Equinox EV RS,Black,Black,FWD,Electric,Automatic,Electric,
 new,5,63480,2025,Chevrolet,Silverado 3500 LT,White,Black,4WD,Gasoline,Automatic,8-Cylinder,6.6
@@ -8764,7 +8764,7 @@ used,44018,26488,2023,Subaru,Outback Premium,Silver,Silver,AWD,Gasoline,Automati
 new,5,35636,2025,Subaru,Legacy Sport,Blue,Silver,AWD,Gasoline,Automatic,4-Cylinder,2.4
 new,3704,31495,2024,Ford,Edge SE,Silver,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
 used,37292,29990,2019,Subaru,WRX STI Base,White,Black,AWD,Gasoline,Manual,4-Cylinder,2.5
-used,100484,24999,2019,Ford,Transit-350 Base,White,Silver,RWD,Other,Automatic,6-Cylinder,3.7
+used,100484,24999,2019,Ford,Transit-350 Base,White,Silver,RWD,Unknown,Automatic,6-Cylinder,3.7
 new,2,31773,2024,Toyota,Corolla Cross Hybrid SE,Other,Black,AWD,Hybrid,CVT,4-Cylinder,2.0
 used,22573,30799,2023,Mercedes-Benz,GLB 250 Base,Silver,Black,FWD,Gasoline,Automatic,4-Cylinder,2.0
 new,5,28640,2025,Kia,K4 GT-Line,Other,Black,FWD,Gasoline,Automatic,4-Cylinder,2.0
@@ -8823,7 +8823,7 @@ new,6,44992,2024,Cadillac,XT4 Luxury,Silver,Black,FWD,Gasoline,Automatic,4-Cylin
 used,73769,22995,2005,Hummer,H2 SUT,Silver,Black,4WD,Gasoline,Automatic,8-Cylinder,6.0
 new,9,53000,2024,Alfa Romeo,Tonale Veloce,Blue,Black,AWD,Hybrid,Automatic,Unknown,
 used,28481,21489,2023,Mazda,CX-30 Preferred,Black,Black,AWD,Gasoline,Automatic,4-Cylinder,2.5
-used,55053,99900,1955,Chevrolet,Bel Air Convertible,Other,Silver,Unknown,Other,Automatic,Unknown,
+used,55053,99900,1955,Chevrolet,Bel Air Convertible,Other,Silver,Unknown,Unknown,Automatic,Unknown,
 used,107051,15999,2015,Land Rover,Range Rover Sport Supercharged,Silver,Silver,4WD,Gasoline,Automatic,8-Cylinder,5.0
 new,7,25723,2025,Nissan,Sentra SV,Red,Silver,FWD,Gasoline,Automatic,4-Cylinder,2.0
 used,97244,32999,1980,Chevrolet,C20/K20,Blue,Blue,RWD,Gasoline,Automatic,8-Cylinder,7.4
@@ -8947,7 +8947,7 @@ new,10,33680,2024,Kia,Niro Touring,Black,Black,FWD,Gasoline,Automatic,4-Cylinder
 new,3,27673,2025,Chevrolet,Trailblazer LT,Red,Black,FWD,Gasoline,Automatic,3-Cylinder,1.3
 new,3,28304,2025,Chevrolet,Trailblazer LT,Silver,Black,AWD,Gasoline,Automatic,3-Cylinder,1.3
 used,26296,67990,2023,Chevrolet,Suburban High Country,Black,Black,4WD,Gasoline,Automatic,8-Cylinder,6.2
-new,5,56990,2025,Mazda,CX-70 CX-70,Black,Black,AWD,Other,Automatic,4-Cylinder,
+new,5,56990,2025,Mazda,CX-70 CX-70,Black,Black,AWD,Unknown,Automatic,4-Cylinder,
 used,42612,55000,2018,Chevrolet,Silverado 3500 High Country,White,Other,4WD,Diesel,Automatic,8-Cylinder,6.6
 used,113701,17249,2014,Lexus,IS 250 Base,White,Other,RWD,Gasoline,Automatic,6-Cylinder,2.5
 new,60,42040,2024,Hyundai,IONIQ 5 SE,White,Silver,RWD,Electric,Automatic,Electric,
@@ -9299,7 +9299,7 @@ new,10,29115,2024,Nissan,Altima 2.5 SV,White,Black,FWD,Gasoline,CVT,4-Cylinder,2
 used,83150,19995,2012,Land Rover,LR4 HSE,Other,Black,4WD,Gasoline,Automatic,8-Cylinder,5.0
 used,34389,19998,2020,Ford,Fusion Hybrid SE,Silver,Black,RWD,Hybrid,Automatic,Unknown,
 used,62848,44700,2021,Ford,Expedition Max Platinum,White,Black,4WD,Gasoline,Automatic,6-Cylinder,3.5
-used,46131,21000,1980,Triumph,TR8,Silver,Blue,Unknown,Other,Manual,8-Cylinder,
+used,46131,21000,1980,Triumph,TR8,Silver,Blue,Unknown,Unknown,Manual,8-Cylinder,
 new,91,63910,2024,Ford,Expedition XLT,Black,Black,RWD,Gasoline,Automatic,6-Cylinder,3.5
 used,69937,40990,2019,Cadillac,Escalade ESV Premium Luxury,White,Black,4WD,Gasoline,Automatic,8-Cylinder,6.2
 new,15,55300,2024,Kia,Telluride SX Prestige X-Pro,Silver,Black,AWD,Gasoline,Automatic,6-Cylinder,3.8
@@ -9367,7 +9367,7 @@ new,16,87960,2025,Mercedes-Benz,GLE 450e GLE 450e,White,Black,AWD,Gasoline,Autom
 new,6,87530,2025,Mercedes-Benz,GLE 450e GLE 450e,Silver,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
 used,52404,44100,2022,Ford,F-250 XLT,Black,Other,4WD,Diesel,Automatic,8-Cylinder,6.7
 used,39175,18000,2019,Jeep,Cherokee Latitude,White,Black,FWD,Gasoline,Automatic,4-Cylinder,2.4
-used,48860,24991,1974,Volkswagen,Thing Recently Restored,Orange,Black,Unknown,Other,Manual,Unknown,
+used,48860,24991,1974,Volkswagen,Thing Recently Restored,Orange,Black,Unknown,Unknown,Manual,Unknown,
 new,8,43815,2025,Cadillac,XT6 Luxury FWD,White,Black,FWD,Gasoline,Automatic,4-Cylinder,2.0
 used,182040,4998,2006,Land Rover,LR3 V8 SE,Green,Brown,4WD,Gasoline,Automatic,8-Cylinder,4.4
 new,11,62495,2025,BMW,i4 Gran Coupe xDrive40,White,Black,AWD,Electric,Automatic,Electric,
@@ -9436,7 +9436,7 @@ used,4872,31999,2023,Toyota,GR86 Premium,Silver,Black,RWD,Gasoline,Automatic,4-C
 used,145028,3497,1999,Chevrolet,Lumina,White,Silver,FWD,Gasoline,Automatic,6-Cylinder,3.1
 used,16415,46011,2023,Mercedes-Benz,Sprinter 2500 Standard Roof,White,Black,RWD,Gasoline,Automatic,4-Cylinder,2.0
 used,137689,20000,2000,Pontiac,Firebird Trans Am,Silver,Black,RWD,Gasoline,Automatic,8-Cylinder,5.7
-used,48362,20000,1983,GMC,Jimmy K5,Black,Brown,Unknown,Other,Automatic,8-Cylinder,
+used,48362,20000,1983,GMC,Jimmy K5,Black,Brown,Unknown,Unknown,Automatic,8-Cylinder,
 new,19,50423,2024,RAM,ProMaster 3500 High Roof,White,Black,FWD,Gasoline,Automatic,6-Cylinder,3.6
 used,56032,32900,1992,Porsche,968 Manual Transmission,Silver,Silver,Unknown,Gasoline,Unknown,Unknown,
 used,9110,24995,2023,Chevrolet,Malibu FWD RS,Red,Black,FWD,Gasoline,CVT,4-Cylinder,1.5
@@ -9515,7 +9515,7 @@ new,11,106290,2024,Lincoln,Navigator L Black Label,Black,Other,4WD,Gasoline,Auto
 used,116180,16995,2018,Ford,Explorer XLT,White,Black,4WD,Gasoline,Automatic,6-Cylinder,3.5
 new,10,51760,2025,Kia,Carnival SX Prestige,White,Black,FWD,Gasoline,Automatic,6-Cylinder,3.5
 new,2430,59215,2024,Cadillac,LYRIQ Tech,Blue,Black,RWD,Electric,Automatic,Electric,
-used,47658,30000,1966,Cadillac,Fleetwood Brougham,Other,Brown,Unknown,Other,Automatic,8-Cylinder,
+used,47658,30000,1966,Cadillac,Fleetwood Brougham,Other,Brown,Unknown,Unknown,Automatic,8-Cylinder,
 new,1,30140,2025,Kia,Sportage Hybrid LX,Black,Black,FWD,Hybrid,Unknown,4-Cylinder,1.6
 new,8,34411,2025,Kia,Niro SX,Black,Other,FWD,Hybrid,Automatic,4-Cylinder,1.6
 new,1,38120,2024,Nissan,Murano SV Intelligent AWD,Silver,Black,AWD,Gasoline,CVT,6-Cylinder,3.5
@@ -9676,8 +9676,8 @@ used,45505,27432,2021,Honda,Passport 2WD EX-L,Black,Black,FWD,Gasoline,Automatic
 used,2753,31490,2024,Nissan,Frontier SV,White,Black,RWD,Gasoline,Automatic,6-Cylinder,3.8
 new,10,116310,2024,Mercedes-Benz,AMG EQE Base,Blue,Silver,AWD,Electric,Automatic,Electric,
 used,89809,20315,2021,Audi,A5 Sportback Premium,Black,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
-new,0,39178,2024,Subaru,Solterra Premium,Black,Black,AWD,Other,Automatic,Unknown,
-new,0,38991,2024,Subaru,Solterra Premium,Black,Black,AWD,Other,Automatic,Unknown,
+new,0,39178,2024,Subaru,Solterra Premium,Black,Black,AWD,Unknown,Automatic,Unknown,
+new,0,38991,2024,Subaru,Solterra Premium,Black,Black,AWD,Unknown,Automatic,Unknown,
 new,2,26785,2024,Subaru,Impreza Sport,White,Black,AWD,Gasoline,CVT,4-Cylinder,2.0
 new,7,48995,2025,Chevrolet,Blazer EV eAWD LT,Silver,Black,AWD,Electric,Automatic,Electric,
 used,51883,28700,2021,BMW,X3 xDrive30i,White,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
@@ -9744,7 +9744,7 @@ new,6,34373,2024,Subaru,WRX Base,White,Black,AWD,Gasoline,Manual,4-Cylinder,2.4
 new,3684,49275,2024,Jeep,Grand Cherokee 4xe Base,Blue,Black,4WD,Gasoline,Automatic,4-Cylinder,2.0
 new,4,45295,2024,Chevrolet,Equinox EV LT,Silver,Black,FWD,Electric,Unknown,Electric,
 new,25,67143,2024,Chevrolet,Silverado EV Work Truck,White,Black,AWD,Electric,Automatic,Electric,
-new,5,44707,2025,Mazda,CX-70 PR,Black,Black,AWD,Other,Automatic,6-Cylinder,
+new,5,44707,2025,Mazda,CX-70 PR,Black,Black,AWD,Unknown,Automatic,6-Cylinder,
 used,102000,5988,2005,Jaguar,S-Type 3.0,Blue,Brown,RWD,Gasoline,Automatic,6-Cylinder,3.0
 used,139725,7495,2013,Scion,xB 10 Series,Silver,Black,FWD,Gasoline,Automatic,Unknown,2.4
 used,122115,15995,2014,Nissan,Xterra S,Red,Black,4WD,Gasoline,Automatic,6-Cylinder,4.0
@@ -9816,7 +9816,7 @@ used,20741,42400,2023,Ford,F-150 XLT,Black,Black,4WD,Hybrid,Automatic,6-Cylinder
 certified,8348,359991,2022,Ferrari,F8 Tributo Base,Black,Black,RWD,Gasoline,Automatic,8-Cylinder,3.9
 new,2,44640,2024,GMC,Acadia FWD Elevation,Red,Silver,FWD,Gasoline,Automatic,4-Cylinder,2.5
 new,0,31148,2024,Ford,Escape ST-Line,Blue,Black,AWD,Gasoline,Automatic,3-Cylinder,1.5
-new,5,48490,2025,Mazda,CX-70 CX-70,Silver,Black,AWD,Other,Automatic,6-Cylinder,
+new,5,48490,2025,Mazda,CX-70 CX-70,Silver,Black,AWD,Unknown,Automatic,6-Cylinder,
 used,176489,6999,2015,Subaru,XV Crosstrek Hybrid Base,White,White,AWD,Hybrid,Automatic,4-Cylinder,2.0
 new,19,33216,2025,Nissan,Rogue SV,White,Black,AWD,Gasoline,Automatic,3-Cylinder,1.5
 used,93964,41488,2020,RAM,2500 Power Wagon,Silver,Black,4WD,Gasoline,Automatic,8-Cylinder,6.4
@@ -9859,7 +9859,7 @@ new,7,52730,2025,Honda,Odyssey Elite,White,Black,FWD,Gasoline,Automatic,6-Cylind
 used,69400,18767,2020,Ford,Edge Titanium,White,Black,FWD,Gasoline,Automatic,4-Cylinder,2.0
 new,11,34173,2024,Volkswagen,Tiguan 2.0T SE,Silver,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
 used,67331,10995,2012,Jeep,Liberty Arctic 4x4 4dr SUV,Blue,Black,4WD,Gasoline,Automatic,6-Cylinder,3.7
-used,27499,28500,1977,Jeep,CJ-7 Renegade,Brown,Other,4WD,Other,Unknown,Unknown,
+used,27499,28500,1977,Jeep,CJ-7 Renegade,Brown,Other,4WD,Unknown,Unknown,Unknown,
 used,32598,38159,2016,BMW,M2 Base,Blue,Black,RWD,Gasoline,Manual,6-Cylinder,3.0
 certified,3350,269900,2023,Porsche,911 GT3 w/Touring Package,White,Black,RWD,Gasoline,Automatic,6-Cylinder,4.0
 new,10,48994,2024,Nissan,ARIYA EVOLVE+,Silver,Silver,AWD,Electric,Automatic,Electric,
@@ -9993,9 +9993,9 @@ used,126460,6788,2009,Mercury,Mountaineer Base,Red,Brown,RWD,Gasoline,Automatic,
 new,10,47507,2025,Volkswagen,Atlas 2.0T SE,Silver,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
 new,11,51762,2024,Jeep,Grand Cherokee 4xe Base,Silver,Black,4WD,Hybrid,Automatic,4-Cylinder,2.0
 used,467,24888,2024,Toyota,Corolla Hybrid SE,Other,Silver,FWD,Hybrid,Automatic,4-Cylinder,1.8
-new,4,39785,2025,Mazda,CX-70 PF,Silver,Black,AWD,Other,Automatic,6-Cylinder,
+new,4,39785,2025,Mazda,CX-70 PF,Silver,Black,AWD,Unknown,Automatic,6-Cylinder,
 used,31391,24516,2022,Buick,Encore GX Essence,White,Black,AWD,Gasoline,Automatic,3-Cylinder,1.3
-used,57236,31000,1980,Jeep,CJ-7 Base,Blue,Black,Unknown,Other,Manual,6-Cylinder,4.2
+used,57236,31000,1980,Jeep,CJ-7 Base,Blue,Black,Unknown,Unknown,Manual,6-Cylinder,4.2
 used,49458,18696,2019,Jeep,Cherokee Latitude Plus,White,Black,4WD,Gasoline,Automatic,6-Cylinder,3.2
 new,1,27360,2025,Chevrolet,Malibu 1LS,White,Black,FWD,Gasoline,Automatic,4-Cylinder,1.5
 used,40265,29398,2021,Toyota,Venza XLE,Brown,Black,AWD,Gasoline,Automatic,4-Cylinder,2.5
@@ -10015,7 +10015,7 @@ new,5,54440,2024,GMC,Acadia AWD AT4,Black,Other,AWD,Gasoline,Automatic,4-Cylinde
 used,89089,10557,2015,Chrysler,200 Limited,Silver,Black,FWD,Gasoline,Automatic,6-Cylinder,3.6
 used,66746,19784,2019,Ford,Transit Connect XLT,Black,Black,FWD,Gasoline,Automatic,4-Cylinder,2.0
 new,5,33495,2025,Kia,Sportage SX,Silver,Black,FWD,Flex Fuel,Automatic,4-Cylinder,2.5
-used,85392,40000,1937,Cadillac,Fleetwood 75 Series,Black,Silver,Unknown,Other,Manual,8-Cylinder,
+used,85392,40000,1937,Cadillac,Fleetwood 75 Series,Black,Silver,Unknown,Unknown,Manual,8-Cylinder,
 new,5,66315,2025,Cadillac,XT6 Sport AWD,Black,Black,AWD,Gasoline,Automatic,6-Cylinder,3.6
 new,0,49580,2024,Ford,Transit-150 Base,White,Other,RWD,Gasoline,Automatic,6-Cylinder,3.5
 used,40390,35998,2021,Audi,Q7 Premium Plus,Silver,Black,4WD,Gasoline,Automatic,Unknown,
@@ -10220,7 +10220,7 @@ new,6,60835,2025,Cadillac,CT5 Premium Luxury RWD,Black,Black,RWD,Gasoline,Automa
 new,2,44001,2024,Volkswagen,Atlas 2.0T SE w/Technology 4MOTION,White,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
 used,87582,16998,2015,Toyota,Avalon XLE,Red,Black,RWD,Gasoline,Automatic,Unknown,
 used,38614,32490,2020,Subaru,WRX STI Limited w/Wing,White,Black,AWD,Gasoline,Manual,4-Cylinder,2.5
-used,39373,6900,1991,Cadillac,Allante 2D Convertible,Red,Brown,Unknown,Other,Unknown,Unknown,
+used,39373,6900,1991,Cadillac,Allante 2D Convertible,Red,Brown,Unknown,Unknown,Unknown,Unknown,
 new,3,30657,2024,Chevrolet,Colorado LT,White,Black,RWD,Gasoline,Automatic,4-Cylinder,2.7
 new,1,29855,2025,Kia,Seltos EX,Blue,Black,AWD,Gasoline,CVT,4-Cylinder,2.0
 certified,13896,41992,2023,BMW,530e Base,Black,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
@@ -10332,7 +10332,7 @@ new,10,52740,2025,Hyundai,IONIQ 6 Limited,Silver,Silver,RWD,Electric,Automatic,E
 used,4710,24995,2024,Nissan,Kicks SR,Silver,Black,FWD,Gasoline,CVT,4-Cylinder,1.6
 new,8,50322,2024,Jeep,Grand Cherokee L Limited,White,Black,4WD,Gasoline,Automatic,6-Cylinder,3.6
 new,6,35655,2025,Nissan,Rogue SV,Silver,Black,FWD,Gasoline,CVT,3-Cylinder,1.5
-used,81727,16500,1986,Cadillac,Fleetwood,Blue,White,Unknown,Other,Automatic,8-Cylinder,
+used,81727,16500,1986,Cadillac,Fleetwood,Blue,White,Unknown,Unknown,Automatic,8-Cylinder,
 new,12,44995,2024,Chevrolet,Blazer EV eAWD RS,White,Black,AWD,Electric,Automatic,Electric,
 certified,2554,76998,2024,Mercedes-Benz,EQE 500 4MATIC,White,Black,AWD,Electric,Automatic,Electric,
 used,2240,60983,2025,Hyundai,IONIQ 5 N Base,Black,Black,AWD,Electric,Automatic,Electric,
@@ -10458,7 +10458,7 @@ new,0,50936,2024,Volkswagen,ID.4 Pro,White,Other,AWD,Electric,Automatic,Electric
 new,0,48460,2025,Honda,Odyssey Touring,White,Black,FWD,Gasoline,Automatic,6-Cylinder,3.5
 used,35400,27250,2021,Polestar,"2 Long range Dual motor - AWD - Plus,Pilot",Other,Black,AWD,Electric,Unknown,Electric,
 new,1,66085,2025,Mercedes-Benz,GLC 350e Base 4MATIC,Silver,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
-used,2800,45000,1948,Rolls-Royce,Silver Wraith,Brown,Brown,Unknown,Other,Manual,6-Cylinder,
+used,2800,45000,1948,Rolls-Royce,Silver Wraith,Brown,Brown,Unknown,Unknown,Manual,6-Cylinder,
 new,10,47990,2024,Chevrolet,Equinox EV RS,Silver,Black,FWD,Electric,Automatic,Electric,
 used,110215,15300,2019,INFINITI,QX60 Luxe,Black,Black,FWD,Gasoline,Automatic,6-Cylinder,3.5
 new,9,48185,2025,Kia,Telluride EX X-Line,Green,Black,AWD,Gasoline,Automatic,6-Cylinder,3.8
@@ -10772,7 +10772,7 @@ used,38721,22400,2023,Hyundai,Tucson SEL,Blue,Black,AWD,Gasoline,Automatic,4-Cyl
 new,20,46740,2024,RAM,ProMaster 3500 High Roof,White,Black,FWD,Gasoline,Automatic,6-Cylinder,3.6
 new,20,44441,2024,RAM,ProMaster 3500 High Roof,White,Black,FWD,Gasoline,Automatic,6-Cylinder,3.6
 new,10,61826,2025,Mercedes-Benz,Sprinter 2500 Standard Roof,White,Other,RWD,Diesel,Automatic,4-Cylinder,2.0
-new,5,49765,2025,Mazda,CX-70 CX-70,Silver,Black,AWD,Other,Automatic,6-Cylinder,
+new,5,49765,2025,Mazda,CX-70 CX-70,Silver,Black,AWD,Unknown,Automatic,6-Cylinder,
 used,107500,14980,2015,Volkswagen,Eos Final Edition,White,Black,FWD,Gasoline,Automatic,4-Cylinder,2.0
 used,46406,25995,2018,Ford,F-150 XLT,Black,Other,4WD,Gasoline,Automatic,6-Cylinder,3.3
 used,51527,17982,2019,Chevrolet,Equinox 1LT,Blue,Black,FWD,Gasoline,Automatic,4-Cylinder,1.5
@@ -11099,7 +11099,7 @@ used,62550,21495,2022,Genesis,G70 2.0T,Silver,Silver,RWD,Gasoline,Automatic,4-Cy
 used,11800,45999,2000,Am General,Hummer M1123,Yellow,White,4WD,Diesel,Automatic,8-Cylinder,6.5
 used,15988,35670,2023,Genesis,G80 2.5T RWD,Silver,Brown,RWD,Gasoline,Automatic,4-Cylinder,2.5
 used,101426,14260,2021,Hyundai,IONIQ Hybrid SE,White,Black,FWD,Hybrid,Automatic,4-Cylinder,1.6
-certified,40511,48497,2023,Ford,F-150 LARIAT,Black,Black,Unknown,Other,Automatic,8-Cylinder,5.0
+certified,40511,48497,2023,Ford,F-150 LARIAT,Black,Black,Unknown,Unknown,Automatic,8-Cylinder,5.0
 new,1,21872,2024,Nissan,Versa 1.6 S,White,Other,FWD,Gasoline,Automatic,4-Cylinder,1.6
 used,52801,18487,2019,Jeep,Compass Altitude,White,Black,4WD,Gasoline,Automatic,4-Cylinder,2.4
 new,9,25320,2025,Kia,K4 EX,Other,Silver,FWD,Gasoline,Automatic,4-Cylinder,2.0
@@ -11353,7 +11353,7 @@ new,6,47111,2024,Volkswagen,Atlas 2.0T SE w/Technology 4MOTION,Black,Black,AWD,G
 used,35767,17935,2016,Buick,Cascada Premium,Blue,Black,FWD,Gasoline,Automatic,4-Cylinder,1.6
 used,4857,43447,2023,RAM,1500 Big Horn,White,Black,4WD,Gasoline,Automatic,8-Cylinder,5.7
 used,4956,65000,2024,BMW,M2 Base,Silver,Black,RWD,Gasoline,Automatic,6-Cylinder,3.0
-used,96000,9400,1993,Jaguar,XJS Cabriolet,Yellow,Brown,RWD,Other,Automatic,Unknown,
+used,96000,9400,1993,Jaguar,XJS Cabriolet,Yellow,Brown,RWD,Unknown,Automatic,Unknown,
 used,18050,26497,2022,Honda,Accord Hybrid Base,White,Black,FWD,Hybrid,CVT,4-Cylinder,2.0
 used,61546,25793,2018,Mercedes-Benz,Sprinter 2500 Standard Roof,White,Black,RWD,Diesel,Automatic,6-Cylinder,3.0
 used,45164,30500,2000,Porsche,911 Carrera,Silver,Black,RWD,Gasoline,Automatic,6-Cylinder,3.4
@@ -11434,7 +11434,7 @@ used,37375,25999,2021,MINI,Countryman Cooper ALL4,Black,Blue,AWD,Gasoline,Automa
 new,10,28540,2025,Kia,Niro LX,Silver,Black,FWD,Gasoline,Automatic,4-Cylinder,1.6
 new,2,35830,2025,Kia,K5 EX,Blue,Black,FWD,Gasoline,Automatic,4-Cylinder,2.5
 new,0,65485,2025,Volvo,XC60 Plug-In Hybrid T8 Plus,White,Other,AWD,Hybrid,Automatic,4-Cylinder,2.0
-new,5,28858,2025,Volkswagen,Jetta 1.5T SE,White,Silver,FWD,Other,Automatic,Unknown,
+new,5,28858,2025,Volkswagen,Jetta 1.5T SE,White,Silver,FWD,Unknown,Automatic,Unknown,
 new,3,31231,2024,Chevrolet,Colorado LT,White,Black,RWD,Gasoline,Automatic,4-Cylinder,2.7
 new,0,37275,2025,Chevrolet,Equinox LT,Black,Black,AWD,Gasoline,Automatic,4-Cylinder,1.5
 used,59141,17988,2016,BMW,528 528i,White,Black,RWD,Gasoline,Automatic,4-Cylinder,2.0
@@ -11459,7 +11459,7 @@ new,5,47785,2024,Ford,Mustang Mach-E Premium,Blue,Black,AWD,Electric,Automatic,E
 used,108857,27732,2019,Toyota,4Runner SR5,Black,Black,4WD,Gasoline,Automatic,6-Cylinder,4.0
 new,10,31585,2025,Jeep,Compass Trailhawk,Silver,Red,4WD,Gasoline,Automatic,4-Cylinder,2.0
 used,10325,26738,2023,Dodge,Hornet GT Plus AWD,Yellow,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
-used,128694,8499,1997,Chevrolet,3500,Other,Other,Unknown,Other,Unknown,Unknown,
+used,128694,8499,1997,Chevrolet,3500,Other,Other,Unknown,Unknown,Unknown,Unknown,
 used,36401,16425,2016,Kia,Sportage EX,Black,Black,FWD,Gasoline,Automatic,4-Cylinder,2.4
 new,1,42440,2024,Toyota,Prius Prime XSE Premium,Silver,Black,FWD,Gasoline,Automatic,4-Cylinder,2.0
 used,67393,18000,2002,Ford,Thunderbird Deluxe,Black,Black,RWD,Gasoline,Automatic,8-Cylinder,3.9
@@ -11690,7 +11690,7 @@ new,10,33270,2025,Chevrolet,Equinox LT,White,Silver,FWD,Gasoline,CVT,4-Cylinder,
 used,75444,23987,2022,Hyundai,Santa Fe Calligraphy,Silver,Black,FWD,Gasoline,Automatic,4-Cylinder,2.5
 used,38112,32993,2022,Toyota,RAV4 Hybrid XLE Premium,Blue,Other,AWD,Hybrid,CVT,4-Cylinder,2.5
 used,202265,3995,2005,Suzuki,XL7 LX,Blue,Black,RWD,Gasoline,Automatic,6-Cylinder,2.7
-used,130000,6500,1993,Chevrolet,Camaro Z28,Black,Silver,RWD,Other,Automatic,Unknown,
+used,130000,6500,1993,Chevrolet,Camaro Z28,Black,Silver,RWD,Unknown,Automatic,Unknown,
 new,15,28648,2025,Chevrolet,Trailblazer ACTIV,Green,Black,FWD,Gasoline,Automatic,3-Cylinder,1.3
 new,12,61545,2025,INFINITI,QX60 Luxe,Black,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
 used,56956,17875,2021,Hyundai,Sonata SEL,Other,Silver,FWD,Gasoline,Automatic,4-Cylinder,2.5
@@ -11926,7 +11926,7 @@ new,12,53194,2025,Chevrolet,Silverado 1500 LT,Black,Black,4WD,Gasoline,Automatic
 used,32733,24998,2023,Nissan,Altima SR FWD,White,Other,FWD,Gasoline,Automatic,4-Cylinder,2.5
 used,3111,32892,2025,Honda,CR-V EX-L,Blue,Black,AWD,Gasoline,CVT,4-Cylinder,1.5
 used,51123,26459,2021,GMC,Acadia FWD SLT,Silver,Black,FWD,Gasoline,Automatic,6-Cylinder,3.6
-new,6,57485,2024,Audi,Q4 e-tron 55 quattro Premium,Black,Silver,AWD,Other,Automatic,Unknown,
+new,6,57485,2024,Audi,Q4 e-tron 55 quattro Premium,Black,Silver,AWD,Unknown,Automatic,Unknown,
 used,31656,40900,2021,Nissan,Titan SV,Red,Black,4WD,Gasoline,Automatic,8-Cylinder,5.6
 new,1799,29497,2024,Ford,Escape ST-Line,Black,Black,AWD,Gasoline,Automatic,3-Cylinder,1.5
 new,10,54566,2024,RAM,ProMaster 3500 High Roof,White,Black,FWD,Gasoline,Automatic,6-Cylinder,3.6
@@ -12132,7 +12132,7 @@ used,72239,17988,2016,Honda,Accord EX-L,Silver,Black,FWD,Gasoline,CVT,4-Cylinder
 new,5,63367,2025,Mercedes-Benz,Sprinter 2500 Standard Roof,White,Other,RWD,Diesel,Automatic,4-Cylinder,2.0
 new,14,41643,2025,Kia,Sorento Hybrid EX,Silver,Black,AWD,Hybrid,Automatic,4-Cylinder,1.6
 used,30500,69999,1998,Dodge,Viper GTS,Silver,Black,RWD,Gasoline,Manual,10-Cylinder,8.0
-used,44544,40000,1969,Buick,GS,Green,Brown,Unknown,Other,Automatic,8-Cylinder,
+used,44544,40000,1969,Buick,GS,Green,Brown,Unknown,Unknown,Automatic,8-Cylinder,
 new,0,29995,2025,Chevrolet,Equinox 1LT,Black,Black,FWD,Gasoline,Automatic,4-Cylinder,1.5
 new,0,29995,2025,Chevrolet,Equinox 1LT,White,Black,FWD,Gasoline,Automatic,4-Cylinder,1.5
 used,56811,20717,2015,Jeep,Wrangler Unlimited Sport,White,Black,4WD,Gasoline,Automatic,6-Cylinder,3.6
@@ -12196,7 +12196,7 @@ new,1500,28424,2024,Buick,Envista Sport Touring FWD,Silver,Black,FWD,Gasoline,Au
 new,10,45770,2024,Nissan,Murano Platinum,White,Black,FWD,Gasoline,CVT,6-Cylinder,3.5
 used,171378,5650,2003,Lexus,ES 300 Base,Purple,Brown,FWD,Gasoline,Automatic,6-Cylinder,3.0
 certified,45838,27900,2022,Ford,Maverick XLT,Silver,Blue,AWD,Gasoline,Automatic,4-Cylinder,2.0
-used,4973,44000,1997,Panoz,AIV Roadster,Black,Brown,Unknown,Other,Manual,8-Cylinder,
+used,4973,44000,1997,Panoz,AIV Roadster,Black,Brown,Unknown,Unknown,Manual,8-Cylinder,
 used,52345,22990,2016,BMW,Z4 sDrive28i,Red,Black,RWD,Gasoline,Automatic,4-Cylinder,2.0
 used,24215,51995,2023,GMC,Sierra 1500 SLT,Silver,Black,4WD,Diesel,Automatic,6-Cylinder,3.0
 new,10,34720,2024,Ford,Maverick XLT,Other,Other,FWD,Hybrid,Automatic,4-Cylinder,2.5
@@ -12216,7 +12216,7 @@ new,3,57515,2025,BMW,X3 30 xDrive,Silver,Black,AWD,Gasoline,Automatic,4-Cylinder
 new,11,53386,2024,Chevrolet,Blazer EV eAWD RS,White,Black,AWD,Electric,Automatic,Electric,
 new,2,53386,2024,Chevrolet,Blazer EV eAWD RS,Black,Black,AWD,Electric,Automatic,Electric,
 new,10,44397,2025,Jeep,Grand Cherokee L Laredo,Silver,Black,4WD,Gasoline,Automatic,6-Cylinder,3.6
-used,27947,18999,1982,Rolls-Royce,Silver Spur,Black,Black,Unknown,Other,Automatic,Unknown,
+used,27947,18999,1982,Rolls-Royce,Silver Spur,Black,Black,Unknown,Unknown,Automatic,Unknown,
 used,38283,36299,2022,Mercedes-Benz,Sprinter 2500 Standard Roof,White,Black,RWD,Gasoline,Automatic,4-Cylinder,2.0
 new,0,54030,2024,Cadillac,XT4 Sport,White,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
 new,1018,25834,2024,Nissan,Altima 2.5 S,Silver,Black,FWD,Gasoline,CVT,4-Cylinder,2.5
@@ -12244,7 +12244,7 @@ new,0,52255,2024,Lincoln,Corsair Premiere,Silver,Other,FWD,Gasoline,Automatic,4-
 used,111592,20921,2021,Honda,Accord Sport 1.5T,Black,Black,FWD,Gasoline,CVT,4-Cylinder,1.5
 used,951,28669,2024,Toyota,Corolla Cross LE,Silver,Black,FWD,Gasoline,Automatic,4-Cylinder,2.0
 new,1,66640,2024,Jeep,Wagoneer L Series I 4x4,Black,Black,4WD,Gasoline,Automatic,6-Cylinder,3.0
-used,1912,144995,1970,Chevrolet,Chevelle Restomod,Red,White,RWD,Other,Manual,8-Cylinder,6.2
+used,1912,144995,1970,Chevrolet,Chevelle Restomod,Red,White,RWD,Unknown,Manual,8-Cylinder,6.2
 used,72522,29975,2018,Jeep,Wrangler Unlimited Sahara,Silver,Black,4WD,Gasoline,Automatic,6-Cylinder,3.6
 new,2,26466,2025,Chevrolet,Trailblazer LS,Black,Black,AWD,Gasoline,Automatic,3-Cylinder,1.3
 used,55125,21500,2020,Ford,Ranger XLT,White,Black,RWD,Gasoline,Automatic,4-Cylinder,2.3
@@ -12801,7 +12801,7 @@ used,60367,58498,2020,GMC,Sierra 2500 AT4,White,Black,4WD,Diesel,Automatic,8-Cyl
 used,136212,7295,2014,Ford,Fusion SE,Black,Silver,FWD,Gasoline,Automatic,4-Cylinder,2.5
 used,18766,25900,2023,Hyundai,Sonata Hybrid SE,Black,Black,FWD,Hybrid,Automatic,4-Cylinder,2.0
 new,10,39490,2024,RAM,ProMaster 1500 Base,White,Black,FWD,Gasoline,Automatic,6-Cylinder,3.6
-new,5,28403,2025,Volkswagen,Jetta 1.5T SE,Silver,Black,FWD,Other,Automatic,Unknown,
+new,5,28403,2025,Volkswagen,Jetta 1.5T SE,Silver,Black,FWD,Unknown,Automatic,Unknown,
 new,0,38499,2023,Jeep,Cherokee Altitude,Silver,Black,4WD,Gasoline,Automatic,4-Cylinder,2.4
 new,9,32385,2024,Ford,Bronco Sport Big Bend,Blue,Black,4WD,Gasoline,Automatic,3-Cylinder,1.5
 new,0,48590,2025,Chevrolet,Equinox EV RS,Silver,Black,FWD,Electric,Automatic,Electric,
@@ -13530,7 +13530,7 @@ used,81717,10375,2015,Chevrolet,Spark 2LT,Black,Silver,FWD,Gasoline,Automatic,4-
 new,13,64825,2024,GMC,Sierra 1500 Elevation,White,Black,4WD,Gasoline,Automatic,8-Cylinder,5.3
 new,0,56759,2025,Lexus,ES 300h F SPORT Handling,White,Other,FWD,Gasoline,Automatic,4-Cylinder,2.5
 new,0,51270,2025,Chevrolet,Blazer Premier,White,Black,FWD,Gasoline,Automatic,6-Cylinder,3.6
-used,86901,51000,1952,Chrysler,New Yorker,Green,Green,Unknown,Other,Manual,8-Cylinder,
+used,86901,51000,1952,Chrysler,New Yorker,Green,Green,Unknown,Unknown,Manual,8-Cylinder,
 new,13,64675,2024,Audi,A6 45 Premium,White,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
 new,3,92400,2024,Chevrolet,Silverado EV RST,Black,Black,AWD,Electric,Automatic,Electric,
 used,63639,15649,2018,Jeep,Compass Latitude,Silver,Black,4WD,Gasoline,Automatic,4-Cylinder,2.4
@@ -13545,7 +13545,7 @@ new,11,40160,2025,Kia,Carnival LXS,Other,Other,FWD,Gasoline,Automatic,6-Cylinder
 new,3,32140,2024,Mazda,CX-5 2.5 S Select,Blue,Black,AWD,Gasoline,Automatic,4-Cylinder,2.5
 new,10,21585,2024,Kia,Forte LXS,Black,Black,FWD,Gasoline,Automatic,4-Cylinder,2.0
 new,0,22061,2024,Nissan,Versa 1.6 S,White,Other,FWD,Gasoline,CVT,4-Cylinder,1.6
-used,54101,89500,1998,Bentley,Continental,Blue,Other,Unknown,Other,Unknown,Unknown,
+used,54101,89500,1998,Bentley,Continental,Blue,Other,Unknown,Unknown,Unknown,Unknown,
 used,28997,26900,2022,Subaru,BRZ Premium,White,Black,RWD,Gasoline,Manual,4-Cylinder,2.4
 new,11,39985,2024,Ford,Bronco Sport Badlands,White,Black,4WD,Gasoline,Automatic,4-Cylinder,2.0
 used,130652,13900,2015,Nissan,NV Passenger NV3500 HD SV V6/SV V8,Black,Silver,RWD,Gasoline,Automatic,6-Cylinder,4.0
@@ -13853,7 +13853,7 @@ used,18437,67995,2024,Ford,Expedition Max Limited,Silver,Black,4WD,Gasoline,Auto
 used,21855,35988,2020,Lexus,ES 350 F Sport,Black,Red,FWD,Gasoline,Automatic,6-Cylinder,3.5
 new,3,38500,2024,Ford,Edge SE,White,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
 new,12,93655,2024,Audi,Q8 e-tron Prestige,White,Black,AWD,Electric,Automatic,Electric,
-used,40586,69000,1973,Volvo,1800 Wagon,Green,Brown,Unknown,Other,Manual,4-Cylinder,2.1
+used,40586,69000,1973,Volvo,1800 Wagon,Green,Brown,Unknown,Unknown,Manual,4-Cylinder,2.1
 used,91800,24999,2003,BMW,M3 Base,Black,Brown,RWD,Gasoline,Manual,6-Cylinder,3.2
 new,3,32140,2025,Kia,Sportage X-Line,Green,Black,AWD,Gasoline,Automatic,4-Cylinder,2.5
 new,2,39636,2024,Jeep,Grand Cherokee L Altitude,White,Black,4WD,Gasoline,Automatic,6-Cylinder,3.6
@@ -13993,7 +13993,7 @@ used,97720,18000,2010,Chevrolet,Avalanche 1500 LT,Black,Silver,4WD,Flex Fuel,Aut
 new,5,50320,2025,Honda,Passport Black Edition,Silver,Black,AWD,Gasoline,Automatic,6-Cylinder,3.5
 used,39317,32710,2022,INFINITI,QX55 LUXE,Silver,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
 new,10,47550,2025,Hyundai,IONIQ 6 SE,White,Silver,RWD,Electric,Automatic,Electric,
-used,152000,1900,1992,Volvo,240 Base,Blue,Brown,RWD,Other,Automatic,Unknown,
+used,152000,1900,1992,Volvo,240 Base,Blue,Brown,RWD,Unknown,Automatic,Unknown,
 used,46707,28555,2018,RAM,ProMaster 3500 High Roof,White,Black,FWD,Gasoline,Automatic,6-Cylinder,3.6
 used,115141,20447,1999,Porsche,911 Carrera,Other,Brown,RWD,Gasoline,Automatic,6-Cylinder,3.4
 new,0,52445,2025,Buick,Enclave Sport Touring FWD,Black,Black,FWD,Gasoline,Automatic,4-Cylinder,2.5
@@ -14059,7 +14059,7 @@ used,65749,15990,2018,Buick,Regal Sportback Preferred,White,Other,FWD,Gasoline,A
 new,16,45770,2024,Ford,Ranger XLT,Blue,Black,4WD,Gasoline,Automatic,6-Cylinder,2.7
 used,45070,59329,2022,Land Rover,Range Rover P525 HSE Westminster,Silver,Black,4WD,Gasoline,Automatic,8-Cylinder,
 used,93057,18995,2019,Nissan,Pathfinder SV,Silver,Black,4WD,Gasoline,Automatic,6-Cylinder,3.5
-used,58550,38000,1960,Pontiac,Bonneville,White,Red,Unknown,Other,Automatic,8-Cylinder,
+used,58550,38000,1960,Pontiac,Bonneville,White,Red,Unknown,Unknown,Automatic,8-Cylinder,
 new,9,30600,2025,Buick,Encore GX Sport Touring,Black,Black,FWD,Gasoline,Automatic,3-Cylinder,1.3
 used,118900,3900,2011,Hyundai,Elantra Touring GLS,Black,Brown,FWD,Gasoline,Manual,4-Cylinder,2.0
 used,37100,42975,2021,RAM,1500 Big Horn/Lone Star,White,Black,4WD,Gasoline,Automatic,8-Cylinder,5.7
@@ -14110,7 +14110,7 @@ new,6,47734,2024,Subaru,Solterra Premium,White,Black,AWD,Electric,Automatic,Elec
 used,2632,550000,2008,Lamborghini,Murcielago LP640,White,Black,AWD,Gasoline,Automatic,12-Cylinder,6.5
 new,5,47490,2024,Nissan,Pathfinder SL FWD,Red,Black,FWD,Gasoline,Automatic,6-Cylinder,3.5
 used,75324,15999,2013,Audi,TT 2.0T Premium Plus,Black,Brown,AWD,Gasoline,Automatic,4-Cylinder,2.0
-used,23493,124988,1997,Ferrari,F355 Spider,Yellow,Black,RWD,Other,Manual,Unknown,
+used,23493,124988,1997,Ferrari,F355 Spider,Yellow,Black,RWD,Unknown,Manual,Unknown,
 used,6712,31500,2024,Volkswagen,Golf GTI 2.0T SE,White,Black,FWD,Gasoline,Automatic,4-Cylinder,2.0
 used,71453,21999,2021,Chrysler,Pacifica Hybrid Touring L,Silver,Brown,FWD,Hybrid,Automatic,6-Cylinder,3.6
 used,151168,8998,2013,Dodge,Dart Base,White,Other,FWD,Gasoline,Manual,4-Cylinder,2.0
@@ -14118,7 +14118,7 @@ used,72232,68995,2014,Audi,R8 4.2,Silver,Black,AWD,Gasoline,Automatic,8-Cylinder
 new,20,60435,2025,Mercedes-Benz,GLC 300 4MATIC,Black,Brown,AWD,Gasoline,Automatic,4-Cylinder,2.0
 used,80777,23900,2016,BMW,650 650i xDrive Gran Coupe AWD 4dr Sedan,Black,Silver,AWD,Gasoline,Automatic,8-Cylinder,4.4
 new,6,43357,2024,Hyundai,IONIQ 5 SE,Silver,Silver,AWD,Electric,Automatic,Electric,
-used,3493,14500,1978,Pontiac,Bonneville,Red,Red,Unknown,Other,Automatic,8-Cylinder,
+used,3493,14500,1978,Pontiac,Bonneville,Red,Red,Unknown,Unknown,Automatic,8-Cylinder,
 used,26340,35998,2021,Jeep,Grand Cherokee L Altitude,Black,Black,4WD,Gasoline,Automatic,Unknown,
 used,99082,8491,2015,FIAT,500 Sport,Green,Black,FWD,Gasoline,Automatic,4-Cylinder,1.4
 used,106710,17000,2020,BMW,X1 xDrive28i,White,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
@@ -14140,7 +14140,7 @@ used,12345,55945,2020,Lincoln,Continental Black Label,Silver,Other,AWD,Gasoline,
 new,6,35115,2025,Chevrolet,Equinox LT,Red,Black,FWD,Gasoline,CVT,4-Cylinder,1.5
 used,77972,11641,2017,Buick,Encore Preferred,White,Black,FWD,Gasoline,Automatic,4-Cylinder,1.4
 used,62260,21489,2022,Volkswagen,Tiguan 2.0T SE 4MOTION,White,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
-used,24000,63000,1966,Austin,Mini,Red,Silver,Unknown,Other,Manual,4-Cylinder,
+used,24000,63000,1966,Austin,Mini,Red,Silver,Unknown,Unknown,Manual,4-Cylinder,
 new,1,66785,2024,Mercedes-Benz,AMG GLB 35 4MATIC,Black,Black,AWD,Gasoline,Automatic,4-Cylinder,2.0
 used,18878,162999,2017,Rolls-Royce,Wraith,Silver,Red,RWD,Gasoline,Automatic,12-Cylinder,6.6
 new,0,38725,2025,Nissan,Rogue Rock Creek,White,Black,AWD,Gasoline,CVT,3-Cylinder,1.5
@@ -14184,7 +14184,7 @@ used,94519,22995,2019,Audi,e-tron Premium Plus,Black,Black,AWD,Electric,Automati
 used,39274,13480,2017,Volkswagen,e-Golf SE,Silver,Black,FWD,Electric,Automatic,Electric,
 new,33,55925,2024,Ford,Transit-350 XL,White,Silver,RWD,Gasoline,Automatic,6-Cylinder,3.5
 used,90328,18990,2015,Lexus,IS 250 Crafted Line,White,Black,RWD,Gasoline,Automatic,6-Cylinder,2.5
-used,49520,20000,1985,Toyota,Celica GTS Convertible,Red,Silver,Unknown,Other,Automatic,4-Cylinder,2.4
+used,49520,20000,1985,Toyota,Celica GTS Convertible,Red,Silver,Unknown,Unknown,Automatic,4-Cylinder,2.4
 new,0,74575,2024,Ford,F-250 XLT,Black,Black,4WD,Diesel,Automatic,8-Cylinder,6.7
 used,21823,22950,2017,Mazda,MX-5 Miata RF Club,Red,Black,RWD,Gasoline,Automatic,4-Cylinder,2.0
 certified,18437,23499,2022,Volkswagen,Taos 1.5T SE,White,Silver,FWD,Gasoline,Automatic,4-Cylinder,1.5
@@ -14447,8 +14447,8 @@ used,43149,27610,2020,Land Rover,Range Rover Evoque R-Dynamic SE,Black,Black,AWD
 new,20,36485,2024,Ford,Bronco Sport Heritage,Blue,Blue,4WD,Gasoline,Automatic,3-Cylinder,1.5
 new,17,31390,2024,Ford,Bronco Sport Big Bend,White,Other,4WD,Gasoline,Automatic,3-Cylinder,1.5
 used,221553,9988,1996,Chevrolet,Van,White,Other,Unknown,Gasoline,Automatic,8-Cylinder,5.7
-used,115468,7642,1980,Datsun,510,Silver,Silver,Unknown,Other,Manual,Unknown,
-used,57555,71200,1980,Maserati,Merak SS,Black,Other,Unknown,Other,Manual,Unknown,
+used,115468,7642,1980,Datsun,510,Silver,Silver,Unknown,Unknown,Manual,Unknown,
+used,57555,71200,1980,Maserati,Merak SS,Black,Other,Unknown,Unknown,Manual,Unknown,
 used,133725,10998,2013,Ford,Edge SE,Black,Black,FWD,Gasoline,Automatic,4-Cylinder,2.0
 used,71314,42621,2018,Audi,TT RS 2.5T,Black,Black,AWD,Gasoline,Automatic,5-Cylinder,2.5
 used,132207,12900,2011,Lexus,GS 350 Base,Silver,Other,AWD,Gasoline,Automatic,6-Cylinder,3.5
@@ -14480,7 +14480,7 @@ used,1876,27977,2023,Kia,Sportage Hybrid LX,Silver,Black,AWD,Hybrid,Automatic,4-
 used,53246,21987,2019,Hyundai,Santa Fe XL Limited Ultimate,Black,Brown,FWD,Gasoline,Automatic,6-Cylinder,3.3
 used,90642,11400,2013,INFINITI,JX35 Base,Other,Black,AWD,Gasoline,Automatic,6-Cylinder,3.5
 used,57052,22390,2023,Mitsubishi,Outlander ES,Black,Other,4WD,Gasoline,CVT,4-Cylinder,2.5
-used,3520,17000,1929,Ford,Model A Base,Red,Other,Unknown,Other,Unknown,Unknown,
+used,3520,17000,1929,Ford,Model A Base,Red,Other,Unknown,Unknown,Unknown,Unknown,
 used,89468,17586,2017,Lexus,IS 200t Base,Silver,Black,RWD,Gasoline,Automatic,4-Cylinder,2.0
 used,95600,15990,2020,Cadillac,XT4 Sport,Black,Black,FWD,Gasoline,Automatic,4-Cylinder,2.0
 used,134869,9988,2011,Acura,TSX 2.4,Black,Other,FWD,Gasoline,Automatic,4-Cylinder,2.4
@@ -14493,7 +14493,7 @@ used,47481,22990,2018,Subaru,BRZ tS,White,Black,RWD,Gasoline,Manual,4-Cylinder,2
 used,123748,3500,2013,Volkswagen,CC 2.0T Sport Plus,White,Other,FWD,Gasoline,Automatic,4-Cylinder,2.0
 used,28082,25944,2022,Chevrolet,Equinox RS,Blue,Black,AWD,Gasoline,Automatic,4-Cylinder,1.5
 certified,25538,75204,2022,BMW,M850 xDrive,Black,Black,AWD,Gasoline,Automatic,8-Cylinder,4.4
-certified,696,499900,1990,Ferrari,Testarossa,Red,Brown,Unknown,Other,Manual,Unknown,
+certified,696,499900,1990,Ferrari,Testarossa,Red,Brown,Unknown,Unknown,Manual,Unknown,
 used,53877,21998,2021,Subaru,Legacy Premium,Silver,Black,4WD,Gasoline,Automatic,Unknown,
 used,11387,59000,2021,Porsche,Taycan Base,Black,Black,RWD,Electric,Automatic,Electric,
 used,18149,63983,2023,Ford,F-150 Lightning Platinum,Blue,Silver,AWD,Electric,Automatic,Electric,
@@ -14576,7 +14576,7 @@ new,11,66575,2024,Jeep,Wrangler 4xe Rubicon,Other,Black,4WD,Gasoline,Automatic,4
 used,118890,4995,2008,Kia,Spectra EX,Blue,Silver,FWD,Gasoline,Automatic,4-Cylinder,2.0
 used,90392,23419,2016,Audi,A8 L 4.0T,White,Black,AWD,Gasoline,Automatic,8-Cylinder,4.0
 used,60771,25998,2018,BMW,440 I,White,Brown,RWD,Gasoline,Automatic,Unknown,
-used,670,94989,1967,Chevrolet,Pickup Truck Base,Other,Black,RWD,Other,Automatic,8-Cylinder,6.2
+used,670,94989,1967,Chevrolet,Pickup Truck Base,Other,Black,RWD,Unknown,Automatic,8-Cylinder,6.2
 used,54456,16790,2021,Ford,EcoSport SE,Red,Black,4WD,Gasoline,Automatic,4-Cylinder,2.0
 new,6,42929,2024,Ford,Mustang Mach-E Select,Silver,Black,AWD,Electric,Automatic,Electric,
 used,122836,16998,2014,Lexus,ES 350,White,Other,RWD,Gasoline,Automatic,Unknown,
@@ -14859,7 +14859,7 @@ new,5,44250,2025,Honda,Passport AWD EX-L,Other,Brown,AWD,Gasoline,Automatic,6-Cy
 used,25236,36500,2022,Chevrolet,Silverado 1500 Limited LT,Black,Black,4WD,Gasoline,Automatic,8-Cylinder,5.3
 used,38950,21998,2018,Mercedes-Benz,GLC 300 Base,White,Brown,RWD,Gasoline,Automatic,4-Cylinder,2.0
 used,80376,18900,2017,Volvo,S90 T6 Momentum,Black,Black,AWD,Gasoline,Automatic,4-Cylinder,
-used,82697,72000,1960,Pontiac,Bonneville convertible,White,White,Unknown,Other,Automatic,8-Cylinder,
+used,82697,72000,1960,Pontiac,Bonneville convertible,White,White,Unknown,Unknown,Automatic,8-Cylinder,
 new,1,73660,2024,RAM,2500 Laramie Crew Cab 4x4 6'4' Box,Silver,Black,4WD,Diesel,Automatic,6-Cylinder,6.7
 used,36557,23537,2023,Honda,HR-V LX,Silver,Other,AWD,Gasoline,Automatic,4-Cylinder,2.0
 new,7,41237,2024,Hyundai,Santa Cruz Limited,White,Silver,AWD,Gasoline,Automatic,4-Cylinder,2.5

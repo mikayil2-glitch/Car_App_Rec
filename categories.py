@@ -41,9 +41,18 @@ def parse_transmission(text) -> str:
     return UNKNOWN
 
 
+# Placeholders listings use when they don't state the fuel (108 "–" and 4 "Unspecified"
+# in pre_cleaned_data.csv). They mean "not listed", not a fuel, so they become Unknown
+# like the other columns' missing values; "Other" stays for stated but uncommon fuels.
+FUEL_NOT_LISTED = {'', '–', '-', 'unspecified', 'nan'}
+
+
 def parse_fuel(text) -> str:
-    """Same rules as the notebook's normalize_fuel_type, except premium gas is Gasoline."""
-    fuel = '' if text is None else str(text).lower()
+    """Same rules as the notebook's normalize_fuel_type, except premium gas is Gasoline
+    and a missing fuel is Unknown."""
+    fuel = '' if text is None else str(text).strip().lower()
+    if fuel in FUEL_NOT_LISTED:
+        return 'Unknown'
     if 'gasoline' in fuel or 'unleaded' in fuel:
         return 'Gasoline'
     if 'diesel' in fuel:
