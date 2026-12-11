@@ -79,9 +79,8 @@ or Unknown when the listing doesn't say, plus a separate `Engine size (L)` colum
 also rebuilds Transmission and Fuel type with `categories.py`: the notebook filed 711
 "Automatic CVT" listings under Automatic but plain "CVT" under CVT, put "6-Speed M/T"
 and dual-clutch gearboxes under Other, and made "Premium Unleaded" a fuel of its own.
-The notebook itself still contains the old functions, so after regenerating `final_data.csv`
-with it, run `python scripts/fix_columns.py` again (the app refuses to start
-without the `Engine size (L)` column and says so).
+The notebook now calls the same `engine.py` and `categories.py` parsers, so regenerating
+`final_data.csv` with it reproduces the committed file byte for byte, `Engine size (L)` included.
 
 **Known limits.** 26.2% of listings match no vibe. Hypercar matches only 4 listings (the
 SF90 stays a supercar), so the app says the list is complete and offers Supercar. 142
