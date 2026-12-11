@@ -78,7 +78,9 @@ column from the raw text with `engine.py`: a cylinder count (3 to 16), Electric,
 or Unknown when the listing doesn't say, plus a separate `Engine size (L)` column. It
 also rebuilds Transmission and Fuel type with `categories.py`: the notebook filed 711
 "Automatic CVT" listings under Automatic but plain "CVT" under CVT, put "6-Speed M/T"
-and dual-clutch gearboxes under Other, and made "Premium Unleaded" a fuel of its own.
+and dual-clutch gearboxes under Other, made "Premium Unleaded" a fuel of its own, and filed
+112 listings with no stated fuel ("–", "Unspecified") under Other; they are now Unknown.
+Unknown values stay in the data but are not offered as choices in the sidebar.
 The notebook now calls the same `engine.py` and `categories.py` parsers, so regenerating
 `final_data.csv` with it reproduces the committed file byte for byte, `Engine size (L)` included.
 
