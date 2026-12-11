@@ -83,6 +83,8 @@ The notebook itself still contains the old functions, so after regenerating `fin
 with it, run `python scripts/fix_columns.py` again (the app refuses to start
 without the `Engine size (L)` column and says so).
 
-**Known limits.** 26.2% of listings match no vibe. 142 listings marked "new" have over 1,000 miles (possibly dealer demo
-cars; left as is). The `models/` folder holds files from an earlier version of the app
+**Known limits.** 26.2% of listings match no vibe. Hypercar matches only 4 listings (the
+SF90 stays a supercar), so the app says the list is complete and offers Supercar. 142
+listings marked "new" have over 1,000 miles (possibly dealer demo cars); they stay "new",
+since the data doesn't say whether a car was ever titled, and their cards carry a Check row. The `models/` folder holds files from an earlier version of the app
 and is not used.
