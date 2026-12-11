@@ -60,6 +60,13 @@ h1 {font-size: 1.75rem !important; padding-bottom: 0.25rem !important;}
 """, unsafe_allow_html=True)
 
 
+def most_common_stated(column):
+    """Most common value, ignoring "Unknown" unless the column has nothing else."""
+    values = column.astype(str)
+    stated = values[~values.map(is_unknown)]
+    return (stated if not stated.empty else values).mode()[0]
+
+
 @st.cache_resource(show_spinner="Loading listings...")
 def load_model(path, mtime):
     """Load, clean, encode and tag the listings once per server, not on every click.
@@ -75,7 +82,7 @@ def load_model(path, mtime):
         'encoding': encoding,
         'X': encode(data, encoding),
         'tags': tag_listings(data),
-        'most_common': {col: data[col].astype(str).mode()[0] for col in CATEGORICAL},
+        'most_common': {col: most_common_stated(data[col]) for col in CATEGORICAL},
     }
 
 
@@ -96,13 +103,18 @@ data, encoding, X, tags = model['data'], model['encoding'], model['X'], model['t
 most_common = model['most_common']
 YEARS = (int(data['Year'].min()), int(data['Year'].max()))
 PRICE_STOPS = price_options(data['Price(USD)'].max())
+# "Unknown" marks a listing that doesn't state the value. It stays in the data and the
+# encoding, but it is not something a buyer can ask for, so the dropdowns leave it out
+# (unless a column has no stated values at all).
+PICK_OPTIONS = {col: [c for c in encoding.categories[col] if not is_unknown(c)] or encoding.categories[col]
+                for col in CATEGORICAL}
 
 
 # ------------------------------------------------------------------ state and callbacks
 def apply_vibe():
     """Load the chosen vibe's preset into every sidebar control (the price limit stays)."""
     picks, weights = preset_values(st.session_state['vibe'], most_common)
-    picks = fit_picks(picks, YEARS, PRICE_STOPS, encoding.categories, most_common)
+    picks = fit_picks(picks, YEARS, PRICE_STOPS, PICK_OPTIONS, most_common)
     for feature, value in picks.items():
         st.session_state[f'pick_{feature}'] = value
     for feature, value in weights.items():
@@ -187,7 +199,7 @@ def get_user_input():
     for col in CATEGORICAL:
         user_data[col] = st.sidebar.selectbox(
             LABELS[col],
-            options=encoding.categories[col],
+            options=PICK_OPTIONS[col],
             format_func=lambda value, col=col: display_value(col, value),
             key=f'pick_{col}',
             help=HELP[col],

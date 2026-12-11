@@ -223,3 +223,23 @@ def test_small_dataset_outside_the_preset_ranges_still_opens_every_vibe(monkeypa
         at.button_group(key='vibe').set_value(vibe.key).run()
         assert not at.exception, vibe.key
         assert at.session_state['pick_Fuel type'] == 'Gasoline', vibe.key
+
+
+def test_dropdowns_never_offer_unknown(app):
+    for col in ['State', 'Drivetrain', 'Fuel type', 'Transmission', 'Engine']:
+        options = app.selectbox(key=f'pick_{col}').options
+        assert options and 'Unknown' not in options, col
+    assert 'Other' in app.selectbox(key='pick_Fuel type').options  # a stated fuel stays
+
+
+def test_default_pick_skips_unknown_even_when_it_is_most_common(monkeypatch, tmp_path):
+    rows = pd.read_csv(ROOT / 'final_data.csv').iloc[:12].copy()
+    rows['Drivetrain'] = ['Unknown'] * 8 + ['FWD'] * 3 + ['AWD']  # Unknown is the mode
+    rows['Transmission'] = 'Unknown'  # nothing stated at all: Unknown is the only choice left
+    path = tmp_path / 'mostly_unknown.csv'
+    rows.to_csv(path, index=False)
+    at = start(monkeypatch, data=path, photos=tmp_path / 'none.csv')
+    assert not at.exception
+    assert at.selectbox(key='pick_Drivetrain').value == 'FWD'
+    assert at.selectbox(key='pick_Drivetrain').options == ['AWD', 'FWD']
+    assert at.selectbox(key='pick_Transmission').options == ['Unknown']
