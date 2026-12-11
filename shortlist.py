@@ -51,6 +51,26 @@ def key_facts(car) -> list:
     ]
 
 
+# Odometer reading above which a listing marked "new" is flagged. In final_data.csv 95% of
+# new listings show 88 mi or fewer (median 6); 142 show more than 1,000. Whether a car is
+# legally new depends on whether it was ever titled, which the data doesn't record, so
+# these stay "new" for ranking and the card asks the buyer to check instead.
+NEW_MILEAGE_FLAG = 1000
+
+
+def driven_new(car) -> bool:
+    """A listing marked new whose odometer is well past delivery miles."""
+    return car['State'] == 'new' and not is_unknown(car['Mileage']) and int(car['Mileage']) > NEW_MILEAGE_FLAG
+
+
+def condition_check(car):
+    """The warning a card shows for a driven "new" listing, or None."""
+    if not driven_new(car):
+        return None
+    return (f"Listed as new with {int(car['Mileage']):,} mi; most new listings show under 100. "
+            "Possibly a demo or loaner: ask whether it was ever titled and when the warranty started.")
+
+
 def eligibility_note(car, vibe=None, max_price=None) -> str:
     """Why the listing was allowed into the ranking at all."""
     parts = [f"{vibe.emoji} {vibe.name}"] if vibe else []
@@ -87,7 +107,10 @@ def rank_signals(target: dict, car, weights: dict) -> list:
         elif is_unknown(have):
             signals.append(('unverified', f"{WEIGHT_LABELS[f].lower()} not listed"))
         elif str(have) == str(want):
-            signals.append(('match', display_value(f, have)))
+            # Ranked as new because the listing says so; the card's check row explains why
+            # that is in doubt.
+            shown = display_value(f, have) + (', as listed' if f == 'State' and driven_new(car) else '')
+            signals.append(('match', shown))
         else:
             signals.append(('miss', f"{display_value(f, have)}, not {display_value(f, want)}"))
     return signals

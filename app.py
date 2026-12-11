@@ -10,7 +10,8 @@ from controls import (HELP, LABELS, PICK_BOOST, WEIGHT_HELP, WEIGHT_LABELS, boos
                       price_options)
 from listings import ID, load_listings
 from recommender import CATEGORICAL, FEATURES, encode, fit_encoding, recommend
-from shortlist import differences, eligibility_note, eligible, is_unknown, key_facts, rank_signals
+from shortlist import (condition_check, differences, driven_new, eligibility_note, eligible, is_unknown,
+                       key_facts, rank_signals)
 from vibes import ANY, VIBES, VIBES_BY_KEY, preset_values, tag_listings
 
 st.set_page_config(page_title="Car Recommendation System", page_icon="🚗", layout="wide")
@@ -48,6 +49,7 @@ h1 {font-size: 1.75rem !important; padding-bottom: 0.25rem !important;}
 .sig.miss .mark {color: #FF7B7B;}
 .sig.unverified .mark {color: #F2C14E;}
 .sig.near .mark {color: #8D939D;}
+.car-row.check .tag {color: #F2C14E;}
 @media (max-width: 640px) {
   .car-facts {grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.2rem 0.6rem; margin-left: 0;}
   .car-row {margin-left: 0;}
@@ -273,6 +275,9 @@ def card_html(rank, car, signals, compared):
     name = f"{car['Year']} {car['Make']} {display_model(car['Model'])}"
     facts = ''.join(f'<span>{esc(f)}</span>' for f in key_facts(car))
     rows = []
+    check = condition_check(car)
+    if check:
+        rows.append(f'<div class="car-row check"><span class="tag">Check</span>{esc(check)}</div>')
     note = eligibility_note(car, vibe, max_price)
     if note:
         rows.append(f'<div class="car-row"><span class="tag">Eligible</span>{esc(note)}</div>')
@@ -307,7 +312,9 @@ def show_details(car):
         specs = [
             ('Model year', car['Year']),
             ('Odometer', f"{int(car['Mileage']):,} miles"),
-            ('Condition', display_value('State', car['State'])),
+            ('Condition', display_value('State', car['State'])
+             + (f" (as listed; {int(car['Mileage']):,} miles is unusual for a new car)"
+                if driven_new(car) else '')),
             ('Engine', display_engine(car['Engine'], car['Engine size (L)'])),
             ('Drivetrain', car['Drivetrain']),
             ('Gearbox', car['Transmission']),

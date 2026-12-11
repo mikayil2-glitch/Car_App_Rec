@@ -190,3 +190,17 @@ def test_rare_vibe_notice_hides_when_the_price_limit_is_the_cause(app):
     app.button_group(key='vibe').set_value('hyper').run()
     app.number_input(key='max_price').set_value(1_000_000).run()  # keeps only the 2 Revueltos
     assert len(listing_ids(app)) == 2 and not app.info
+
+
+def test_driven_new_cars_carry_a_check_and_the_default_search_does_not(app):
+    assert not any('car-row check' in m.value for m in app.markdown)  # default asks for Used
+    app.selectbox(key='pick_State').set_value('new').run()
+    app.slider(key='pick_Mileage').set_value(8_000).run()
+    app.slider(key='pick_Year').set_value(2024).run()
+    app.slider(key='w_Mileage').set_value(1.0).run()
+    ids = listing_ids(app)
+    assert ids[0] == 8686  # 2024 Ford Edge SEL, listed new with 7,867 mi
+    cards = [m.value for m in app.markdown if 'class="car-head"' in m.value]
+    assert all('<span class="tag">Check</span>Listed as new with' in c for c in cards)
+    assert 'Listed as new with 7,867 mi' in cards[0] and 'New, as listed' in cards[0]
+    assert spec(app, 'Condition')[0] == 'New (as listed; 7,867 miles is unusual for a new car)'

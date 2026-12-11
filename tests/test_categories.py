@@ -49,3 +49,13 @@ def test_final_data_uses_the_fixed_categories():
     assert (final['Fuel type'] == raw['Fuel type'].map(parse_fuel)).all()
     assert set(final['Transmission']) == {'Automatic', 'CVT', 'Manual', 'Unknown'}
     assert 'Premium' not in set(final['Fuel type'])
+
+
+def test_driven_new_listings_match_the_numbers_the_card_quotes():
+    """The flag's comment and card text rely on these figures from final_data.csv."""
+    from listings import load_listings
+    from shortlist import NEW_MILEAGE_FLAG
+    data, _ = load_listings(ROOT / 'final_data.csv')
+    new_miles = data.loc[data['State'] == 'new', 'Mileage']
+    assert new_miles.quantile(0.95) < 100  # "most new listings show under 100"
+    assert int((new_miles > NEW_MILEAGE_FLAG).sum()) == 142

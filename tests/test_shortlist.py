@@ -1,7 +1,8 @@
 """Eligibility, ranking signals and facts shown on each card, from hand-built rows."""
 import pandas as pd
 
-from shortlist import differences, eligibility_note, eligible, key_facts, rank_signals
+from shortlist import (NEW_MILEAGE_FLAG, condition_check, differences, driven_new, eligibility_note, eligible,
+                       key_facts, rank_signals)
 from vibes import VIBES_BY_KEY
 
 
@@ -80,3 +81,27 @@ def test_unknown_values_are_not_reported_as_differences():
     assert differences(car(), unknown) == ['drivetrain not listed', 'gearbox not listed', 'engine not listed']
     assert differences(unknown, car()) == ['AWD (drivetrain not listed on #1)', 'Automatic (gearbox not listed on #1)',
                                            '4-Cylinder, 2.0 L (engine not listed on #1)']
+
+
+def test_new_listing_is_flagged_only_past_1000_miles():
+    assert NEW_MILEAGE_FLAG == 1000
+    assert not driven_new(car(State='new', Mileage=1_000)) and condition_check(car(State='new', Mileage=1_000)) is None
+    assert driven_new(car(State='new', Mileage=1_001))
+    assert condition_check(car(State='new', Mileage=7_867)) == (
+        "Listed as new with 7,867 mi; most new listings show under 100. Possibly a demo or loaner: "
+        "ask whether it was ever titled and when the warranty started.")
+
+
+def test_used_and_certified_cars_are_never_flagged_for_mileage():
+    assert not driven_new(car(State='used', Mileage=36_646))
+    assert not driven_new(car(State='certified', Mileage=36_646))
+    assert not driven_new(car(State='new', Mileage=float('nan')))  # unknown odometer: nothing to claim
+
+
+def test_condition_match_on_a_driven_new_car_says_it_is_as_listed():
+    target = {'State': 'new'}
+    assert rank_signals(target, car(State='new', Mileage=7_867), {'State': 0.5}) == [('match', 'New, as listed')]
+    assert rank_signals(target, car(State='new', Mileage=6), {'State': 0.5}) == [('match', 'New')]
+    # Ranking is untouched: a driven new car still matches "new" and still misses "used".
+    assert rank_signals({'State': 'used'}, car(State='new', Mileage=7_867), {'State': 0.5}) == [
+        ('miss', 'New, not Used')]
