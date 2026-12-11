@@ -3,7 +3,7 @@ import pandas as pd
 from pathlib import Path
 
 from controls import (HELP, LABELS, WEIGHT_HELP, WEIGHT_LABELS, display_engine, display_model,
-                      display_value, match_details, price_options)
+                      display_value, linked_picks, match_details, price_options)
 from listings import load_listings
 from recommender import CATEGORICAL, FEATURES, encode, fit_encoding, recommend
 from vibes import ANY, VIBES, VIBES_BY_KEY, preset_values, tag_listings
@@ -79,6 +79,12 @@ else:
 # ------------------------------------------------------------------ sidebar
 st.sidebar.header('Select Your Preferences')
 
+def keep_fuel_and_engine_consistent(changed):
+    picks = {col: st.session_state[f'pick_{col}'] for col in ('Fuel type', 'Engine')}
+    for feature, value in linked_picks(changed, picks, most_common).items():
+        st.session_state[f'pick_{feature}'] = value
+
+
 def get_user_input():
     user_data = {}
     for col in CATEGORICAL:
@@ -88,6 +94,8 @@ def get_user_input():
             format_func=lambda value, col=col: display_value(col, value),
             key=f'pick_{col}',
             help=HELP[col],
+            on_change=keep_fuel_and_engine_consistent if col in ('Fuel type', 'Engine') else None,
+            args=(col,),
         )
 
     # Interactive sliders for numerical features

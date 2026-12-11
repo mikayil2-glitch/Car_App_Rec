@@ -55,7 +55,7 @@ import pytest  # noqa: E402
 
 import re  # noqa: E402
 
-from controls import AD_TEXT_MODELS, display_engine, display_model, match_details  # noqa: E402
+from controls import AD_TEXT_MODELS, display_engine, display_model, linked_picks, match_details  # noqa: E402
 
 
 @pytest.mark.parametrize('raw,shown', [
@@ -122,3 +122,18 @@ def test_match_details_exact_hits_and_condition_names():
         '❌ Condition: Certified pre-owned (you picked Used)',
     ]
     assert match_details(TARGET, car, dict.fromkeys(TARGET, 0.0)) == []
+
+
+COMMON = {'Fuel type': 'Gasoline', 'Engine': '4-Cylinder'}
+
+
+@pytest.mark.parametrize('changed,picks,expected', [
+    ('Fuel type', {'Fuel type': 'Electric', 'Engine': '4-Cylinder'}, {'Engine': 'Electric'}),
+    ('Fuel type', {'Fuel type': 'Hybrid', 'Engine': 'Electric'}, {'Engine': '4-Cylinder'}),
+    ('Fuel type', {'Fuel type': 'Diesel', 'Engine': '6-Cylinder'}, {}),
+    ('Engine', {'Fuel type': 'Gasoline', 'Engine': 'Electric'}, {'Fuel type': 'Electric'}),
+    ('Engine', {'Fuel type': 'Electric', 'Engine': '8-Cylinder'}, {'Fuel type': 'Gasoline'}),
+    ('Engine', {'Fuel type': 'Hybrid', 'Engine': '4-Cylinder'}, {}),
+])
+def test_linked_picks(changed, picks, expected):
+    assert linked_picks(changed, picks, COMMON) == expected

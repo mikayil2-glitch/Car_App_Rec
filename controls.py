@@ -111,6 +111,28 @@ def display_model(model) -> str:
     return ' '.join(words)
 
 
+def linked_picks(changed: str, picks: dict, common: dict) -> dict:
+    """Changes to make to the other dropdown so Fuel type and Engine don't contradict.
+
+    Every EV's engine is "Electric". Without this, picking Fuel type = Electric while Engine
+    still says 4-Cylinder ranks an EV (wrong engine) and a gas car (wrong fuel) as equally
+    far off, and price and mileage then decide, so the results were all gas cars. `common`
+    holds the fallback values (most common in the listings) for leaving Electric.
+    """
+    fuel, engine = picks['Fuel type'], picks['Engine']
+    if changed == 'Fuel type':
+        if fuel == 'Electric' and engine != 'Electric':
+            return {'Engine': 'Electric'}
+        if fuel != 'Electric' and engine == 'Electric':
+            return {'Engine': common['Engine']}
+    if changed == 'Engine':
+        if engine == 'Electric' and fuel != 'Electric':
+            return {'Fuel type': 'Electric'}
+        if engine != 'Electric' and fuel == 'Electric':
+            return {'Fuel type': common['Fuel type']}
+    return {}
+
+
 def display_engine(category, size) -> str:
     """'4-Cylinder, 2.5 L', 'Electric', or 'Unknown'."""
     try:
