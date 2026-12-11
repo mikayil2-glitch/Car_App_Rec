@@ -87,5 +87,6 @@ The notebook now calls the same `engine.py` and `categories.py` parsers, so rege
 **Known limits.** 26.2% of listings match no vibe. Hypercar matches only 4 listings (the
 SF90 stays a supercar), so the app says the list is complete and offers Supercar. 142
 listings marked "new" have over 1,000 miles (possibly dealer demo cars); they stay "new",
-since the data doesn't say whether a car was ever titled, and their cards carry a Check row. The `models/` folder holds files from an earlier version of the app
-and is not used.
+since the data doesn't say whether a car was ever titled, and their cards carry a Check row.
+`AppTestOnLocal.ipynb` is the original prototype; the saved model files it loaded
+(`models/`, via joblib) were removed and remain in the git history.

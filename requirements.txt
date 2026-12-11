@@ -2,4 +2,3 @@ pandas
 numpy
 scikit-learn
 streamlit>=1.68
-joblib
